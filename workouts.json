@@ -3,7 +3,8 @@
     {
       "name": "FBW",
       "date": "14/11/2026",
-      "time": "20:00",
+      "hour": "20:00 - 21:00",
+      "coach": "מאור כהן",
       "parts": [
         {
           "label": "A",
@@ -47,7 +48,66 @@
     {
       "name": "Re-Power",
       "date": "15/11/2026",
-      "time": "07:00",
+      "hour": "07:00 - 08:00",
+      "coach": "אוריאל גל",
+      "parts": [
+        {
+          "label": "A",
+          "interval": "2:00",
+          "total": "10:00",
+          "options": [
+            [
+              "BB Box Squat",
+              "5/5/4/4/3"
+            ],
+            [
+              "BB Strict Press",
+              "5/5/4/4/3"
+            ]
+          ]
+        },
+        {
+          "label": "B",
+          "interval": "2:30",
+          "total": "10:00",
+          "exercises": [
+            "7/7 Single Arm And Legs Reverse Lunge To Landmine Press",
+            "8 Plate Lu's Raises"
+          ]
+        },
+        {
+          "label": "C",
+          "interval": "2:30",
+          "total": "10:00",
+          "options": [
+            [
+              "5 BB Rack Pull *Heavy*",
+              "10 DB Tempo Elevated Goblet Squat 3*1*3"
+            ],
+            [
+              "8 DB Shoulder Abduction",
+              "10 DB Reverse Fly"
+            ]
+          ]
+        },
+        {
+          "label": "D",
+          "title": "Tabata",
+          "interval": "0:30",
+          "rest": "0:10",
+          "total": "4:00",
+          "exercises": [
+            "1. Russian Twist",
+            "2. V - Ups"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Re-Strength",
+      "date": "15/11/2026",
+      "hour": "08:00 - 09:00",
+      "coach": "אוריאל גל",
       "parts": [
         {
           "label": "A",

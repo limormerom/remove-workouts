@@ -151,7 +151,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: clamp(28px, 5vw, 40px);
   line-height: 1.1;
 }
-.class-card .meta { color: var(--faint); font-weight: 500; }
+.class-card .name .sep { color: var(--gold); }
+.class-card .name .coach { color: var(--muted); font-weight: 700; }
+
+.day + .day { margin-top: 40px; }
+.day-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(24px, 4.5vw, 34px);
+  line-height: 1.2;
+  margin: 16px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--gold); 
+}
 
 .when {
   display: flex;
@@ -168,6 +181,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .when .sep { color: var(--faint); }
 .class-card .when { margin-bottom: 6px; }
 .page h1 + .when { margin: -16px 0 28px; font-size: 17px; }
+.coach { font-weight: 700; }
+.coach-line { color: var(--faint); font-size: 18px; margin: -18px 0 28px; }
 
 .part-title { color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .class-card .arrow {
@@ -195,7 +210,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 800;
   font-size: 24px;
 }
-.part-meta { color: var(--faint); font-size: 16px; }
+.part-meta { color: var(--faint); font-size: 28px; }
 .part-meta .num {
   color: var(--text);
   font-weight: 700;

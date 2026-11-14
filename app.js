@@ -64,8 +64,13 @@ function formatDate(text) {
 }
 
 // Date & time line for a class; empty values are skipped.
+// "20:00 - 21:00" -> "20:00–21:00" ("time" is still accepted from older files)
+function formatHour(cls) {
+  return String(cls.hour ?? cls.time ?? '').trim().replace(/\s*-\s*/, '–');
+}
+
 function whenView(cls) {
-  const bits = [formatDate(cls.date), cls.time].filter(Boolean);
+  const bits = [formatDate(cls.date), formatHour(cls)].filter(Boolean);
   if (!bits.length) return null;
   return el('div', { class: 'when' },
     bits.flatMap((b, i) => (i ? [el('span', { class: 'sep' }, '·'), b] : [b])));
@@ -173,7 +178,8 @@ function route() {
 function classTimestamp(cls) {
   const d = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(cls.date ?? '').trim());
   if (!d) return null;
-  const t = /^(\d{1,2}):(\d{2})$/.exec(String(cls.time ?? '').trim());
+  // Sort by the start of the hour range ("20:00 - 21:00" -> 20:00)
+  const t = /^(\d{1,2}):(\d{2})/.exec(formatHour(cls));
   return new Date(+d[3], +d[2] - 1, +d[1], t ? +t[1] : 0, t ? +t[2] : 0).getTime();
 }
 
@@ -185,20 +191,44 @@ function classesOldestFirst() {
     .sort((a, b) => (a.ts ?? Infinity) - (b.ts ?? Infinity) || a.i - b.i);
 }
 
+// "14/11/2026" -> "Saturday · 14/11/2026"; no date -> "No date"
+function dayHeading(text) {
+  const date = String(text ?? '').trim();
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(date);
+  if (!m) return date || 'No date';
+  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  return `${d.toLocaleDateString('en-GB', { weekday: 'long' })} · ${date}`;
+}
+
+// Classes grouped by date, oldest date first (undated ones last).
+function classesByDate() {
+  const groups = [];
+  for (const item of classesOldestFirst()) {
+    const key = String(item.cls.date ?? '').trim();
+    const last = groups[groups.length - 1];
+    if (last && last.key === key) last.items.push(item);
+    else groups.push({ key, items: [item] });
+  }
+  return groups;
+}
+
 function renderHome() {
   document.title = 'RE MOVE – Workouts';
   app.replaceChildren(
     brandHeader(),
     el('div', { class: 'page' },
-      el('div', { class: 'eyebrow' }, 'Workout programs'),
-      el('div', { class: 'list' },
-        classesOldestFirst().map(({ cls, i }) =>
-          el('a', { class: 'card class-card', href: `#/class/${i}` },
-            el('div', {},
-              whenView(cls),
-              el('div', { class: 'name' }, cls.name),
-              el('div', { class: 'meta' }, `${cls.parts.length} parts`)),
-            el('span', { class: 'arrow', 'aria-hidden': 'true' }, '→')))),
+      classesByDate().map((group) =>
+        el('section', { class: 'day' },
+          el('h2', { class: 'day-heading' }, dayHeading(group.key)),
+          el('div', { class: 'list' },
+            group.items.map(({ cls, i }) =>
+              el('a', { class: 'card class-card', href: `#/class/${i}` },
+                el('div', {},
+                  formatHour(cls) && el('div', { class: 'when' }, formatHour(cls)),
+                  el('div', { class: 'name' },
+                    cls.name,
+                    cls.coach && [el('span', { class: 'sep' }, ' · '), el('bdi', { class: 'coach' }, cls.coach)])),
+                el('span', { class: 'arrow', 'aria-hidden': 'true' }, '→')))))),
     ),
   );
 }
@@ -215,6 +245,7 @@ function renderClass(c) {
       el('div', { class: 'eyebrow' }, 'Class'),
       el('h1', {}, cls.name, el('span', { class: 'dot' }, '.')),
       whenView(cls),
+      cls.coach && el('div', { class: 'coach-line' }, el('bdi', { class: 'coach' }, cls.coach)),
       el('div', { class: 'list' },
         cls.parts.map((part, p) => {
           const info = partInfo(part);
