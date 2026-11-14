@@ -1,0 +1,489 @@
+'use strict';
+
+const app = document.getElementById('app');
+let data = null;
+let leaveCurrentView = null; // cleanup for the player (timer, wake lock, listeners)
+
+/* ---------------- helpers ---------------- */
+
+// Tiny DOM builder. Text is always set with textContent, so data can't inject HTML.
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (key === 'class') node.className = value;
+    else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  for (const child of children.flat()) {
+    if (child == null || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+// "2:30" -> 150000 ms
+function parseTime(text) {
+  const m = /^(\d+):([0-5]\d)$/.exec(String(text).trim());
+  if (!m) throw new Error(`Invalid time "${text}" (use m:ss, e.g. 2:30)`);
+  return (Number(m[1]) * 60 + Number(m[2])) * 1000;
+}
+
+// ms -> "2:30" (rounded up, so the clock shows 2:30 until a full second has passed)
+function formatTime(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function partInfo(part) {
+  const interval = parseTime(part.interval);
+  const total = parseTime(part.total);
+  const rounds = Math.max(1, Math.floor(total / interval));
+  if (total % interval !== 0) {
+    console.warn(`Part ${part.label}: total ${part.total} is not a multiple of ${part.interval}; using ${rounds} rounds.`);
+  }
+  // Optional "rest": the last part of each interval is rest (e.g. Tabata 0:30 with 0:10 rest).
+  const rest = part.rest ? parseTime(part.rest) : 0;
+  if (rest >= interval) throw new Error(`Part ${part.label}: rest ${part.rest} must be shorter than interval ${part.interval}`);
+  // A part has either "exercises" (one list) or "options" (lists separated by OR).
+  const options = part.options ?? [part.exercises ?? []];
+  return { interval, total, rounds, rest, work: interval - rest, options };
+}
+
+// "0:20" -> "20 sec", "2:30" -> "2:30"
+function shortTime(ms) {
+  return ms < 60000 ? `${ms / 1000} sec` : formatTime(ms);
+}
+
+// "14/11/2026" -> "Sat · 14/11/2026" (weekday added when the date is valid)
+function formatDate(text) {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(text ?? '').trim());
+  if (!m) return text || '';
+  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  const day = d.toLocaleDateString('en-GB', { weekday: 'short' });
+  return `${day} · ${text.trim()}`;
+}
+
+// Date & time line for a class; empty values are skipped.
+function whenView(cls) {
+  const bits = [formatDate(cls.date), cls.time].filter(Boolean);
+  if (!bits.length) return null;
+  return el('div', { class: 'when' },
+    bits.flatMap((b, i) => (i ? [el('span', { class: 'sep' }, '·'), b] : [b])));
+}
+
+// Line under a part label, e.g. "Every 2:30 · 5 rounds · Total 12:30"
+function partMetaView(part, info) {
+  const num = (x) => el('span', { class: 'num' }, x);
+  const timing = info.rest
+    ? [num(shortTime(info.work)), ' work / ', num(shortTime(info.rest)), ' rest']
+    : ['Every ', num(part.interval)];
+  return el('span', { class: 'part-meta' },
+    part.title && [el('span', { class: 'part-title' }, part.title), ' · '],
+    timing, ' · ', num(info.rounds), ' rounds · Total ', num(part.total));
+}
+
+function brandHeader() {
+  return el('header', { class: 'brand' },
+    el('a', { href: '#/' }, el('img', { class: 'logo', src: 'logo-light.webp', alt: 'RE MOVE' })),
+    el('div', { class: 'tagline', lang: 'he', dir: 'rtl' }, 'כוח · סיבולת · שיקום'));
+}
+
+
+function optionsView(options) {
+  const nodes = [];
+  options.forEach((list, i) => {
+    if (i > 0) nodes.push(el('div', { class: 'or' }, 'OR'));
+    nodes.push(el('ul', {}, list.map((ex) => el('li', {}, ex))));
+  });
+  return el('div', { class: 'options' }, nodes);
+}
+
+/* ---------------- loading ---------------- */
+
+async function load() {
+  try {
+    const res = await fetch('workouts.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    start(await res.json());
+  } catch (err) {
+    console.warn('Could not fetch workouts.json:', err);
+    showFilePicker();
+  }
+}
+
+// When the page is opened by double-clicking index.html (file://), browsers block
+// fetch(). In that case, let the user pick workouts.json by hand.
+function showFilePicker(errorText) {
+  const input = el('input', { type: 'file', accept: '.json,application/json' });
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (!file) return;
+    file.text()
+      .then((text) => start(JSON.parse(text)))
+      .catch((err) => showFilePicker(`Couldn't read that file: ${err.message}`));
+  });
+
+  app.replaceChildren(
+    brandHeader(),
+    el('div', { class: 'page' },
+      el('div', { class: 'notice' },
+        el('p', {}, 'The browser blocked loading ', el('code', {}, 'workouts.json'),
+          ' automatically (this happens when the page is opened straight from a file).'),
+        el('p', {}, 'Pick the file below, or run ', el('code', {}, 'python3 -m http.server 8765'),
+          ' in this folder and open ', el('code', {}, 'http://localhost:8765'), '.'),
+        errorText && el('p', { class: 'error' }, errorText),
+        el('label', {}, 'Choose workouts.json', input),
+      ),
+    ),
+  );
+}
+
+function start(json) {
+  if (!json || !Array.isArray(json.classes)) {
+    showFilePicker('The file has no "classes" list.');
+    return;
+  }
+  data = json;
+  window.addEventListener('hashchange', route);
+  route();
+}
+
+/* ---------------- routing ---------------- */
+
+function route() {
+  if (leaveCurrentView) { leaveCurrentView(); leaveCurrentView = null; }
+
+  const [kind, c, sub, p] = location.hash.replace(/^#\/?/, '').split('/');
+  const cls = kind === 'class' ? data.classes[c] : null;
+
+  try {
+    if (cls && sub === 'part' && cls.parts[p]) return renderPlayer(Number(c), Number(p));
+    if (cls) return renderClass(Number(c));
+    renderHome();
+  } catch (err) {
+    app.replaceChildren(el('div', { class: 'page' },
+      el('a', { class: 'back', href: '#/' }, '← All classes'),
+      el('p', { class: 'error' }, `Error in workouts.json: ${err.message}`)));
+  }
+}
+
+/* ---------------- screen 1: home ---------------- */
+
+// "14/11/2026" + "20:00" -> timestamp; null when there's no valid date.
+function classTimestamp(cls) {
+  const d = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(cls.date ?? '').trim());
+  if (!d) return null;
+  const t = /^(\d{1,2}):(\d{2})$/.exec(String(cls.time ?? '').trim());
+  return new Date(+d[3], +d[2] - 1, +d[1], t ? +t[1] : 0, t ? +t[2] : 0).getTime();
+}
+
+// Oldest first; classes without a date go last. Keeps each class's original
+// index, because the page links (#/class/<index>) use the order in the file.
+function classesOldestFirst() {
+  return data.classes
+    .map((cls, i) => ({ cls, i, ts: classTimestamp(cls) }))
+    .sort((a, b) => (a.ts ?? Infinity) - (b.ts ?? Infinity) || a.i - b.i);
+}
+
+function renderHome() {
+  document.title = 'RE MOVE – Workouts';
+  app.replaceChildren(
+    brandHeader(),
+    el('div', { class: 'page' },
+      el('div', { class: 'eyebrow' }, 'Workout programs'),
+      el('div', { class: 'list' },
+        classesOldestFirst().map(({ cls, i }) =>
+          el('a', { class: 'card class-card', href: `#/class/${i}` },
+            el('div', {},
+              whenView(cls),
+              el('div', { class: 'name' }, cls.name),
+              el('div', { class: 'meta' }, `${cls.parts.length} parts`)),
+            el('span', { class: 'arrow', 'aria-hidden': 'true' }, '→')))),
+    ),
+  );
+}
+
+/* ---------------- screen 2: class ---------------- */
+
+function renderClass(c) {
+  const cls = data.classes[c];
+  document.title = `RE MOVE – ${cls.name}`;
+  app.replaceChildren(
+    brandHeader(),
+    el('div', { class: 'page' },
+      el('a', { class: 'back', href: '#/' }, '← All classes'),
+      el('div', { class: 'eyebrow' }, 'Class'),
+      el('h1', {}, cls.name, el('span', { class: 'dot' }, '.')),
+      whenView(cls),
+      el('div', { class: 'list' },
+        cls.parts.map((part, p) => {
+          const info = partInfo(part);
+          return el('a', {
+            class: 'card',
+            href: `#/class/${c}/part/${p}`,
+            onclick: enterFullscreen, // must run inside the click to be allowed
+          },
+            el('div', { class: 'part-head' },
+              el('span', { class: 'part-label' }, part.label),
+              partMetaView(part, info)),
+            optionsView(info.options));
+        })),
+    ),
+  );
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- screen 3: full-screen player ---------------- */
+
+function renderPlayer(c, p) {
+  const cls = data.classes[c];
+  const part = cls.parts[p];
+  const info = partInfo(part);
+  document.title = `${cls.name} – ${part.label}`;
+
+  // Timer state
+  const t = { round: 1, remaining: info.interval, endAt: 0, running: false, done: false, started: false };
+  let ticker = null;
+
+  const clock = el('div', { class: 'clock' });
+  const round = el('div', { class: 'round' });
+  const phase = el('div', { class: 'phase' });
+  const totalLeft = el('div', { class: 'total-left' });
+  const mainBtn = el('button', { class: 'btn-main', onclick: toggle });
+  const resetBtn = el('button', { class: 'btn-ghost', onclick: reset }, 'Reset');
+  const exercises = el('div', { class: 'exercise-panel' }, optionsView(info.options));
+
+  const player = el('section', { class: 'player' },
+    el('div', { class: 'top-buttons' },
+      el('button', { class: 'icon-btn', title: 'Close', 'aria-label': 'Close', onclick: close }, '✕'),
+      el('button', { class: 'icon-btn', title: 'Full screen', 'aria-label': 'Full screen', onclick: enterFullscreen }, '⛶')),
+    el('div', { class: 'clock-panel' },
+      el('div', { class: 'heading' }, el('b', {}, part.label), ' · ',
+        info.rest ? `${part.title ? part.title + ' · ' : ''}${shortTime(info.work)} / ${shortTime(info.rest)}`
+                  : `${part.title ? part.title + ' · ' : ''}Every ${part.interval}`),
+      info.rest && phase,
+      clock, round, totalLeft,
+      el('div', { class: 'controls' }, mainBtn, resetBtn)),
+    exercises,
+  );
+  app.replaceChildren(player);
+
+  function now() { return performance.now(); }
+
+  function remainingNow() {
+    return t.running ? t.endAt - now() : t.remaining;
+  }
+
+  function draw() {
+    const rem = remainingNow();
+    const resting = info.rest > 0 && !t.done && rem <= info.rest;
+    // In a work/rest part the clock counts down the current phase only.
+    const shown = info.rest && !resting ? rem - info.rest : rem;
+    clock.textContent = t.done ? 'Done!' : formatTime(shown);
+    phase.textContent = t.done ? '' : resting ? 'Rest' : 'Work';
+    player.classList.toggle('resting', resting);
+    clock.classList.toggle('done', t.done);
+    round.replaceChildren('Round ', el('span', { class: 'n' }, t.round), ` of ${info.rounds}`);
+    const left = t.done ? 0 : (info.rounds - t.round) * info.interval + rem;
+    totalLeft.textContent = `Total left ${formatTime(left)} / ${part.total}`;
+    mainBtn.textContent = t.done ? 'Start again' : t.running ? 'Pause' : t.started ? 'Resume' : 'Start';
+    player.classList.toggle('paused', t.started && !t.running && !t.done);
+    player.classList.toggle('running', t.running);
+  }
+
+  // The clock is based on a fixed end time, not on counting ticks, so it
+  // never drifts, even if the browser slows timers down in the background.
+  function tick() {
+    let beepKind = null;
+    // Low beep when the rest phase of the interval begins.
+    if (info.rest && t.running && !t.inRest && t.endAt - now() <= info.rest) {
+      t.inRest = true;
+      beepKind = 'rest';
+    }
+    while (t.running && now() >= t.endAt) {
+      if (t.round < info.rounds) {
+        t.round += 1;
+        t.endAt += info.interval;
+        t.inRest = info.rest > 0 && t.endAt - now() <= info.rest;
+        beepKind = 'round';
+      } else {
+        t.running = false;
+        t.done = true;
+        t.remaining = 0;
+        beepKind = 'end';
+        stopTicker();
+        keepAwake(false);
+      }
+    }
+    if (beepKind) beep(beepKind);
+    draw();
+  }
+
+  function startTicker() { stopTicker(); ticker = setInterval(tick, 100); }
+  function stopTicker() { clearInterval(ticker); ticker = null; }
+
+  function toggle() {
+    unlockAudio();
+    if (t.done) resetState();
+    if (t.running) {
+      t.remaining = t.endAt - now();
+      t.running = false;
+      stopTicker();
+      keepAwake(false);
+    } else {
+      t.endAt = now() + t.remaining;
+      t.running = true;
+      t.started = true;
+      startTicker();
+      keepAwake(true);
+    }
+    draw();
+  }
+
+  function resetState() {
+    Object.assign(t, { round: 1, remaining: info.interval, running: false, done: false, started: false, inRest: false });
+  }
+
+  function reset() {
+    stopTicker();
+    keepAwake(false);
+    resetState();
+    draw();
+  }
+
+  function close() {
+    exitFullscreen();
+    location.hash = `#/class/${c}`;
+  }
+
+  const fit = () => fitText(exercises);
+  const onKey = (e) => {
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    else if (e.key === 'r' || e.key === 'R') reset();
+  };
+  const onVisible = () => { if (document.visibilityState === 'visible' && t.running) keepAwake(true); };
+
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', fit);
+  document.addEventListener('keydown', onKey);
+  document.addEventListener('visibilitychange', onVisible);
+
+  leaveCurrentView = () => {
+    stopTicker();
+    keepAwake(false);
+    window.removeEventListener('resize', fit);
+    document.removeEventListener('fullscreenchange', fit);
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('visibilitychange', onVisible);
+    exitFullscreen();
+  };
+
+  draw();
+  requestAnimationFrame(fit);
+  document.fonts?.ready.then(fit); // re-fit once the web fonts have loaded
+}
+
+// Find the largest font size at which the exercises still fit in their panel.
+// When a part has OR alternatives, try them side by side and stacked, and keep
+// whichever layout allows the bigger text.
+function fitText(panel) {
+  const style = getComputedStyle(panel);
+  const availW = panel.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const availH = panel.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  const content = panel.firstElementChild;
+
+  const largestSize = () => {
+    let lo = 10, hi = 400;
+    while (hi - lo > 1) {
+      const mid = Math.floor((lo + hi) / 2);
+      content.style.fontSize = `${mid}px`;
+      if (content.scrollWidth <= availW && content.scrollHeight <= availH) lo = mid;
+      else hi = mid;
+    }
+    return lo;
+  };
+
+  let best = { dir: 'row', size: 0 };
+  const layouts = content.childElementCount > 1 ? ['row', 'column'] : ['row'];
+  for (const dir of layouts) {
+    content.style.flexDirection = dir;
+    const size = largestSize();
+    if (size > best.size) best = { dir, size };
+  }
+  content.style.flexDirection = best.dir;
+  content.style.fontSize = `${best.size}px`;
+}
+
+/* ---------------- full screen, orientation, wake lock ---------------- */
+
+async function enterFullscreen() {
+  try {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    }
+    await screen.orientation?.lock?.('landscape');
+  } catch {
+    // Not supported (e.g. iPhone, desktop) – the portrait/desktop layout still works.
+  }
+}
+
+function exitFullscreen() {
+  try { screen.orientation?.unlock?.(); } catch { /* ignore */ }
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+
+let wakeLock = null;
+async function keepAwake(on) {
+  try {
+    if (on && !wakeLock && 'wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } else if (!on && wakeLock) {
+      await wakeLock.release();
+      wakeLock = null;
+    }
+  } catch {
+    // Wake lock not available – ignore.
+  }
+}
+
+/* ---------------- sound ---------------- */
+
+let audio = null;
+
+// Phones only allow sound after a tap, so this is called from the Start button.
+function unlockAudio() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  audio ??= new Ctx();
+  if (audio.state === 'suspended') audio.resume();
+}
+
+function beep(kind) {
+  if (!audio) return;
+  const tone = (start, duration, freq) => {
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.type = 'square';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.35, start + 0.01);
+    gain.gain.setValueAtTime(0.35, start + duration - 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(start);
+    osc.stop(start + duration + 0.02);
+  };
+  const t0 = audio.currentTime;
+  if (kind === 'end') {
+    tone(t0, 0.25, 880);
+    tone(t0 + 0.35, 0.25, 880);
+    tone(t0 + 0.7, 1.0, 1320);
+  } else if (kind === 'rest') {
+    tone(t0, 0.5, 440);
+  } else {
+    tone(t0, 0.5, 880);
+  }
+}
+
+load();

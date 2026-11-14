@@ -1,0 +1,105 @@
+{
+  "classes": [
+    {
+      "name": "FBW",
+      "date": "14/11/2026",
+      "time": "20:00",
+      "parts": [
+        {
+          "label": "A",
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "12 DB RDL",
+            "10/10 Single Leg DB Split Squat"
+          ]
+        },
+        {
+          "label": "B",
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "10 Decline Push Ups",
+            "12 Supination Ring Row"
+          ]
+        },
+        {
+          "label": "C",
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "8/8 Single Leg Good Morning",
+              "40 Sec Wall Sit",
+              "20 Sit Ups"
+            ],
+            [
+              "5 BB Pronation Biceps Curl",
+              "5 Sec Hold",
+              "5 BB Pronation Biceps Curl",
+              "5 Sec Hold",
+              "20 Sit Ups"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Re-Power",
+      "date": "15/11/2026",
+      "time": "07:00",
+      "parts": [
+        {
+          "label": "A",
+          "interval": "2:00",
+          "total": "10:00",
+          "options": [
+            [
+              "BB Box Squat",
+              "5/5/4/4/3"
+            ],
+            [
+              "BB Strict Press",
+              "5/5/4/4/3"
+            ]
+          ]
+        },
+        {
+          "label": "B",
+          "interval": "2:30",
+          "total": "10:00",
+          "exercises": [
+            "7/7 Single Arm And Legs Reverse Lunge To Landmine Press",
+            "8 Plate Lu's Raises"
+          ]
+        },
+        {
+          "label": "C",
+          "interval": "2:30",
+          "total": "10:00",
+          "options": [
+            [
+              "5 BB Rack Pull *Heavy*",
+              "10 DB Tempo Elevated Goblet Squat 3*1*3"
+            ],
+            [
+              "8 DB Shoulder Abduction",
+              "10 DB Reverse Fly"
+            ]
+          ]
+        },
+        {
+          "label": "D",
+          "title": "Tabata",
+          "interval": "0:30",
+          "rest": "0:10",
+          "total": "4:00",
+          "exercises": [
+            "1. Russian Twist",
+            "2. V - Ups"
+          ]
+        }
+      ]
+    }
+  ]
+}
