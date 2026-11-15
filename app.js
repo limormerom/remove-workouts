@@ -494,7 +494,9 @@ function fitText(panel, layouts, maxSize = 400) {
     while (hi - lo > 1) {
       const mid = Math.floor((lo + hi) / 2);
       content.style.fontSize = `${mid}px`;
-      if (content.scrollWidth <= availW && content.scrollHeight <= availH) lo = mid;
+      // +1px tolerance: sizes are rounded to whole pixels, and content that is
+      // exactly as wide as the panel must still count as fitting.
+      if (content.scrollWidth <= availW + 1 && content.scrollHeight <= availH + 1) lo = mid;
       else hi = mid;
     }
     return lo;
