@@ -356,17 +356,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--card-bg);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
+  /* No frame: a vertical yellow line separates it from the clock panel */
+  border-left: 3px solid var(--gold);
   padding: 3vh 2.5vw;
-}
-.exercise-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background: var(--gold);
 }
 .exercise-panel .options {
   display: flex;
@@ -417,6 +409,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
     grid-template-rows: auto minmax(0, 1fr);
     padding-top: max(68px, env(safe-area-inset-top));
   }
+  /* Stacked layout: the divider becomes a horizontal line */
+  .exercise-panel { border-left: 0; border-top: 3px solid var(--gold); }
   .clock { font-size: min(24vh, 30vw); }
   .player .heading { font-size: min(3vh, 4.5vw); }
   .round { font-size: min(5vh, 8vw); }
