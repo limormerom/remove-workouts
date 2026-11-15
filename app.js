@@ -256,7 +256,7 @@ function renderHome() {
 /* ---------------- screen 2: class ---------------- */
 
 // TV / landscape screens show a class's parts side by side, filling the screen.
-const tvLayout = window.matchMedia('(orientation: landscape) and (min-width: 900px)');
+const tvLayout = window.matchMedia('(orientation: landscape) and (min-width: 900px) and (min-height: 600px)');
 
 function renderClass(c) {
   const cls = data.classes[c];
@@ -428,7 +428,8 @@ function renderPlayer(c, p) {
 
   const clockPanel = player.querySelector('.clock-panel');
   const fit = () => {
-    // Exercise boxes use a fixed font size (see .ex-box in styles.css).
+    // Exercise boxes: as large as fits, but never above 45px.
+    fitText(exercises, ['column'], 45);
     fitClock(clockPanel, clock, formatTime(info.interval));
   };
   const onKey = (e) => {
@@ -482,14 +483,14 @@ function fitClock(panel, clock, sample) {
 // Find the largest font size at which the exercises still fit in their panel.
 // When a part has OR alternatives, try them side by side and stacked, and keep
 // whichever layout allows the bigger text.
-function fitText(panel, layouts) {
+function fitText(panel, layouts, maxSize = 400) {
   const style = getComputedStyle(panel);
   const availW = panel.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
   const availH = panel.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
   const content = panel.firstElementChild;
 
   const largestSize = () => {
-    let lo = 10, hi = 400;
+    let lo = 10, hi = maxSize + 1;
     while (hi - lo > 1) {
       const mid = Math.floor((lo + hi) / 2);
       content.style.fontSize = `${mid}px`;
