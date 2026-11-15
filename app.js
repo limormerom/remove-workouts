@@ -242,17 +242,16 @@ function renderClass(c) {
     brandHeader(),
     el('div', { class: 'page' },
       el('a', { class: 'back', href: '#/' }, '← All classes'),
-      el('div', { class: 'eyebrow' }, 'Class'),
-      el('h1', {}, cls.name, el('span', { class: 'dot' }, '.')),
+      el('h1', { class: 'class-title' },
+        cls.name,
+        cls.coach && [el('span', { class: 'sep' }, ' · '), el('bdi', { class: 'coach' }, cls.coach)]),
       whenView(cls),
-      cls.coach && el('div', { class: 'coach-line' }, el('bdi', { class: 'coach' }, cls.coach)),
       el('div', { class: 'list' },
         cls.parts.map((part, p) => {
           const info = partInfo(part);
           return el('a', {
             class: 'card',
             href: `#/class/${c}/part/${p}`,
-            onclick: enterFullscreen, // must run inside the click to be allowed
           },
             el('div', { class: 'part-head' },
               el('span', { class: 'part-label' }, part.label),
@@ -286,13 +285,12 @@ function renderPlayer(c, p) {
 
   const player = el('section', { class: 'player' },
     el('div', { class: 'top-buttons' },
-      el('button', { class: 'icon-btn', title: 'Close', 'aria-label': 'Close', onclick: close }, '✕'),
-      el('button', { class: 'icon-btn', title: 'Full screen', 'aria-label': 'Full screen', onclick: enterFullscreen }, '⛶')),
+      el('button', { class: 'icon-btn', title: 'Close', 'aria-label': 'Close', onclick: close }, '✕'),),
     el('div', { class: 'clock-panel' },
       el('div', { class: 'heading' }, el('b', {}, part.label), ' · ',
         info.rest ? `${part.title ? part.title + ' · ' : ''}${shortTime(info.work)} / ${shortTime(info.rest)}`
                   : `${part.title ? part.title + ' · ' : ''}Every ${part.interval}`),
-      info.rest && phase,
+      info.rest > 0 && phase,
       clock, round, totalLeft,
       el('div', { class: 'controls' }, mainBtn, resetBtn)),
     exercises,
@@ -383,7 +381,6 @@ function renderPlayer(c, p) {
   }
 
   function close() {
-    exitFullscreen();
     location.hash = `#/class/${c}`;
   }
 
@@ -395,7 +392,6 @@ function renderPlayer(c, p) {
   const onVisible = () => { if (document.visibilityState === 'visible' && t.running) keepAwake(true); };
 
   window.addEventListener('resize', fit);
-  document.addEventListener('fullscreenchange', fit);
   document.addEventListener('keydown', onKey);
   document.addEventListener('visibilitychange', onVisible);
 
@@ -403,10 +399,8 @@ function renderPlayer(c, p) {
     stopTicker();
     keepAwake(false);
     window.removeEventListener('resize', fit);
-    document.removeEventListener('fullscreenchange', fit);
     document.removeEventListener('keydown', onKey);
     document.removeEventListener('visibilitychange', onVisible);
-    exitFullscreen();
   };
 
   draw();
@@ -445,23 +439,7 @@ function fitText(panel) {
   content.style.fontSize = `${best.size}px`;
 }
 
-/* ---------------- full screen, orientation, wake lock ---------------- */
-
-async function enterFullscreen() {
-  try {
-    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-      await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
-    }
-    await screen.orientation?.lock?.('landscape');
-  } catch {
-    // Not supported (e.g. iPhone, desktop) – the portrait/desktop layout still works.
-  }
-}
-
-function exitFullscreen() {
-  try { screen.orientation?.unlock?.(); } catch { /* ignore */ }
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-}
+/* ---------------- wake lock ---------------- */
 
 let wakeLock = null;
 async function keepAwake(on) {

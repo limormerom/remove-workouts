@@ -182,7 +182,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .class-card .when { margin-bottom: 6px; }
 .page h1 + .when { margin: -16px 0 28px; font-size: 17px; }
 .coach { font-weight: 700; }
-.coach-line { color: var(--faint); font-size: 18px; margin: -18px 0 28px; }
+.class-title { margin-top: 20px !important; }
+.class-title .sep { color: var(--gold); }
+.class-title .coach { color: var(--muted); }
 
 .part-title { color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .class-card .arrow {
