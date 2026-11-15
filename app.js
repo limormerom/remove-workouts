@@ -242,7 +242,7 @@ function renderHome() {
           el('h2', { class: 'day-heading' }, dayHeading(group.key)),
           el('div', { class: 'list' },
             group.items.map(({ cls, i }) =>
-              el('a', { class: 'card class-card', href: `#/class/${i}` },
+              el('a', { class: 'card class-card', href: `#/class/${i}`, onclick: enterFullscreen },
                 el('div', {},
                   formatHour(cls) && el('div', { class: 'when' }, formatHour(cls)),
                   el('div', { class: 'name' },
@@ -276,6 +276,7 @@ function renderClass(c) {
             return el('a', {
               class: 'card part-card',
               href: `#/class/${c}/part/${p}`,
+              onclick: enterFullscreen,
             },
               el('div', { class: 'part-head' },
                 el('span', { class: 'part-label' }, part.label),
@@ -512,6 +513,25 @@ function fitText(panel, layouts, maxSize = 400) {
   content.style.flexDirection = best.dir;
   content.style.fontSize = `${best.size}px`;
   return best.size;
+}
+
+/* ---------------- full screen ---------------- */
+
+// Browsers only allow full screen as a direct result of a tap/click, so this
+// runs in the click handler of the workout and part cards. It stays on while
+// moving between pages (the page never reloads) until the user exits it.
+// Not supported on iPhone; there, "Add to Home Screen" hides the browser bars.
+function enterFullscreen() {
+  const root = document.documentElement;
+  if (document.fullscreenElement || document.webkitFullscreenElement) return;
+  const request = root.requestFullscreen || root.webkitRequestFullscreen;
+  if (!request) return;
+  try {
+    const result = request.call(root, { navigationUI: 'hide' });
+    result?.catch?.(() => {});
+  } catch {
+    // Not allowed here – keep going without full screen.
+  }
 }
 
 /* ---------------- wake lock ---------------- */

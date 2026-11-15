@@ -58,7 +58,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: center;
   gap: 6px;
   gap: 10px;
-  padding: 40px 16px 8px;
+  /* safe-area: room for the phone's status bar when opened from the home screen */
+  padding: max(40px, calc(env(safe-area-inset-top) + 16px)) 16px 8px;
   text-align: center;
 }
 .brand a { display: block; }
@@ -446,7 +447,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
   .class-screen .brand {
     gap: .6vh;
-    padding: 2.5vh 2.5vw 0;
+    padding: max(2.5vh, env(safe-area-inset-top)) 2.5vw 0;
   }
   .class-screen .logo { width: 16vw; }
   .class-screen .tagline { font-size: 1.1vw; }
