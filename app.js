@@ -103,6 +103,26 @@ function optionsView(options) {
   return el('div', { class: 'options' }, nodes);
 }
 
+// A line with no letters (e.g. "5/5/4/4/3") is a rep scheme for the exercise above it.
+const isRepScheme = (line) => !/[a-z]/i.test(line);
+
+// Part view: one box per exercise; rep-scheme lines stay in the box of the
+// exercise above them. With OR, a yellow "OR" separates the alternatives.
+function exerciseBoxesView(options) {
+  const nodes = [];
+  options.forEach((list, i) => {
+    if (i > 0) nodes.push(el('div', { class: 'ex-or' }, 'OR'));
+    const boxes = [];
+    for (const line of list) {
+      const last = boxes[boxes.length - 1];
+      if (last && isRepScheme(line)) last.append(el('span', { class: 'reps' }, line));
+      else boxes.push(el('div', { class: 'ex-box' }, el('span', {}, line)));
+    }
+    nodes.push(el('div', { class: 'ex-group' }, boxes));
+  });
+  return el('div', { class: 'ex-boxes' }, nodes);
+}
+
 /* ---------------- loading ---------------- */
 
 async function load() {
@@ -235,32 +255,54 @@ function renderHome() {
 
 /* ---------------- screen 2: class ---------------- */
 
+// TV / landscape screens show a class's parts side by side, filling the screen.
+const tvLayout = window.matchMedia('(orientation: landscape) and (min-width: 900px)');
+
 function renderClass(c) {
   const cls = data.classes[c];
   document.title = `RE MOVE – ${cls.name}`;
   app.replaceChildren(
-    brandHeader(),
-    el('div', { class: 'page' },
-      el('a', { class: 'back', href: '#/' }, '← All classes'),
-      el('h1', { class: 'class-title' },
-        cls.name,
-        cls.coach && [el('span', { class: 'sep' }, ' · '), el('bdi', { class: 'coach' }, cls.coach)]),
-      whenView(cls),
-      el('div', { class: 'list' },
-        cls.parts.map((part, p) => {
-          const info = partInfo(part);
-          return el('a', {
-            class: 'card',
-            href: `#/class/${c}/part/${p}`,
-          },
-            el('div', { class: 'part-head' },
-              el('span', { class: 'part-label' }, part.label),
-              partMetaView(part, info)),
-            optionsView(info.options));
-        })),
+    el('div', { class: 'class-screen' },
+      brandHeader(),
+      el('div', { class: 'page class-page' },
+        el('a', { class: 'back', href: '#/' }, '← All classes'),
+        el('h1', { class: 'class-title' },
+          cls.name,
+          cls.coach && [el('span', { class: 'sep' }, ' · '), el('bdi', { class: 'coach' }, cls.coach)]),
+        whenView(cls),
+        el('div', { class: 'list parts-grid' },
+          cls.parts.map((part, p) => {
+            const info = partInfo(part);
+            return el('a', {
+              class: 'card part-card',
+              href: `#/class/${c}/part/${p}`,
+            },
+              el('div', { class: 'part-head' },
+                el('span', { class: 'part-label' }, part.label),
+                partMetaView(part, info)),
+              el('div', { class: 'card-body' }, optionsView(info.options)));
+          })),
+      ),
     ),
   );
   window.scrollTo(0, 0);
+
+  // In the TV layout, make the exercise text as large as possible, using the
+  // same size in every part so the screen looks even.
+  const bodies = [...app.querySelectorAll('.card-body')];
+  const fitAll = () => {
+    const contents = bodies.map((b) => b.firstElementChild);
+    if (!tvLayout.matches) {
+      contents.forEach((x) => { x.style.fontSize = ''; x.style.flexDirection = ''; });
+      return;
+    }
+    const size = Math.min(...bodies.map((b) => fitText(b, ['column'])));
+    contents.forEach((x) => { x.style.fontSize = `${size}px`; });
+  };
+  window.addEventListener('resize', fitAll);
+  requestAnimationFrame(fitAll);
+  document.fonts?.ready.then(fitAll);
+  leaveCurrentView = () => window.removeEventListener('resize', fitAll);
 }
 
 /* ---------------- screen 3: full-screen player ---------------- */
@@ -281,7 +323,7 @@ function renderPlayer(c, p) {
   const totalLeft = el('div', { class: 'total-left' });
   const mainBtn = el('button', { class: 'btn-main', onclick: toggle });
   const resetBtn = el('button', { class: 'btn-ghost', onclick: reset }, 'Reset');
-  const exercises = el('div', { class: 'exercise-panel' }, optionsView(info.options));
+  const exercises = el('div', { class: 'exercise-panel' }, exerciseBoxesView(info.options));
 
   const player = el('section', { class: 'player' },
     el('div', { class: 'top-buttons' },
@@ -308,7 +350,7 @@ function renderPlayer(c, p) {
     const resting = info.rest > 0 && !t.done && rem <= info.rest;
     // In a work/rest part the clock counts down the current phase only.
     const shown = info.rest && !resting ? rem - info.rest : rem;
-    clock.textContent = t.done ? 'Done!' : formatTime(shown);
+    clock.replaceChildren(t.done ? el('span', { class: 'done-text' }, 'Done!') : formatTime(shown));
     phase.textContent = t.done ? '' : resting ? 'Rest' : 'Work';
     player.classList.toggle('resting', resting);
     clock.classList.toggle('done', t.done);
@@ -384,7 +426,11 @@ function renderPlayer(c, p) {
     location.hash = `#/class/${c}`;
   }
 
-  const fit = () => fitText(exercises);
+  const clockPanel = player.querySelector('.clock-panel');
+  const fit = () => {
+    // Exercise boxes use a fixed font size (see .ex-box in styles.css).
+    fitClock(clockPanel, clock, formatTime(info.interval));
+  };
   const onKey = (e) => {
     if (e.code === 'Space') { e.preventDefault(); toggle(); }
     else if (e.key === 'r' || e.key === 'R') reset();
@@ -408,10 +454,35 @@ function renderPlayer(c, p) {
   document.fonts?.ready.then(fit); // re-fit once the web fonts have loaded
 }
 
+// Make the countdown as large as its panel allows, leaving room for the other
+// lines (heading, round, total, buttons). Measured with the longest time it will
+// show, so the size doesn't jump while counting down.
+function fitClock(panel, clock, sample) {
+  const saved = [...clock.childNodes];
+  clock.textContent = sample;
+  clock.style.fontSize = '';
+  const style = getComputedStyle(panel);
+  const others = [...panel.children].filter((x) => x !== clock);
+  const othersH = others.reduce((h, x) => h + x.offsetHeight, 0);
+  const gaps = (parseFloat(style.rowGap) || 0) * others.length;
+  const stacked = window.matchMedia('(orientation: portrait)').matches;
+  const availW = panel.clientWidth;
+  const availH = stacked ? window.innerHeight * 0.3 : panel.clientHeight - othersH - gaps;
+  let lo = 10, hi = 1000;
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    clock.style.fontSize = `${mid}px`;
+    if (clock.scrollWidth <= availW && clock.offsetHeight <= availH) lo = mid;
+    else hi = mid;
+  }
+  clock.style.fontSize = `${lo}px`;
+  clock.replaceChildren(...saved);
+}
+
 // Find the largest font size at which the exercises still fit in their panel.
 // When a part has OR alternatives, try them side by side and stacked, and keep
 // whichever layout allows the bigger text.
-function fitText(panel) {
+function fitText(panel, layouts) {
   const style = getComputedStyle(panel);
   const availW = panel.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
   const availH = panel.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
@@ -429,7 +500,7 @@ function fitText(panel) {
   };
 
   let best = { dir: 'row', size: 0 };
-  const layouts = content.childElementCount > 1 ? ['row', 'column'] : ['row'];
+  layouts ??= content.childElementCount > 1 ? ['row', 'column'] : ['row'];
   for (const dir of layouts) {
     content.style.flexDirection = dir;
     const size = largestSize();
@@ -437,6 +508,7 @@ function fitText(panel) {
   }
   content.style.flexDirection = best.dir;
   content.style.fontSize = `${best.size}px`;
+  return best.size;
 }
 
 /* ---------------- wake lock ---------------- */
