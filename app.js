@@ -255,8 +255,9 @@ function renderHome() {
 
 /* ---------------- screen 2: class ---------------- */
 
-// TV / landscape screens show a class's parts side by side, filling the screen.
-const tvLayout = window.matchMedia('(orientation: landscape) and (min-width: 900px) and (min-height: 600px)');
+// Landscape screens (TV and phones held sideways) show a class's parts side by
+// side, filling the screen.
+const tvLayout = window.matchMedia('(orientation: landscape)');
 
 function renderClass(c) {
   const cls = data.classes[c];
