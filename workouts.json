@@ -54,6 +54,49 @@
           ]
         }
       ]
+    },
+    {
+      "name": "FBW",
+      "date": "28/11/2026",
+      "hour": "19:00 - 20:00",
+      "coach": "שירה כספי",
+      "parts": [
+        {
+          "label": "A",
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "16 DB Walking Lunge",
+            "7/7 KB Single Leg Deadlift"
+          ]
+        },
+        {
+          "label": "B",
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "12 Push Ups",
+            "12 Ring Row"
+          ]
+        },
+        {
+          "label": "C",
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "10/10 Single Leg DB Hip Thrust",
+              "40 Sec Wall Sit",
+              "40 Sec Hollow Hold"
+            ],
+            [
+              "12 DB Hammer Curl",
+              "8/8 DB Over Head Triceps Extension",
+              "40 Sec Hollow Hold"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
