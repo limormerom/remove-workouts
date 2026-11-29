@@ -318,6 +318,7 @@ function renderPlayer(c, p) {
   // Timer state
   const t = { round: 1, remaining: info.interval, endAt: 0, running: false, done: false, started: false };
   let ticker = null;
+  let autoClose = null; // goes back to the class page a while after the part ends
 
   const clock = el('div', { class: 'clock' });
   const round = el('div', { class: 'round' });
@@ -386,11 +387,21 @@ function renderPlayer(c, p) {
         beepKind = 'end';
         stopTicker();
         keepAwake(false);
+        scheduleAutoClose(t.endAt);
       }
     }
     if (beepKind) beep(beepKind);
     draw();
   }
+
+  // Two minutes after the part ends, go back to the previous (class) page,
+  // unless it was started again or reset in the meantime.
+  const AUTO_CLOSE_MS = 1 * 60 * 1000;
+  function scheduleAutoClose(endedAt) {
+    cancelAutoClose();
+    autoClose = setTimeout(close, Math.max(0, endedAt + AUTO_CLOSE_MS - now()));
+  }
+  function cancelAutoClose() { clearTimeout(autoClose); autoClose = null; }
 
   function startTicker() { stopTicker(); ticker = setInterval(tick, 100); }
   function stopTicker() { clearInterval(ticker); ticker = null; }
@@ -414,6 +425,7 @@ function renderPlayer(c, p) {
   }
 
   function resetState() {
+    cancelAutoClose();
     Object.assign(t, { round: 1, remaining: info.interval, running: false, done: false, started: false, inRest: false });
   }
 
@@ -430,8 +442,8 @@ function renderPlayer(c, p) {
 
   const clockPanel = player.querySelector('.clock-panel');
   const fit = () => {
-    // Exercise boxes: as large as fits, but never above 45px.
-    fitText(exercises, ['column'], 45);
+    // Exercise boxes: as large as fits, but never above 60px.
+    fitText(exercises, ['column'], 60);
     fitClock(clockPanel, clock, formatTime(info.interval));
   };
   const onKey = (e) => {
@@ -446,6 +458,7 @@ function renderPlayer(c, p) {
 
   leaveCurrentView = () => {
     stopTicker();
+    cancelAutoClose();
     keepAwake(false);
     window.removeEventListener('resize', fit);
     document.removeEventListener('keydown', onKey);
