@@ -1,37 +1,61 @@
-import React, { Fragment } from "react";
+import React from "react";
 import { ExerciseText } from "@components/ExerciseText";
+import {
+  getOptionTitle,
+  groupLinesIntoBoxes,
+  SHARED_OPTIONS_TITLE,
+} from "@/utils/exerciseUtils";
 import styles from "./Options.module.css";
 
 interface Props {
   options: string[][];
   shared: string[];
+  titles: (string | undefined)[];
 }
 
-const Options: React.FC<Props> = ({ options, shared }) => (
-  <div className={styles.options}>
-    {options.map((exercises, optionIndex) => (
-      <Fragment key={optionIndex}>
-        {optionIndex > 0 && <div className={styles.or}>OR</div>}
-        <ul className={styles.exercises}>
-          {exercises.map((exercise, exerciseIndex) => (
-            <li className={styles.exercise} key={exerciseIndex}>
-              <ExerciseText text={exercise} />
-            </li>
+interface GroupProps {
+  lines: string[];
+  title?: string;
+  isShared?: boolean;
+}
+
+const getGroupClassName = (title?: string, isShared?: boolean): string => {
+  if (!title) {
+    return styles.group;
+  }
+
+  return `${styles.group} ${styles.titledGroup} ${isShared ? styles.shared : ""}`;
+};
+
+// One row per exercise; rep-scheme lines stay in the row of their exercise.
+const ExerciseGroup: React.FC<GroupProps> = ({ lines, title, isShared }) => (
+  <section className={getGroupClassName(title, isShared)}>
+    {title && <h3 className={styles.groupTitle}>{title}</h3>}
+    <ul className={styles.exercises}>
+      {groupLinesIntoBoxes(lines).map((boxLines, boxIndex) => (
+        <li className={styles.exercise} key={boxIndex}>
+          {boxLines.map((line, lineIndex) => (
+            <span className={styles.line} key={lineIndex}>
+              <ExerciseText text={line} />
+            </span>
           ))}
-        </ul>
-      </Fragment>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
+
+const Options: React.FC<Props> = ({ options, shared, titles }) => (
+  <div className={styles.options}>
+    {options.map((lines, optionIndex) => (
+      <ExerciseGroup
+        key={optionIndex}
+        lines={lines}
+        title={getOptionTitle(titles, optionIndex, options.length)}
+      />
     ))}
     {shared.length > 0 && (
-      <>
-        <div className={styles.or}>BOTH</div>
-        <ul className={styles.exercises}>
-          {shared.map((exercise, exerciseIndex) => (
-            <li className={styles.exercise} key={exerciseIndex}>
-              <ExerciseText text={exercise} />
-            </li>
-          ))}
-        </ul>
-      </>
+      <ExerciseGroup lines={shared} title={SHARED_OPTIONS_TITLE} isShared />
     )}
   </div>
 );

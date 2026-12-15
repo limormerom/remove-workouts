@@ -19,11 +19,14 @@ const getRest = (part: Part, interval: number): number => {
 };
 
 export const getPartInfo = (part: Part): PartInfo => {
-  const { options, shared } = splitSharedExercises(part.options);
+  const { options, shared, titles } = splitSharedExercises(
+    part.options,
+    part.optionTitles,
+  );
   const intervalText = part.interval ?? part.total;
   const totalText = part.total ?? part.interval;
   if (!intervalText || !totalText) {
-    return { isUntimed: true, options, shared };
+    return { isUntimed: true, options, shared, titles };
   }
   const interval = parseTime(intervalText);
   const total = parseTime(totalText);
@@ -39,6 +42,7 @@ export const getPartInfo = (part: Part): PartInfo => {
     isUntimed: false,
     options,
     shared,
+    titles,
     interval,
     total,
     rounds,

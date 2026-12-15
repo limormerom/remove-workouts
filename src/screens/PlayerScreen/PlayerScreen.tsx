@@ -93,6 +93,7 @@ const PlayerScreen: React.FC<Props> = ({
         <ExerciseBoxes
           options={info.options}
           shared={info.shared}
+          titles={info.titles}
           round={view.highlightedRound}
         />
       </div>

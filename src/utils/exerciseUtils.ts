@@ -26,9 +26,12 @@ const isInEveryOption = (key: string, optionKeys: Set<string>[]): boolean =>
 
 // An exercise that appears in every option is done in all of them, so it is
 // taken out of the options and shown once, under "BOTH".
-export const splitSharedExercises = (options: string[][]): PartOptions => {
+export const splitSharedExercises = (
+  options: string[][],
+  titles: (string | undefined)[] = [],
+): PartOptions => {
   if (options.length < 2) {
-    return { options, shared: [] };
+    return { options, shared: [], titles };
   }
   const optionBoxes = options.map(groupLinesIntoBoxes);
   const optionKeys = optionBoxes.map((boxes) => new Set(boxes.map(getBoxKey)));
@@ -37,18 +40,34 @@ export const splitSharedExercises = (options: string[][]): PartOptions => {
     isInEveryOption(getBoxKey(box), optionKeys),
   );
   if (sharedBoxes.length === 0) {
-    return { options, shared: [] };
+    return { options, shared: [], titles };
   }
   const sharedKeys = new Set(sharedBoxes.map(getBoxKey));
   const remaining = optionBoxes.map((boxes) =>
     boxes.filter((box) => !sharedKeys.has(getBoxKey(box))).flat(),
   );
   if (remaining.every((lines) => lines.length === 0)) {
-    return { options: [options[0]], shared: [] };
+    return { options: [options[0]], shared: [], titles: [titles[0]] };
   }
   if (remaining.some((lines) => lines.length === 0)) {
-    return { options, shared: [] };
+    return { options, shared: [], titles };
   }
 
-  return { options: remaining, shared: sharedBoxes.flat() };
+  return { options: remaining, shared: sharedBoxes.flat(), titles };
 };
+
+// The heading over an option: its own title, else "Option N" when there are
+// several options to tell apart.
+export const getOptionTitle = (
+  titles: (string | undefined)[],
+  optionIndex: number,
+  optionCount: number,
+): string | undefined => {
+  if (optionCount < 2) {
+    return titles[optionIndex];
+  }
+
+  return titles[optionIndex] ?? `Option ${optionIndex + 1}`;
+};
+
+export const SHARED_OPTIONS_TITLE = "Both options";

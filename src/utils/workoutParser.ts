@@ -34,12 +34,28 @@ const toLines = (value: unknown): string[] => {
   return value.map(String);
 };
 
+// An option is either a list of exercises, or
+// { "title": "Upper body", "exercises": [...] } to give it a heading.
+const toOptionLines = (option: unknown): string[] =>
+  isRecord(option) ? toLines(option.exercises) : toLines(option);
+
+const toOptionTitle = (option: unknown): string | undefined =>
+  isRecord(option) ? toFilledText(option.title) : undefined;
+
 const parseOptions = (part: UnknownRecord): string[][] => {
   if (Array.isArray(part.options)) {
-    return part.options.map(toLines);
+    return part.options.map(toOptionLines);
   }
 
   return [toLines(part.exercises)];
+};
+
+const parseOptionTitles = (part: UnknownRecord): (string | undefined)[] => {
+  if (Array.isArray(part.options)) {
+    return part.options.map(toOptionTitle);
+  }
+
+  return [];
 };
 
 const parsePart = (value: unknown): Part => {
@@ -52,6 +68,7 @@ const parsePart = (value: unknown): Part => {
     total: toFilledText(part.total),
     rest: toFilledText(part.rest),
     options: parseOptions(part),
+    optionTitles: parseOptionTitles(part),
   };
 };
 

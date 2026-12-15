@@ -23,7 +23,11 @@ const PartCard: React.FC<Props> = ({ part, partIndex, classIndex }) => {
       </div>
       {/* useFitPartsText finds the bodies by data-fit-body */}
       <div className={styles.body} data-fit-body>
-        <Options options={info.options} shared={info.shared} />
+        <Options
+          options={info.options}
+          shared={info.shared}
+          titles={info.titles}
+        />
       </div>
     </>
   );

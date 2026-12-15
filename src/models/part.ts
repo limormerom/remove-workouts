@@ -5,4 +5,6 @@ export interface Part {
   total?: string;
   rest?: string;
   options: string[][];
+  /** Optional heading per option, e.g. "Upper body" */
+  optionTitles: (string | undefined)[];
 }
