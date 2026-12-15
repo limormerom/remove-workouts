@@ -395,12 +395,18 @@
           "interval": "2:00",
           "total": "10:00",
           "options": [
-            [
-              "BB Sumo Squat 6/5/5/4/4"
-            ],
-            [
-              "BB Deficit Deadlift 6/5/5/4/4"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "BB Sumo Squat 6/5/5/4/4"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "BB Deficit Deadlift 6/5/5/4/4"
+              ]
+            }
           ]
         },
         {
@@ -408,12 +414,18 @@
           "interval": "2:00",
           "total": "10:00",
           "options": [
-            [
-              "BB Push Press 6/5/5/4/4"
-            ],
-            [
-              "BB Inverted Row 6/5/5/4/4"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "BB Push Press 6/5/5/4/4"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "BB Inverted Row 6/5/5/4/4"
+              ]
+            }
           ]
         },
         {
