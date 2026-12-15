@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
+import { Text, type TextColor } from "@components/Text";
 import type { Part, TimedPartInfo, WorkoutClass } from "@/models";
 import { joinClassNames } from "@/utils/classNameUtils";
 import ClockFace from "./components/ClockFace";
@@ -42,8 +43,12 @@ const PlayerScreen: React.FC<Props> = ({
     document.title = `${workoutClass.name} – ${part.label}`;
   }, [workoutClass, part]);
 
-  const { num } = styles;
   const hasPhase = info.rest > 0;
+  const clockColor: TextColor = view.isDone
+    ? "gold"
+    : view.isResting
+      ? "faint"
+      : "text";
   const playerClassName = joinClassNames(
     styles.player,
     view.isResting && styles.resting,
@@ -60,32 +65,45 @@ const PlayerScreen: React.FC<Props> = ({
           aria-label="Close"
           onClick={handleClose}
         >
-          ✕
+          <Text>✕</Text>
         </button>
       </div>
       <div className={styles.clockPanel} ref={panelRef}>
         <div className={styles.heading}>
-          <b>{part.label}</b> · {getPlayerHeading(part, info)}
+          <Text color="muted" isBold>
+            <Text color="gold">{part.label}</Text> ·{" "}
+            {getPlayerHeading(part, info)}
+          </Text>
         </div>
-        {hasPhase && <div className={styles.phase}>{view.phaseLabel}</div>}
-        <div
-          className={joinClassNames(styles.clock, view.isDone && styles.done)}
-          ref={clockRef}
-        >
-          <ClockFace isDone={view.isDone} clockText={view.clockText} />
+        {hasPhase && (
+          <div className={styles.phase}>
+            <Text color={view.isResting ? "faint" : "gold"}>
+              {view.phaseLabel}
+            </Text>
+          </div>
+        )}
+        <div className={styles.clock} ref={clockRef}>
+          <Text color={clockColor}>
+            <ClockFace isDone={view.isDone} clockText={view.clockText} />
+          </Text>
         </div>
         <div className={styles.round}>
-          Round <span className={num}>{view.round}</span> of {info.rounds}
+          <Text>
+            Round <Text color="gold">{view.round}</Text> of {info.rounds}
+          </Text>
         </div>
         <div className={styles.totalLeft}>
-          Total left {view.totalLeftText} / {info.totalText}
+          <Text color="faint">
+            Total left {view.totalLeftText} / {info.totalText}
+          </Text>
         </div>
         <div className={styles.controls}>
+          {/* The buttons set the text color (gold on hover) */}
           <button className={styles.mainButton} onClick={handleToggle}>
-            {view.mainButtonLabel}
+            <Text>{view.mainButtonLabel}</Text>
           </button>
           <button className={styles.ghostButton} onClick={handleReset}>
-            Reset
+            <Text>Reset</Text>
           </button>
         </div>
       </div>

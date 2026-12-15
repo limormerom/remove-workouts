@@ -1,4 +1,5 @@
 import React from "react";
+import { Text } from "@components/Text";
 import type { WorkoutClass } from "@/models";
 import { formatDate } from "@/utils/dateUtils";
 import { formatHour } from "@/utils/workoutUtils";
@@ -17,10 +18,22 @@ const When: React.FC<Props> = ({ workoutClass }) => {
 
   return (
     <div className={styles.when}>
-      {date}
-      {date && hour && <span className={styles.sep}>·</span>}
-      {/* Hour ranges such as 08:00–09:00 read left to right */}
-      {hour && <bdi dir="ltr">{hour}</bdi>}
+      {date && (
+        <Text color="gold" isBold>
+          {date}
+        </Text>
+      )}
+      {date && hour && (
+        <Text color="faint" isBold>
+          ·
+        </Text>
+      )}
+      {/* Text detects the direction: hour ranges such as 08:00–09:00 read left to right */}
+      {hour && (
+        <Text color="gold" isBold>
+          {hour}
+        </Text>
+      )}
     </div>
   );
 };

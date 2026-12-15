@@ -9,17 +9,11 @@
 
 .groupTitle {
   margin: 0 0 4px;
-  color: var(--gold);
   font-size: 12px;
-  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   line-height: 1.4;
 }
-.shared .groupTitle {
-  color: var(--faint);
-}
-
 .exercises {
   list-style: none;
   margin: 0;
@@ -27,19 +21,11 @@
   line-height: 1.3;
 }
 .exercise {
-  color: var(--text);
   padding: 7px 0;
 }
 .exercise + .exercise {
   border-top: 1px solid var(--hairline);
 }
-.line {
-  display: block;
-}
-.line + .line {
-  color: var(--muted);
-}
-
 /* Side-by-side class page: the text size is set by useFitPartsText */
 @media (orientation: landscape) {
   .titledGroup {

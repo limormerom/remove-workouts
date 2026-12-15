@@ -1,4 +1,5 @@
 import React from "react";
+import { Text } from "@components/Text";
 import { groupLinesIntoBoxes } from "@/utils/exerciseUtils";
 import { joinClassNames } from "@/utils/classNameUtils";
 import ExerciseBox from "@/screens/PlayerScreen/components/ExerciseBoxes/components/ExerciseBox";
@@ -21,9 +22,11 @@ const ExerciseGroup: React.FC<Props> = ({ lines, round, title, isShared }) => (
     )}
   >
     {title && (
-      <h3 className={styles.groupTitle}>
-        <bdi>{title}</bdi>
-      </h3>
+      <div className={styles.groupTitle}>
+        <Text color={isShared ? "faint" : "gold"} isBold>
+          {title}
+        </Text>
+      </div>
     )}
     {groupLinesIntoBoxes(lines).map((boxLines, boxIndex) => (
       <ExerciseBox key={boxIndex} lines={boxLines} round={round} />

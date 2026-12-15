@@ -1,4 +1,5 @@
 import React from "react";
+import { Text } from "@components/Text";
 import SchemeText from "@/screens/PlayerScreen/components/ExerciseBoxes/components/SchemeText";
 import styles from "./ExerciseBox.module.css";
 
@@ -12,13 +13,17 @@ const ExerciseBox: React.FC<Props> = ({ lines, round }) => {
 
   return (
     <div className={styles.box}>
-      <span>
-        <SchemeText line={exercise} round={round} />
-      </span>
+      <div>
+        <Text isBold>
+          <SchemeText line={exercise} round={round} />
+        </Text>
+      </div>
       {repLines.map((repLine, index) => (
-        <span className={styles.reps} key={index}>
-          <SchemeText line={repLine} round={round} />
-        </span>
+        <div key={index}>
+          <Text color="muted" isBold>
+            <SchemeText line={repLine} round={round} />
+          </Text>
+        </div>
       ))}
     </div>
   );

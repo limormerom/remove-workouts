@@ -1,6 +1,7 @@
 import React from "react";
 import { Card } from "@components/Card";
 import { ClassName } from "@components/ClassName";
+import { Text } from "@components/Text";
 import type { WorkoutClass } from "@/models";
 import { enterFullscreen } from "@/utils/fullscreenUtils";
 import { formatHour } from "@/utils/workoutUtils";
@@ -24,16 +25,18 @@ const ClassCard: React.FC<Props> = ({ workoutClass, index }) => {
       <div>
         {hasHour && (
           <div className={styles.hour}>
-            <bdi dir="ltr">{hour}</bdi>
+            <Text size="sm" color="gold" isBold>
+              {hour}
+            </Text>
           </div>
         )}
         <div className={styles.name}>
           <ClassName workoutClass={workoutClass} />
         </div>
       </div>
-      <span className={styles.arrow} aria-hidden="true">
-        ←
-      </span>
+      <div className={styles.arrow} aria-hidden="true">
+        <Text color="onAccent">←</Text>
+      </div>
     </Card>
   );
 };

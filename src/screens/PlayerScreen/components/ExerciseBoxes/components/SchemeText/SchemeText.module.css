@@ -2,12 +2,7 @@
 .steps {
   white-space: nowrap;
 }
-.hasCurrent .step,
-.hasCurrent .sep {
-  color: var(--faint);
-}
-.hasCurrent .step.current {
-  color: var(--gold);
+.current {
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.12em;

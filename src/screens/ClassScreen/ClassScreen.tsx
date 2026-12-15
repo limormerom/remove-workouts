@@ -33,9 +33,9 @@ const ClassScreen: React.FC<Props> = ({ workoutClass, classIndex }) => {
       <BrandHeader isCompact />
       <Page className={styles.classPage}>
         <BackButton className={styles.back} to={backTo} />
-        <h1 className={styles.title}>
+        <div className={styles.title}>
           <ClassName workoutClass={workoutClass} />
-        </h1>
+        </div>
         <When workoutClass={workoutClass} />
         <div className={styles.partsGrid} ref={gridRef}>
           {workoutClass.parts.map((part, partIndex) => (

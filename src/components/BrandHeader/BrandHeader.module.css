@@ -14,7 +14,6 @@
   height: auto;
 }
 .tagline {
-  color: var(--muted);
   letter-spacing: .16em;
   font-weight: 600;
   font-size: clamp(14px, 2vw, 18px);

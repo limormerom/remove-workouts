@@ -19,8 +19,6 @@
   align-items: center;
   gap: 0.6em;
   margin: -6px 0;
-  color: var(--gold);
-  font-weight: 700;
   font-size: 12px;
   letter-spacing: 0.14em;
 }

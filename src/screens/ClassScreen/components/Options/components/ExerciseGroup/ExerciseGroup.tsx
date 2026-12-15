@@ -1,5 +1,6 @@
 import React from "react";
 import { ExerciseText } from "@components/ExerciseText";
+import { Text } from "@components/Text";
 import { groupLinesIntoBoxes } from "@/utils/exerciseUtils";
 import { joinClassNames } from "@/utils/classNameUtils";
 import styles from "./ExerciseGroup.module.css";
@@ -19,17 +20,22 @@ const ExerciseGroup: React.FC<Props> = ({ lines, title, isShared }) => (
     )}
   >
     {title && (
-      <h3 className={styles.groupTitle}>
-        <bdi>{title}</bdi>
-      </h3>
+      <div className={styles.groupTitle}>
+        <Text color={isShared ? "faint" : "gold"} isBold>
+          {title}
+        </Text>
+      </div>
     )}
     <ul className={styles.exercises}>
       {groupLinesIntoBoxes(lines).map((boxLines, boxIndex) => (
         <li className={styles.exercise} key={boxIndex}>
           {boxLines.map((line, lineIndex) => (
-            <span className={styles.line} key={lineIndex}>
-              <ExerciseText text={line} />
-            </span>
+            <div key={lineIndex}>
+              {/* Rep-scheme lines under the exercise are dimmer */}
+              <Text color={lineIndex === 0 ? "text" : "muted"}>
+                <ExerciseText text={line} />
+              </Text>
+            </div>
           ))}
         </li>
       ))}

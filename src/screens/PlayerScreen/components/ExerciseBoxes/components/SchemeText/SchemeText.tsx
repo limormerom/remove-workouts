@@ -4,7 +4,7 @@ import {
   splitScheme,
 } from "@/screens/PlayerScreen/utils/repScheme";
 import { ExerciseText } from "@components/ExerciseText";
-import { joinClassNames } from "@/utils/classNameUtils";
+import { Text, type TextColor } from "@components/Text";
 import styles from "./SchemeText.module.css";
 
 interface Props {
@@ -19,27 +19,24 @@ const SchemeText: React.FC<Props> = ({ line, round }) => {
   }
   const currentIndex = getCurrentStepIndex(round, steps.length);
   const hasCurrent = currentIndex >= 0;
+  // Once a round is highlighted, the other numbers dim.
+  const otherColor: TextColor = hasCurrent ? "faint" : "inherit";
 
   return (
     <>
       <ExerciseText text={text} />
-      <span
-        className={joinClassNames(
-          styles.steps,
-          hasCurrent && styles.hasCurrent,
-        )}
-      >
+      {/* The wrapper keeps the scheme on one line */}
+      <span className={styles.steps}>
         {steps.map((step, index) => (
           <Fragment key={index}>
-            {index > 0 && <span className={styles.sep}>/</span>}
-            <span
-              className={joinClassNames(
-                styles.step,
-                index === currentIndex && styles.current,
-              )}
-            >
-              {step}
-            </span>
+            {index > 0 && <Text color={otherColor}>/</Text>}
+            {index === currentIndex && (
+              // The wrapper only underlines this round's number
+              <span className={styles.current}>
+                <Text color="gold">{step}</Text>
+              </span>
+            )}
+            {index !== currentIndex && <Text color={otherColor}>{step}</Text>}
           </Fragment>
         ))}
       </span>

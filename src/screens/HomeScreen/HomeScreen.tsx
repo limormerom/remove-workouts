@@ -4,6 +4,7 @@ import { BackButton } from "@components/BackButton";
 import { BrandHeader } from "@components/BrandHeader";
 import { Notice } from "@components/Notice";
 import { Page } from "@components/Page";
+import { Text } from "@components/Text";
 import type { WorkoutClass } from "@/models";
 import { isToday } from "@/utils/dateUtils";
 import DaySection from "./components/DaySection";
@@ -33,14 +34,24 @@ const HomeScreen: React.FC<Props> = ({ classes, showWeek = false }) => {
       <BrandHeader />
       <Page>
         {showWeek && <BackButton className={styles.back} to="/" />}
-        {groups.length === 0 && <Notice as="p">{emptyText}</Notice>}
+        {groups.length === 0 && (
+          <Notice as="p">
+            <Text>{emptyText}</Text>
+          </Notice>
+        )}
         {groups.map((group, groupIndex) => (
           <DaySection key={`${groupIndex}:${group.key}`} group={group} />
         ))}
         {!showWeek && hasOtherDays && (
           <Link className={styles.weekButton} to="/week">
-            לכל אימוני השבוע
-            <span aria-hidden="true">←</span>
+            <Text size="md" color="gold" isBold>
+              לכל אימוני השבוע
+            </Text>
+            <div aria-hidden="true">
+              <Text size="md" color="gold" isBold>
+                ←
+              </Text>
+            </div>
           </Link>
         )}
       </Page>

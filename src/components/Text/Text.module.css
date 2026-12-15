@@ -1,0 +1,22 @@
+/* Sizes */
+.inheritSize { font-size: inherit; }
+.xs { font-size: 12px; }
+.sm { font-size: 15px; }
+.md { font-size: 16px; }
+.lg { font-size: 17px; }
+.xl { font-size: 19px; }
+.xxl { font-size: 24px; }
+.xxxl { font-size: 28px; }
+
+/* Weight */
+.bold { font-weight: 700; }
+.regular { font-weight: 400; }
+
+/* Colors: the palette in src/styles.css */
+.inheritColor { color: inherit; }
+.text { color: var(--text); }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.gold { color: var(--gold); }
+.onAccent { color: var(--on-accent); }
+.error { color: var(--error); }

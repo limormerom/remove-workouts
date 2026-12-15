@@ -1,5 +1,6 @@
 import React from "react";
 import { Card } from "@components/Card";
+import { Text } from "@components/Text";
 import type { Part } from "@/models";
 import Options from "@/screens/ClassScreen/components/Options";
 import { enterFullscreen } from "@/utils/fullscreenUtils";
@@ -18,7 +19,9 @@ const PartCard: React.FC<Props> = ({ part, partIndex, classIndex }) => {
   const content = (
     <>
       <div className={styles.head}>
-        <span className={styles.label}>{part.label}</span>
+        <div className={styles.label}>
+          <Text color="onAccent">{part.label}</Text>
+        </div>
         <PartMeta part={part} info={info} />
       </div>
       {/* useFitPartsText finds the bodies by data-fit-body */}

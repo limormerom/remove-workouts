@@ -1,9 +1,4 @@
-.meta { color: var(--faint); font-size: 28px; }
-.num {
-  color: var(--text);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
+.meta { font-size: 28px; font-variant-numeric: tabular-nums; }
 
 @media (orientation: landscape) {
   .meta { font-size: max(11px, 1.15vw); line-height: 1.4; }

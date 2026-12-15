@@ -1,7 +1,7 @@
 import React from "react";
+import { Text } from "@components/Text";
 import type { TimedPartInfo } from "@/models";
 import { formatShortTime } from "@/utils/timeUtils";
-import styles from "./PartTiming.module.css";
 
 interface Props {
   info: TimedPartInfo;
@@ -11,15 +11,24 @@ const PartTiming: React.FC<Props> = ({ info }) => {
   if (!info.rest) {
     return (
       <>
-        Every <span className={styles.num}>{info.intervalText}</span>
+        Every{" "}
+        <Text color="text" isBold>
+          {info.intervalText}
+        </Text>
       </>
     );
   }
 
   return (
     <>
-      <span className={styles.num}>{formatShortTime(info.work)}</span> work /{" "}
-      <span className={styles.num}>{formatShortTime(info.rest)}</span> rest
+      <Text color="text" isBold>
+        {formatShortTime(info.work)}
+      </Text>{" "}
+      work /{" "}
+      <Text color="text" isBold>
+        {formatShortTime(info.rest)}
+      </Text>{" "}
+      rest
     </>
   );
 };

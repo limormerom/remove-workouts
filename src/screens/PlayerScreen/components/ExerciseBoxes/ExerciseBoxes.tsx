@@ -1,4 +1,5 @@
 import React, { Fragment } from "react";
+import { Text } from "@components/Text";
 import { getOptionTitle, SHARED_OPTIONS_TITLE } from "@/utils/exerciseUtils";
 import ExerciseGroup from "./components/ExerciseGroup";
 import styles from "./ExerciseBoxes.module.css";
@@ -14,7 +15,11 @@ const ExerciseBoxes: React.FC<Props> = ({ options, shared, titles, round }) => (
   <div className={styles.boxes}>
     {options.map((lines, optionIndex) => (
       <Fragment key={optionIndex}>
-        {optionIndex > 0 && <div className={styles.or}>OR</div>}
+        {optionIndex > 0 && (
+          <div className={styles.or}>
+            <Text color="gold">OR</Text>
+          </div>
+        )}
         <ExerciseGroup
           lines={lines}
           round={round}
