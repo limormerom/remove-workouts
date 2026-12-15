@@ -23,7 +23,7 @@ const PartCard: React.FC<Props> = ({ part, partIndex, classIndex }) => {
         <PartMeta part={part} info={info} />
       </div>
       <div className="card-body">
-        <Options options={info.options} />
+        <Options options={info.options} shared={info.shared} />
       </div>
     </>
   );

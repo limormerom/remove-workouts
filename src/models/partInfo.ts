@@ -1,11 +1,11 @@
-export interface UntimedPartInfo {
+import type { PartOptions } from "./partOptions";
+
+export interface UntimedPartInfo extends PartOptions {
   isUntimed: true;
-  options: string[][];
 }
 
-export interface TimedPartInfo {
+export interface TimedPartInfo extends PartOptions {
   isUntimed: false;
-  options: string[][];
   interval: number;
   total: number;
   rounds: number;

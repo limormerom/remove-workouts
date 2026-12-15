@@ -2,9 +2,10 @@ import React, { Fragment } from "react";
 
 interface Props {
   options: string[][];
+  shared: string[];
 }
 
-const Options: React.FC<Props> = ({ options }) => (
+const Options: React.FC<Props> = ({ options, shared }) => (
   <div className="options">
     {options.map((exercises, optionIndex) => (
       <Fragment key={optionIndex}>
@@ -16,6 +17,16 @@ const Options: React.FC<Props> = ({ options }) => (
         </ul>
       </Fragment>
     ))}
+    {shared.length > 0 && (
+      <>
+        <div className="or">BOTH</div>
+        <ul>
+          {shared.map((exercise, exerciseIndex) => (
+            <li key={exerciseIndex}>{exercise}</li>
+          ))}
+        </ul>
+      </>
+    )}
   </div>
 );
 

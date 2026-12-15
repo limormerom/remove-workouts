@@ -1,4 +1,5 @@
 import type { Part, PartInfo, WorkoutClass } from "@/models";
+import { splitSharedExercises } from "@/utils/exerciseUtils";
 import { getStartOfToday, parseDate } from "@/utils/dateUtils";
 import { formatTime, parseTime } from "@/utils/timeUtils";
 import { parseWorkouts } from "@/utils/workoutParser";
@@ -18,11 +19,11 @@ const getRest = (part: Part, interval: number): number => {
 };
 
 export const getPartInfo = (part: Part): PartInfo => {
-  const { options } = part;
+  const { options, shared } = splitSharedExercises(part.options);
   const intervalText = part.interval ?? part.total;
   const totalText = part.total ?? part.interval;
   if (!intervalText || !totalText) {
-    return { isUntimed: true, options };
+    return { isUntimed: true, options, shared };
   }
   const interval = parseTime(intervalText);
   const total = parseTime(totalText);
@@ -37,6 +38,7 @@ export const getPartInfo = (part: Part): PartInfo => {
   return {
     isUntimed: false,
     options,
+    shared,
     interval,
     total,
     rounds,

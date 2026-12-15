@@ -1,25 +1,8 @@
-const LETTER_PATTERN = /[a-z]/i;
 const ROUND_SCHEME_PATTERN = /(\d+(?:\s*\/\s*\d+){2,})\s*$/;
-
 interface SplitScheme {
   text: string;
   steps: string[] | null;
 }
-
-const isRepScheme = (line: string): boolean => !LETTER_PATTERN.test(line);
-
-const addLineToBoxes = (boxes: string[][], line: string): string[][] => {
-  const lastBox = boxes.at(-1);
-  if (!lastBox || !isRepScheme(line)) {
-    return [...boxes, [line]];
-  }
-  lastBox.push(line);
-
-  return boxes;
-};
-
-export const groupLinesIntoBoxes = (lines: string[]): string[][] =>
-  lines.reduce<string[][]>(addLineToBoxes, []);
 
 export const splitScheme = (line: string): SplitScheme => {
   const match = ROUND_SCHEME_PATTERN.exec(line);
