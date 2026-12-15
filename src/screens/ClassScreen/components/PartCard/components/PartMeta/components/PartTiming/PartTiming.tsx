@@ -18,10 +18,8 @@ const PartTiming: React.FC<Props> = ({ info }) => {
 
   return (
     <>
-      <span className={styles.num}>{formatShortTime(info.work, "sec")}</span>{" "}
-      work /{" "}
-      <span className={styles.num}>{formatShortTime(info.rest, "sec")}</span>{" "}
-      rest
+      <span className={styles.num}>{formatShortTime(info.work)}</span> work /{" "}
+      <span className={styles.num}>{formatShortTime(info.rest)}</span> rest
     </>
   );
 };

@@ -8,7 +8,7 @@ interface Props {
 
 const ClockFace: React.FC<Props> = ({ isDone, clockText }) => {
   if (isDone) {
-    return <span className={styles.doneText}>סיום!</span>;
+    return <span className={styles.doneText}>Done!</span>;
   }
 
   return clockText;

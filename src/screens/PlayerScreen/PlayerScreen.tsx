@@ -52,12 +52,12 @@ const PlayerScreen: React.FC<Props> = ({
   );
 
   return (
-    <section className={playerClassName}>
+    <section className={playerClassName} dir="ltr">
       <div className={styles.topButtons}>
         <button
           className={styles.iconButton}
-          title="סגירה"
-          aria-label="סגירה"
+          title="Close"
+          aria-label="Close"
           onClick={handleClose}
         >
           ✕
@@ -75,21 +75,21 @@ const PlayerScreen: React.FC<Props> = ({
           <ClockFace isDone={view.isDone} clockText={view.clockText} />
         </div>
         <div className={styles.round}>
-          סבב <span className={num}>{view.round}</span> מתוך {info.rounds}
+          Round <span className={num}>{view.round}</span> of {info.rounds}
         </div>
         <div className={styles.totalLeft}>
-          נותרו {view.totalLeftText} מתוך {info.totalText}
+          Total left {view.totalLeftText} / {info.totalText}
         </div>
         <div className={styles.controls}>
           <button className={styles.mainButton} onClick={handleToggle}>
             {view.mainButtonLabel}
           </button>
           <button className={styles.ghostButton} onClick={handleReset}>
-            איפוס
+            Reset
           </button>
         </div>
       </div>
-      <div className={styles.exercisePanel} ref={exercisesRef} dir="ltr">
+      <div className={styles.exercisePanel} ref={exercisesRef}>
         <ExerciseBoxes
           options={info.options}
           shared={info.shared}

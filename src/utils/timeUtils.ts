@@ -21,9 +21,9 @@ export const formatTime = (ms: number): string => {
   return `${minutes}:${seconds}`;
 };
 
-export const formatShortTime = (ms: number, secondsUnit = "שנ׳"): string => {
+export const formatShortTime = (ms: number): string => {
   if (ms < MS_IN_MINUTE) {
-    return `${ms / MS_IN_SECOND} ${secondsUnit}`;
+    return `${ms / MS_IN_SECOND} sec`;
   }
 
   return formatTime(ms);
