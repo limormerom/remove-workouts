@@ -1,2 +1,5 @@
 *:Zone.Identifier
 Part*.jpg
+
+node_modules
+dist
