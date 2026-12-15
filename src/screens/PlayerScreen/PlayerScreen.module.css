@@ -126,6 +126,9 @@
   border-inline-end: 3px solid var(--gold);
   padding: 3vh 2.5vw;
 }
+/* Center the exercises vertically when they don't fill the panel. Auto margins
+   (not align-items: center) keep the top reachable when the list scrolls. */
+.exercisePanel > * { margin-block: auto; }
 
 /* Portrait fallback: stack the clock above the exercises */
 @media (orientation: portrait) {
