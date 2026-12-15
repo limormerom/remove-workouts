@@ -224,6 +224,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card .options { font-size: 19px; }
 .card ul { list-style: none; margin: 0; padding: 0; line-height: 1.6; }
 .card li { color: var(--text); }
+
+/* Hebrew notes in exercises (*כבד*): smaller and lighter */
+.note {
+  font-size: .75em;
+  font-weight: 400;
+  color: var(--faint);
+}
 .card .or {
   display: flex;
   align-items: center;

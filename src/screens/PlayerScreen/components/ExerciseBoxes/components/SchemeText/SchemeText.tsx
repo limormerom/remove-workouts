@@ -3,6 +3,7 @@ import {
   getCurrentStepIndex,
   splitScheme,
 } from "@/screens/PlayerScreen/utils/repScheme";
+import { ExerciseText } from "@components/ExerciseText";
 import { joinClassNames } from "@/utils/classNameUtils";
 
 interface Props {
@@ -13,14 +14,14 @@ interface Props {
 const SchemeText: React.FC<Props> = ({ line, round }) => {
   const { text, steps } = splitScheme(line);
   if (!steps) {
-    return line;
+    return <ExerciseText text={line} />;
   }
   const currentIndex = getCurrentStepIndex(round, steps.length);
   const hasCurrent = currentIndex >= 0;
 
   return (
     <>
-      {text}
+      <ExerciseText text={text} />
       <span
         className={joinClassNames("rep-steps", hasCurrent && "has-current")}
       >

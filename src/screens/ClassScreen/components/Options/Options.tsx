@@ -1,4 +1,5 @@
 import React, { Fragment } from "react";
+import { ExerciseText } from "@components/ExerciseText";
 
 interface Props {
   options: string[][];
@@ -12,7 +13,9 @@ const Options: React.FC<Props> = ({ options, shared }) => (
         {optionIndex > 0 && <div className="or">OR</div>}
         <ul>
           {exercises.map((exercise, exerciseIndex) => (
-            <li key={exerciseIndex}>{exercise}</li>
+            <li key={exerciseIndex}>
+              <ExerciseText text={exercise} />
+            </li>
           ))}
         </ul>
       </Fragment>
@@ -22,7 +25,9 @@ const Options: React.FC<Props> = ({ options, shared }) => (
         <div className="or">BOTH</div>
         <ul>
           {shared.map((exercise, exerciseIndex) => (
-            <li key={exerciseIndex}>{exercise}</li>
+            <li key={exerciseIndex}>
+              <ExerciseText text={exercise} />
+            </li>
           ))}
         </ul>
       </>
