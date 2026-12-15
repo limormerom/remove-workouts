@@ -20,15 +20,23 @@ export function enterFullscreen() {
 
 /* ---------------- wake lock ---------------- */
 
+// `wanted` is what the page asks for now. The request is async, so a pause or
+// leaving the page can happen before it resolves; the lock is then released
+// right away instead of keeping the screen on.
 let wakeLock = null;
+let wanted = false;
 export async function keepAwake(on) {
+  wanted = on;
   try {
     if (on && !wakeLock && 'wakeLock' in navigator) {
-      wakeLock = await navigator.wakeLock.request('screen');
-      wakeLock.addEventListener('release', () => { wakeLock = null; });
+      const lock = await navigator.wakeLock.request('screen');
+      if (!wanted || wakeLock) { await lock.release(); return; }
+      wakeLock = lock;
+      lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; });
     } else if (!on && wakeLock) {
-      await wakeLock.release();
+      const lock = wakeLock;
       wakeLock = null;
+      await lock.release();
     }
   } catch {
     // Wake lock not available – ignore.

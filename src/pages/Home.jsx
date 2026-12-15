@@ -11,8 +11,8 @@ export default function Home({ classes }) {
       <BrandHeader />
       <div className="page">
         {!classes.length && <p className="notice">No upcoming classes.</p>}
-        {classesByDate(classes).map((group) => (
-          <section className="day" key={group.key}>
+        {classesByDate(classes).map((group, g) => (
+          <section className="day" key={`${g}:${group.key}`}>
             <h2 className="day-heading">{dayHeading(group.key)}</h2>
             <div className="list">
               {group.items.map(({ cls, i }) => (

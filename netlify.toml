@@ -1,0 +1,8 @@
+# The site is now built with Vite: Netlify must run the build and publish dist/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 7 needs Node 20.19 or newer.
+  NODE_VERSION = "22"

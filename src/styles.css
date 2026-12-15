@@ -292,7 +292,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .clock {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: min(36vh, 14.5vw); /* starting size; app.js enlarges it to fill the panel */
+  font-size: min(36vh, 14.5vw); /* starting size; fitClock() in src/lib/device.js enlarges it to fill the panel */
   line-height: 1;
   white-space: nowrap;
   letter-spacing: -0.02em;
@@ -373,7 +373,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   flex-direction: column;
   width: 100%;
   gap: .3em;
-  font-size: 45px; /* largest size; app.js shrinks it when the boxes don't fit */
+  font-size: 45px; /* largest size; fitText() in src/lib/device.js shrinks it when the boxes don't fit */
 }
 .ex-group { display: flex; flex-direction: column; gap: .3em; }
 .ex-box {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Component, useEffect, useMemo, useState } from 'react';
 import { BrandHeader } from './components/common.jsx';
 import Home from './pages/Home.jsx';
 import ClassPage from './pages/ClassPage.jsx';
@@ -48,15 +48,37 @@ export default function App() {
   return <Router classes={state.classes} />;
 }
 
+// Shown when a page fails to render (e.g. an unexpected value in workouts.json).
+function ErrorPage({ message }) {
+  return (
+    <div className="page">
+      <a className="back" href="#/">← All classes</a>
+      <p className="error">Error in workouts.json: {message}</p>
+    </div>
+  );
+}
+
+// Catches errors while rendering a page, so one bad class doesn't blank the
+// whole app. Keyed by the route, so moving to another page clears the error.
+class ErrorBoundary extends Component {
+  state = { error: null };
+  static getDerivedStateFromError(error) { return { error }; }
+  render() {
+    return this.state.error ? <ErrorPage message={this.state.error.message} /> : this.props.children;
+  }
+}
+
 function Router({ classes }) {
   const hash = useHash();
   const [kind, c, sub, p] = hash.replace(/^#\/?/, '').split('/');
-  const cls = kind === 'class' ? classes[c] : null;
+  // Only whole numbers are class/part indexes ("length" or "__proto__" are not).
+  const isIndex = (x) => /^\d+$/.test(x ?? '');
+  const cls = kind === 'class' && isIndex(c) ? classes[c] : null;
 
   // partInfo throws on bad times in workouts.json; show that as an error page.
   const view = useMemo(() => {
     try {
-      const part = cls && sub === 'part' ? cls.parts[p] : null;
+      const part = cls && sub === 'part' && isIndex(p) ? cls.parts[p] : null;
       const info = part && partInfo(part);
       if (info && !info.untimed) return { page: 'player', part, info };
       if (cls) {
@@ -69,21 +91,20 @@ function Router({ classes }) {
     }
   }, [cls, sub, p]);
 
-  switch (view.page) {
-    case 'player':
-      // key: a fresh timer for each part
-      return <Player key={`${c}/${p}`} cls={cls} classIndex={Number(c)} part={view.part} info={view.info} />;
-    case 'class':
-      return <ClassPage key={c} cls={cls} index={Number(c)} />;
-    case 'error':
-      return (
-        <div className="page">
-          <a className="back" href="#/">← All classes</a>
-          <p className="error">Error in workouts.json: {view.message}</p>
-        </div>
-      );
-    default:
-      return <Home classes={classes} />;
+  return <ErrorBoundary key={hash}>{renderView()}</ErrorBoundary>;
+
+  function renderView() {
+    switch (view.page) {
+      case 'player':
+        // key: a fresh timer for each part
+        return <Player key={`${c}/${p}`} cls={cls} classIndex={Number(c)} part={view.part} info={view.info} />;
+      case 'class':
+        return <ClassPage key={c} cls={cls} index={Number(c)} />;
+      case 'error':
+        return <ErrorPage message={view.message} />;
+      default:
+        return <Home classes={classes} />;
+    }
   }
 }
 
