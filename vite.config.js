@@ -1,9 +1,17 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { fileURLToPath, URL } from "node:url";
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-// base: './' so the built site works from any folder (e.g. GitHub Pages).
 export default defineConfig({
-  base: './',
+  base: "./",
   plugins: [react()],
+  resolve: {
+    alias: {
+      "@components": fileURLToPath(
+        new URL("./src/components", import.meta.url),
+      ),
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
   server: { port: 8765 },
 });
