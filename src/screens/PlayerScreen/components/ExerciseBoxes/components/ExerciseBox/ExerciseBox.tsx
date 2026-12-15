@@ -1,5 +1,6 @@
 import React from "react";
 import SchemeText from "@/screens/PlayerScreen/components/ExerciseBoxes/components/SchemeText";
+import styles from "./ExerciseBox.module.css";
 
 interface Props {
   lines: string[];
@@ -10,12 +11,12 @@ const ExerciseBox: React.FC<Props> = ({ lines, round }) => {
   const [exercise, ...repLines] = lines;
 
   return (
-    <div className="ex-box">
+    <div className={styles.box}>
       <span>
         <SchemeText line={exercise} round={round} />
       </span>
       {repLines.map((repLine, index) => (
-        <span className="reps" key={index}>
+        <span className={styles.reps} key={index}>
           <SchemeText line={repLine} round={round} />
         </span>
       ))}

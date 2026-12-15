@@ -1,10 +1,14 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router";
+import { BackLink } from "@components/BackLink";
 import { BrandHeader } from "@components/BrandHeader";
+import { Notice } from "@components/Notice";
+import { Page } from "@components/Page";
 import type { WorkoutClass } from "@/models";
 import { isToday } from "@/utils/dateUtils";
 import DaySection from "./components/DaySection";
 import { getClassesByDate } from "./utils/classesByDate";
+import styles from "./HomeScreen.module.css";
 
 interface Props {
   classes: WorkoutClass[];
@@ -24,31 +28,24 @@ const HomeScreen: React.FC<Props> = ({ classes, showWeek = false }) => {
     ? allGroups
     : allGroups.filter((group) => isToday(group.key));
   const hasOtherDays = allGroups.length > groups.length;
+  const emptyText = showWeek ? "No upcoming classes." : "No workout today.";
 
   return (
     <>
       <BrandHeader />
-      <div className="page">
-        {showWeek && (
-          <Link className="back" to="/">
-            ← Today
-          </Link>
-        )}
-        {groups.length === 0 && (
-          <p className="notice">
-            {showWeek ? "No upcoming classes." : "No workout today."}
-          </p>
-        )}
+      <Page>
+        {showWeek && <BackLink className={styles.back} to="/" label="Today" />}
+        {groups.length === 0 && <Notice as="p">{emptyText}</Notice>}
         {groups.map((group, groupIndex) => (
           <DaySection key={`${groupIndex}:${group.key}`} group={group} />
         ))}
         {!showWeek && hasOtherDays && (
-          <Link className="week-button" to="/week">
+          <Link className={styles.weekButton} to="/week">
             Rest of the week
             <span aria-hidden="true">→</span>
           </Link>
         )}
-      </div>
+      </Page>
     </>
   );
 };

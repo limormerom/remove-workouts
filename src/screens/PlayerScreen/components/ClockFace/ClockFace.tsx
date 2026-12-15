@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./ClockFace.module.css";
 
 interface Props {
   isDone: boolean;
@@ -7,7 +8,7 @@ interface Props {
 
 const ClockFace: React.FC<Props> = ({ isDone, clockText }) => {
   if (isDone) {
-    return <span className="done-text">Done!</span>;
+    return <span className={styles.doneText}>Done!</span>;
   }
 
   return clockText;

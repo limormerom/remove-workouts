@@ -2,6 +2,7 @@ import React, { Fragment } from "react";
 import type { WorkoutClass } from "@/models";
 import { formatDate } from "@/utils/dateUtils";
 import { formatHour } from "@/utils/workoutUtils";
+import styles from "./When.module.css";
 
 interface Props {
   workoutClass: WorkoutClass;
@@ -17,10 +18,10 @@ const When: React.FC<Props> = ({ workoutClass }) => {
   }
 
   return (
-    <div className="when">
+    <div className={styles.when}>
       {texts.map((text, index) => (
         <Fragment key={index}>
-          {index > 0 && <span className="sep">·</span>}
+          {index > 0 && <span className={styles.sep}>·</span>}
           {text}
         </Fragment>
       ))}

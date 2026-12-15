@@ -1,9 +1,10 @@
 import React from "react";
-import { Link } from "react-router";
+import { Card } from "@components/Card";
 import { ClassName } from "@components/ClassName";
 import type { WorkoutClass } from "@/models";
 import { enterFullscreen } from "@/utils/fullscreenUtils";
 import { formatHour } from "@/utils/workoutUtils";
+import styles from "./ClassCard.module.css";
 
 interface Props {
   workoutClass: WorkoutClass;
@@ -15,21 +16,21 @@ const ClassCard: React.FC<Props> = ({ workoutClass, index }) => {
   const hasHour = Boolean(hour);
 
   return (
-    <Link
-      className="card class-card"
+    <Card
+      className={styles.classCard}
       to={`/class/${index}`}
       onClick={enterFullscreen}
     >
       <div>
-        {hasHour && <div className="when">{hour}</div>}
-        <div className="name">
+        {hasHour && <div className={styles.hour}>{hour}</div>}
+        <div className={styles.name}>
           <ClassName workoutClass={workoutClass} />
         </div>
       </div>
-      <span className="arrow" aria-hidden="true">
+      <span className={styles.arrow} aria-hidden="true">
         →
       </span>
-    </Link>
+    </Card>
   );
 };
 

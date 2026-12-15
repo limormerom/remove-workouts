@@ -1,5 +1,6 @@
 import React from "react";
 import type { WorkoutClass } from "@/models";
+import styles from "./ClassName.module.css";
 
 interface Props {
   workoutClass: WorkoutClass;
@@ -13,8 +14,8 @@ const ClassName: React.FC<Props> = ({ workoutClass }) => {
       {workoutClass.name}
       {hasCoach && (
         <>
-          <span className="sep"> · </span>
-          <bdi className="coach">{workoutClass.coach}</bdi>
+          <span className={styles.sep}> · </span>
+          <bdi className={styles.coach}>{workoutClass.coach}</bdi>
         </>
       )}
     </>

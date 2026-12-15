@@ -1,0 +1,11 @@
+.box {
+  background: linear-gradient(180deg, #ffffff0d, #ffffff04);
+  border: 2px solid #f5b51473;
+  border-radius: .45em;
+  padding: .2em .5em .25em;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.reps { display: block; }

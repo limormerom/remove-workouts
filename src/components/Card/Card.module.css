@@ -1,0 +1,26 @@
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  transition: border-color .18s, transform .18s;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity .18s;
+}
+.card:hover, .card:focus-visible {
+  border-color: var(--hairline-hot);
+  transform: translateY(-2px);
+  outline: none;
+}
+.card:hover::before, .card:focus-visible::before { opacity: 1; }

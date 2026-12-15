@@ -1,17 +1,17 @@
 import React from "react";
-import { Link } from "react-router";
+import { BackLink } from "@components/BackLink";
+import { Page } from "@components/Page";
+import styles from "./ErrorPage.module.css";
 
 interface Props {
   message: string;
 }
 
 const ErrorPage: React.FC<Props> = ({ message }) => (
-  <div className="page">
-    <Link className="back" to="/">
-      ← All classes
-    </Link>
-    <p className="error">Error in workouts.json: {message}</p>
-  </div>
+  <Page>
+    <BackLink to="/" label="All classes" />
+    <p className={styles.error}>Error in workouts.json: {message}</p>
+  </Page>
 );
 
 export default ErrorPage;

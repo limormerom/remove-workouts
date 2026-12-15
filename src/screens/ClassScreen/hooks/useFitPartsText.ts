@@ -15,7 +15,9 @@ const fitAllParts = (grid: HTMLElement | null) => {
   if (!grid) {
     return;
   }
-  const bodies = [...grid.querySelectorAll(".card-body")].filter(isHTMLElement);
+  const bodies = [...grid.querySelectorAll("[data-fit-body]")].filter(
+    isHTMLElement,
+  );
   const contents = bodies
     .map((body) => body.firstElementChild)
     .filter(isHTMLElement);

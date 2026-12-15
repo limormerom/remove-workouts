@@ -1,6 +1,9 @@
 import React from "react";
 import { BrandHeader } from "@components/BrandHeader";
+import { Notice } from "@components/Notice";
+import { Page } from "@components/Page";
 import { getErrorMessage } from "@/utils/errorUtils";
+import styles from "./FilePickerScreen.module.css";
 
 interface Props {
   error?: string;
@@ -33,8 +36,8 @@ const FilePickerScreen: React.FC<Props> = ({
   return (
     <>
       <BrandHeader />
-      <div className="page">
-        <div className="notice">
+      <Page>
+        <Notice>
           <p>
             The browser blocked loading <code>workouts.json</code> automatically
             (this happens when the page is opened straight from a file).
@@ -43,17 +46,18 @@ const FilePickerScreen: React.FC<Props> = ({
             Pick the file below, or run <code>npm run dev</code> in this folder
             and open <code>http://localhost:8765</code>.
           </p>
-          {hasError && <p className="error">{error}</p>}
-          <label>
+          {hasError && <p className={styles.error}>{error}</p>}
+          <label className={styles.pickButton}>
             Choose workouts.json
             <input
+              className={styles.fileInput}
               type="file"
               accept=".json,application/json"
               onChange={handleFileChange}
             />
           </label>
-        </div>
-      </div>
+        </Notice>
+      </Page>
     </>
   );
 };

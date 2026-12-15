@@ -1,0 +1,6 @@
+/* Hebrew notes in exercises (*כבד*): smaller and lighter */
+.note {
+  font-size: .75em;
+  font-weight: 400;
+  color: var(--faint);
+}

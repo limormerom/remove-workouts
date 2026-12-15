@@ -5,6 +5,7 @@ import {
 } from "@/screens/PlayerScreen/utils/repScheme";
 import { ExerciseText } from "@components/ExerciseText";
 import { joinClassNames } from "@/utils/classNameUtils";
+import styles from "./SchemeText.module.css";
 
 interface Props {
   line: string;
@@ -23,15 +24,18 @@ const SchemeText: React.FC<Props> = ({ line, round }) => {
     <>
       <ExerciseText text={text} />
       <span
-        className={joinClassNames("rep-steps", hasCurrent && "has-current")}
+        className={joinClassNames(
+          styles.steps,
+          hasCurrent && styles.hasCurrent,
+        )}
       >
         {steps.map((step, index) => (
           <Fragment key={index}>
-            {index > 0 && <span className="rep-sep">/</span>}
+            {index > 0 && <span className={styles.sep}>/</span>}
             <span
               className={joinClassNames(
-                "rep-step",
-                index === currentIndex && "current",
+                styles.step,
+                index === currentIndex && styles.current,
               )}
             >
               {step}

@@ -1,0 +1,18 @@
+/* One box per exercise (yellow bar on top), stacked from the top */
+.boxes {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: .3em;
+  font-size: 45px; /* largest size; fitText() in src/utils/fitUtils.ts shrinks it when the boxes don't fit */
+}
+.group { display: flex; flex-direction: column; gap: .3em; }
+.or {
+  align-self: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--gold);
+  font-size: .8em;
+  line-height: 1;
+  letter-spacing: .04em;
+}

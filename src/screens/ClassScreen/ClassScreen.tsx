@@ -1,12 +1,14 @@
 import React, { useEffect, useRef } from "react";
-import { Link } from "react-router";
+import { BackLink } from "@components/BackLink";
 import { BrandHeader } from "@components/BrandHeader";
 import { ClassName } from "@components/ClassName";
+import { Page } from "@components/Page";
 import type { WorkoutClass } from "@/models";
 import { isToday } from "@/utils/dateUtils";
 import PartCard from "./components/PartCard";
 import When from "./components/When";
 import { useFitPartsText } from "./hooks/useFitPartsText";
+import styles from "./ClassScreen.module.css";
 
 interface Props {
   workoutClass: WorkoutClass;
@@ -24,19 +26,19 @@ const ClassScreen: React.FC<Props> = ({ workoutClass, classIndex }) => {
   useFitPartsText(gridRef, workoutClass);
 
   const isTodayClass = isToday(workoutClass.date);
+  const backTo = isTodayClass ? "/" : "/week";
+  const backLabel = isTodayClass ? "Today" : "This week";
 
   return (
-    <div className="class-screen">
-      <BrandHeader />
-      <div className="page class-page">
-        <Link className="back" to={isTodayClass ? "/" : "/week"}>
-          {isTodayClass ? "← Today" : "← This week"}
-        </Link>
-        <h1 className="class-title">
+    <div className={styles.classScreen}>
+      <BrandHeader isCompact />
+      <Page className={styles.classPage}>
+        <BackLink className={styles.back} to={backTo} label={backLabel} />
+        <h1 className={styles.title}>
           <ClassName workoutClass={workoutClass} />
         </h1>
         <When workoutClass={workoutClass} />
-        <div className="list parts-grid" ref={gridRef}>
+        <div className={styles.partsGrid} ref={gridRef}>
           {workoutClass.parts.map((part, partIndex) => (
             <PartCard
               key={partIndex}
@@ -46,7 +48,7 @@ const ClassScreen: React.FC<Props> = ({ workoutClass, classIndex }) => {
             />
           ))}
         </div>
-      </div>
+      </Page>
     </div>
   );
 };

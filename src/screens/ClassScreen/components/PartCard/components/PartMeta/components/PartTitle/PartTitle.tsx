@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./PartTitle.module.css";
 
 interface Props {
   title?: string;
@@ -12,7 +13,7 @@ const PartTitle: React.FC<Props> = ({ title, hasSeparator = false }) => {
 
   return (
     <>
-      <span className="part-title">{title}</span>
+      <span className={styles.title}>{title}</span>
       {hasSeparator && " · "}
     </>
   );

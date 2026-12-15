@@ -1,0 +1,12 @@
+.pickButton {
+  display: inline-flex;
+  margin-top: 12px;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  color: var(--on-accent);
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.fileInput { display: none; }
+.error { color: #ff7a66; }

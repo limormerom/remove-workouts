@@ -1,12 +1,11 @@
 import React from "react";
-import { Link } from "react-router";
+import { Card } from "@components/Card";
 import type { Part } from "@/models";
 import Options from "@/screens/ClassScreen/components/Options";
 import { enterFullscreen } from "@/utils/fullscreenUtils";
 import { getPartInfo } from "@/utils/workoutUtils";
 import PartMeta from "./components/PartMeta";
-
-const PART_CARD_CLASS = "card part-card";
+import styles from "./PartCard.module.css";
 
 interface Props {
   part: Part;
@@ -18,28 +17,29 @@ const PartCard: React.FC<Props> = ({ part, partIndex, classIndex }) => {
   const info = getPartInfo(part);
   const content = (
     <>
-      <div className="part-head">
-        <span className="part-label">{part.label}</span>
+      <div className={styles.head}>
+        <span className={styles.label}>{part.label}</span>
         <PartMeta part={part} info={info} />
       </div>
-      <div className="card-body">
+      {/* useFitPartsText finds the bodies by data-fit-body */}
+      <div className={styles.body} data-fit-body>
         <Options options={info.options} shared={info.shared} />
       </div>
     </>
   );
 
   if (info.isUntimed) {
-    return <div className={PART_CARD_CLASS}>{content}</div>;
+    return <Card className={styles.partCard}>{content}</Card>;
   }
 
   return (
-    <Link
-      className={PART_CARD_CLASS}
+    <Card
+      className={styles.partCard}
       to={`/class/${classIndex}/part/${partIndex}`}
       onClick={enterFullscreen}
     >
       {content}
-    </Link>
+    </Card>
   );
 };
 

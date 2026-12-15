@@ -8,6 +8,7 @@ import { useFitPlayer } from "./hooks/useFitPlayer";
 import { usePlayerKeys } from "./hooks/usePlayerKeys";
 import { useTimer } from "./hooks/useTimer";
 import { getPlayerHeading } from "./utils/timerView";
+import styles from "./PlayerScreen.module.css";
 
 interface Props {
   workoutClass: WorkoutClass;
@@ -41,19 +42,20 @@ const PlayerScreen: React.FC<Props> = ({
     document.title = `${workoutClass.name} – ${part.label}`;
   }, [workoutClass, part]);
 
+  const { num } = styles;
   const hasPhase = info.rest > 0;
   const playerClassName = joinClassNames(
-    "player",
-    view.isResting && "resting",
-    view.isPaused && "paused",
-    view.isRunning && "running",
+    styles.player,
+    view.isResting && styles.resting,
+    view.isPaused && styles.paused,
+    view.isRunning && styles.running,
   );
 
   return (
     <section className={playerClassName}>
-      <div className="top-buttons">
+      <div className={styles.topButtons}>
         <button
-          className="icon-btn"
+          className={styles.iconButton}
           title="Close"
           aria-label="Close"
           onClick={handleClose}
@@ -61,33 +63,33 @@ const PlayerScreen: React.FC<Props> = ({
           ✕
         </button>
       </div>
-      <div className="clock-panel" ref={panelRef}>
-        <div className="heading">
+      <div className={styles.clockPanel} ref={panelRef}>
+        <div className={styles.heading}>
           <b>{part.label}</b> · {getPlayerHeading(part, info)}
         </div>
-        {hasPhase && <div className="phase">{view.phaseLabel}</div>}
+        {hasPhase && <div className={styles.phase}>{view.phaseLabel}</div>}
         <div
-          className={joinClassNames("clock", view.isDone && "done")}
+          className={joinClassNames(styles.clock, view.isDone && styles.done)}
           ref={clockRef}
         >
           <ClockFace isDone={view.isDone} clockText={view.clockText} />
         </div>
-        <div className="round">
-          Round <span className="n">{view.round}</span> of {info.rounds}
+        <div className={styles.round}>
+          Round <span className={num}>{view.round}</span> of {info.rounds}
         </div>
-        <div className="total-left">
+        <div className={styles.totalLeft}>
           Total left {view.totalLeftText} / {info.totalText}
         </div>
-        <div className="controls">
-          <button className="btn-main" onClick={handleToggle}>
+        <div className={styles.controls}>
+          <button className={styles.mainButton} onClick={handleToggle}>
             {view.mainButtonLabel}
           </button>
-          <button className="btn-ghost" onClick={handleReset}>
+          <button className={styles.ghostButton} onClick={handleReset}>
             Reset
           </button>
         </div>
       </div>
-      <div className="exercise-panel" ref={exercisesRef}>
+      <div className={styles.exercisePanel} ref={exercisesRef}>
         <ExerciseBoxes
           options={info.options}
           shared={info.shared}

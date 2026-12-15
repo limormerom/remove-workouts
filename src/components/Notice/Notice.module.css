@@ -1,0 +1,8 @@
+.notice {
+  background: var(--card-bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 24px;
+  line-height: 1.6;
+}
+.notice code { background: #ffffff12; padding: 2px 8px; border-radius: 6px; }

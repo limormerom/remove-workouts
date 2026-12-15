@@ -1,0 +1,22 @@
+.back + section { margin-top: 24px; }
+
+.weekButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  padding: 16px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  transition: transform .18s, box-shadow .18s;
+}
+.weekButton:hover, .weekButton:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -12px var(--gold-glow), 0 0 0 4px var(--gold-glow);
+  outline: none;
+}
