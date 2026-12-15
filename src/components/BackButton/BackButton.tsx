@@ -10,12 +10,12 @@ interface Props {
 
 const BACK_TEXT = "חזור";
 
-// The one back button of the app: "→ חזור".
-// Separate flex items, so in RTL the text is on the right and the arrow on its left.
+// The one back button of the app: "חזור →".
+// Separate flex items, so in RTL the arrow is on the right and the text on its left.
 const BackButton: React.FC<Props> = ({ to, className }) => (
   <Link className={joinClassNames(styles.back, className)} to={to}>
-    <bdi>{BACK_TEXT}</bdi>
     <span aria-hidden="true">→</span>
+    <bdi>{BACK_TEXT}</bdi>
   </Link>
 );
 
