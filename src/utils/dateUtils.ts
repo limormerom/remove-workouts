@@ -37,3 +37,6 @@ export const getStartOfToday = (): number => {
 
   return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 };
+
+export const isToday = (text?: string): boolean =>
+  parseDate(text)?.getTime() === getStartOfToday();

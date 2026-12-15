@@ -11,6 +11,7 @@ export const getRoutes = (classes: WorkoutClass[]): RouteObject[] => [
     errorElement: <RouteError />,
     children: [
       { path: "/", element: <HomeScreen classes={classes} /> },
+      { path: "/week", element: <HomeScreen classes={classes} showWeek /> },
       { path: "/class/:classIndex", element: <ClassRoute classes={classes} /> },
       {
         path: "/class/:classIndex/part/:partIndex",
