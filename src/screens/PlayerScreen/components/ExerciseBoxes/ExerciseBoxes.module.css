@@ -3,36 +3,25 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: .6em;
+  gap: 0.6em;
   font-size: 45px; /* largest size; fitText() in src/utils/fitUtils.ts shrinks it when the text doesn't fit */
 }
-.group { display: flex; flex-direction: column; }
-.titledGroup {
-  border-inline-start: max(3px, .1em) solid var(--gold);
-  padding-inline-start: .5em;
-}
-.shared { border-inline-start-color: var(--hairline-hot); }
-.groupTitle {
-  margin: 0 0 .1em;
-  color: var(--gold);
-  font-size: .42em;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  line-height: 1.4;
-}
-.shared .groupTitle { color: var(--faint); }
-
 /* "OR" between two options */
 .or {
   display: flex;
   align-items: center;
-  gap: .6em;
-  margin: -.3em 0;
+  gap: 0.6em;
+  margin: -0.3em 0;
   color: var(--gold);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: .5em;
-  letter-spacing: .14em;
+  font-size: 0.5em;
+  letter-spacing: 0.14em;
 }
-.or::before, .or::after { content: ""; height: 1px; flex: 1; background: var(--hairline); }
+.or::before,
+.or::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--hairline);
+}

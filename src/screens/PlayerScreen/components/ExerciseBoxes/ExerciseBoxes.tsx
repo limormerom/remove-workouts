@@ -1,10 +1,6 @@
 import React, { Fragment } from "react";
-import {
-  getOptionTitle,
-  groupLinesIntoBoxes,
-  SHARED_OPTIONS_TITLE,
-} from "@/utils/exerciseUtils";
-import ExerciseBox from "./components/ExerciseBox";
+import { getOptionTitle, SHARED_OPTIONS_TITLE } from "@/utils/exerciseUtils";
+import ExerciseGroup from "./components/ExerciseGroup";
 import styles from "./ExerciseBoxes.module.css";
 
 interface Props {
@@ -13,40 +9,6 @@ interface Props {
   titles: (string | undefined)[];
   round: number;
 }
-
-interface GroupProps {
-  lines: string[];
-  round: number;
-  title?: string;
-  isShared?: boolean;
-}
-
-const getGroupClassName = (title?: string, isShared?: boolean): string => {
-  if (!title) {
-    return styles.group;
-  }
-
-  return `${styles.group} ${styles.titledGroup} ${isShared ? styles.shared : ""}`;
-};
-
-// An option: a small heading and one row per exercise.
-const ExerciseGroup: React.FC<GroupProps> = ({
-  lines,
-  round,
-  title,
-  isShared,
-}) => (
-  <section className={getGroupClassName(title, isShared)}>
-    {title && (
-      <h3 className={styles.groupTitle}>
-        <bdi>{title}</bdi>
-      </h3>
-    )}
-    {groupLinesIntoBoxes(lines).map((boxLines, boxIndex) => (
-      <ExerciseBox key={boxIndex} lines={boxLines} round={round} />
-    ))}
-  </section>
-);
 
 const ExerciseBoxes: React.FC<Props> = ({ options, shared, titles, round }) => (
   <div className={styles.boxes}>

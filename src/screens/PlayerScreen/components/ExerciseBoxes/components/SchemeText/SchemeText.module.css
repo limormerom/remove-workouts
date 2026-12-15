@@ -1,10 +1,14 @@
 /* Round-by-round rep schemes (6/5/5/4/3): the player highlights this round's number. */
-.steps { white-space: nowrap; }
+.steps {
+  white-space: nowrap;
+}
 .hasCurrent .step,
-.hasCurrent .sep { color: var(--faint); }
+.hasCurrent .sep {
+  color: var(--faint);
+}
 .hasCurrent .step.current {
   color: var(--gold);
   text-decoration: underline;
-  text-decoration-thickness: .08em;
-  text-underline-offset: .12em;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
 }

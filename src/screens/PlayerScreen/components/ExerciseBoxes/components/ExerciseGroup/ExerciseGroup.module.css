@@ -1,0 +1,23 @@
+.group {
+  display: flex;
+  flex-direction: column;
+}
+.titledGroup {
+  border-inline-start: max(3px, 0.1em) solid var(--gold);
+  padding-inline-start: 0.5em;
+}
+.shared {
+  border-inline-start-color: var(--hairline-hot);
+}
+.groupTitle {
+  margin: 0 0 0.1em;
+  color: var(--gold);
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.shared .groupTitle {
+  color: var(--faint);
+}

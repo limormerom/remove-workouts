@@ -1,9 +1,14 @@
 /* One row per exercise, a thin line between rows */
 .box {
-  padding: .2em 0;
+  padding: 0.2em 0;
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.15;
 }
-.box + .box { border-top: 1px solid var(--hairline); }
-.reps { display: block; color: var(--muted); }
+.box + .box {
+  border-top: 1px solid var(--hairline);
+}
+.reps {
+  display: block;
+  color: var(--muted);
+}
