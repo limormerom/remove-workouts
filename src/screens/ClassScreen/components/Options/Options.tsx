@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Fragment } from "react";
 import { ExerciseText } from "@components/ExerciseText";
 import {
   getOptionTitle,
@@ -48,11 +48,13 @@ const ExerciseGroup: React.FC<GroupProps> = ({ lines, title, isShared }) => (
 const Options: React.FC<Props> = ({ options, shared, titles }) => (
   <div className={styles.options}>
     {options.map((lines, optionIndex) => (
-      <ExerciseGroup
-        key={optionIndex}
-        lines={lines}
-        title={getOptionTitle(titles, optionIndex, options.length)}
-      />
+      <Fragment key={optionIndex}>
+        {optionIndex > 0 && <div className={styles.or}>OR</div>}
+        <ExerciseGroup
+          lines={lines}
+          title={getOptionTitle(titles, optionIndex, options.length)}
+        />
+      </Fragment>
     ))}
     {shared.length > 0 && (
       <ExerciseGroup lines={shared} title={SHARED_OPTIONS_TITLE} isShared />

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Fragment } from "react";
 import {
   getOptionTitle,
   groupLinesIntoBoxes,
@@ -47,12 +47,14 @@ const ExerciseGroup: React.FC<GroupProps> = ({
 const ExerciseBoxes: React.FC<Props> = ({ options, shared, titles, round }) => (
   <div className={styles.boxes}>
     {options.map((lines, optionIndex) => (
-      <ExerciseGroup
-        key={optionIndex}
-        lines={lines}
-        round={round}
-        title={getOptionTitle(titles, optionIndex, options.length)}
-      />
+      <Fragment key={optionIndex}>
+        {optionIndex > 0 && <div className={styles.or}>OR</div>}
+        <ExerciseGroup
+          lines={lines}
+          round={round}
+          title={getOptionTitle(titles, optionIndex, options.length)}
+        />
+      </Fragment>
     ))}
     {shared.length > 0 && (
       <ExerciseGroup

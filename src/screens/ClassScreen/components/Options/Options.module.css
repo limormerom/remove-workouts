@@ -35,3 +35,19 @@
   .exercises { line-height: 1.15; font-weight: 600; }
   .exercise { padding: .28em 0; }
 }
+
+/* "OR" between two options */
+.or {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  margin: -6px 0;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .14em;
+}
+.or::before, .or::after { content: ""; height: 1px; flex: 1; background: var(--hairline); }
+@media (orientation: landscape) {
+  .or { font-size: .5em; margin: -.5em 0; }
+}
