@@ -10,8 +10,10 @@ interface Props {
 }
 
 const BackLink: React.FC<Props> = ({ to, label, className }) => (
+  // Separate flex items, so in RTL the label is on the right and the arrow on its left: → היום
   <Link className={joinClassNames(styles.back, className)} to={to}>
-    {`${label} →`}
+    <bdi>{label}</bdi>
+    <span aria-hidden="true">→</span>
   </Link>
 );
 
