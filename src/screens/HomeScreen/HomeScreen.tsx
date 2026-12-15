@@ -39,7 +39,7 @@ const HomeScreen: React.FC<Props> = ({ classes, showWeek = false }) => {
         ))}
         {!showWeek && hasOtherDays && (
           <Link className={styles.weekButton} to="/week">
-            המשך השבוע
+            לשאר אימוני השבוע
             <span aria-hidden="true">←</span>
           </Link>
         )}
