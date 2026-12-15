@@ -4,13 +4,14 @@
   "version": "1.0.0",
   "type": "module",
   "workspaces": [
-    "packages/*",
-    "apps/*"
+    "apps/web"
   ],
   "scripts": {
-    "dev": "netlify dev --filter @remove/web",
-    "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p netlify/functions --noEmit",
+    "postinstall": "npm run build:shared",
+    "dev": "netlify dev",
+    "build:shared": "tsc -p packages/shared",
+    "build": "npm run build:shared && npm run build -w @remove/web",
+    "typecheck": "npm run build:shared && tsc -p packages/shared --noEmit && npm run typecheck -w @remove/web && tsc -p netlify/functions --noEmit",
     "format": "prettier --write \"{apps,packages}/*/src/**/*.{ts,tsx}\" \"apps/*/vite.config.ts\" \"netlify/functions/**/*.ts\"",
     "format:check": "prettier --check \"{apps,packages}/*/src/**/*.{ts,tsx}\" \"apps/*/vite.config.ts\" \"netlify/functions/**/*.ts\""
   },
@@ -26,6 +27,7 @@
   "dependencies": {
     "@netlify/blobs": "^11.1.13",
     "@netlify/cache": "^4.2.3",
-    "@netlify/functions": "^7.0.0"
+    "@netlify/functions": "^7.0.0",
+    "@remove/shared": "file:packages/shared"
   }
 }
