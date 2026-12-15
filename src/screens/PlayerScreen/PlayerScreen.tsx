@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { useNavigate } from "react-router";
 import type { Part, TimedPartInfo, WorkoutClass } from "@/models";
 import { joinClassNames } from "@/utils/classNameUtils";
 import ClockFace from "./components/ClockFace";
@@ -25,8 +26,10 @@ const PlayerScreen: React.FC<Props> = ({
   const clockRef = useRef<HTMLDivElement>(null);
   const exercisesRef = useRef<HTMLDivElement>(null);
 
+  const navigate = useNavigate();
+
   const handleClose = () => {
-    window.location.hash = `#/class/${classIndex}`;
+    navigate(`/class/${classIndex}`);
   };
 
   const { view, handleToggle, handleReset } = useTimer(info, handleClose);

@@ -1,23 +1,17 @@
 import React, { useMemo } from "react";
-import { ErrorBoundary } from "@components/ErrorBoundary";
-import RoutePage from "@components/Router/components/RoutePage";
-import { getView } from "@components/Router/utils";
-import { useHash } from "@/hooks/useHash";
+import { createHashRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
 import type { WorkoutClass } from "@/models";
+import { getRoutes } from "./routes";
 
 interface Props {
   classes: WorkoutClass[];
 }
 
 const Router: React.FC<Props> = ({ classes }) => {
-  const hash = useHash();
-  const view = useMemo(() => getView(classes, hash), [classes, hash]);
+  const router = useMemo(() => createHashRouter(getRoutes(classes)), [classes]);
 
-  return (
-    <ErrorBoundary key={hash}>
-      <RoutePage view={view} classes={classes} />
-    </ErrorBoundary>
-  );
+  return <RouterProvider router={router} />;
 };
 
 export default Router;

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 
 interface Props {
   message: string;
@@ -6,9 +7,9 @@ interface Props {
 
 const ErrorPage: React.FC<Props> = ({ message }) => (
   <div className="page">
-    <a className="back" href="#/">
+    <Link className="back" to="/">
       ← All classes
-    </a>
+    </Link>
     <p className="error">Error in workouts.json: {message}</p>
   </div>
 );

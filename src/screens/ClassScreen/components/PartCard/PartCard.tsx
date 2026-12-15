@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 import type { Part } from "@/models";
 import Options from "@/screens/ClassScreen/components/Options";
 import { enterFullscreen } from "@/utils/fullscreenUtils";
@@ -32,13 +33,13 @@ const PartCard: React.FC<Props> = ({ part, partIndex, classIndex }) => {
   }
 
   return (
-    <a
+    <Link
       className={PART_CARD_CLASS}
-      href={`#/class/${classIndex}/part/${partIndex}`}
+      to={`/class/${classIndex}/part/${partIndex}`}
       onClick={enterFullscreen}
     >
       {content}
-    </a>
+    </Link>
   );
 };
 

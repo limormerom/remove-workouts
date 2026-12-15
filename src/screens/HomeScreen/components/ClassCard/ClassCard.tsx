@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 import { ClassName } from "@components/ClassName";
 import type { WorkoutClass } from "@/models";
 import { enterFullscreen } from "@/utils/fullscreenUtils";
@@ -14,9 +15,9 @@ const ClassCard: React.FC<Props> = ({ workoutClass, index }) => {
   const hasHour = Boolean(hour);
 
   return (
-    <a
+    <Link
       className="card class-card"
-      href={`#/class/${index}`}
+      to={`/class/${index}`}
       onClick={enterFullscreen}
     >
       <div>
@@ -28,7 +29,7 @@ const ClassCard: React.FC<Props> = ({ workoutClass, index }) => {
       <span className="arrow" aria-hidden="true">
         →
       </span>
-    </a>
+    </Link>
   );
 };
 

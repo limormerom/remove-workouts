@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { Link } from "react-router";
 import { BrandHeader } from "@components/BrandHeader";
 import { ClassName } from "@components/ClassName";
 import type { WorkoutClass } from "@/models";
@@ -25,9 +26,9 @@ const ClassScreen: React.FC<Props> = ({ workoutClass, classIndex }) => {
     <div className="class-screen">
       <BrandHeader />
       <div className="page class-page">
-        <a className="back" href="#/">
+        <Link className="back" to="/">
           ← All classes
-        </a>
+        </Link>
         <h1 className="class-title">
           <ClassName workoutClass={workoutClass} />
         </h1>
