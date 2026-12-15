@@ -1,6 +1,17 @@
 [build]
   command = "npm run build"
-  publish = "dist"
+  publish = "apps/web/dist"
 
 [build.environment]
   NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[dev]
+  command = "npm run dev -w @remove/web"
+  targetPort = 8765
+  port = 8888
+  framework = "#custom"
+  autoLaunch = false
