@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router";
-import { BackLink } from "@components/BackLink";
+import { BackButton } from "@components/BackButton";
 import { BrandHeader } from "@components/BrandHeader";
 import { Notice } from "@components/Notice";
 import { Page } from "@components/Page";
@@ -32,7 +32,7 @@ const HomeScreen: React.FC<Props> = ({ classes, showWeek = false }) => {
     <>
       <BrandHeader />
       <Page>
-        {showWeek && <BackLink className={styles.back} to="/" label="היום" />}
+        {showWeek && <BackButton className={styles.back} to="/" />}
         {groups.length === 0 && <Notice as="p">{emptyText}</Notice>}
         {groups.map((group, groupIndex) => (
           <DaySection key={`${groupIndex}:${group.key}`} group={group} />

@@ -1,5 +1,5 @@
 import React from "react";
-import { BackLink } from "@components/BackLink";
+import { BackButton } from "@components/BackButton";
 import { Page } from "@components/Page";
 import styles from "./ErrorPage.module.css";
 
@@ -9,7 +9,7 @@ interface Props {
 
 const ErrorPage: React.FC<Props> = ({ message }) => (
   <Page>
-    <BackLink to="/" label="כל השיעורים" />
+    <BackButton to="/" />
     <p className={styles.error}>
       שגיאה בקובץ <bdi>workouts.json</bdi>: {message}
     </p>

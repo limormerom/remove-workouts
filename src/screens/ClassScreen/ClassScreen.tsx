@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { BackLink } from "@components/BackLink";
+import { BackButton } from "@components/BackButton";
 import { BrandHeader } from "@components/BrandHeader";
 import { ClassName } from "@components/ClassName";
 import { Page } from "@components/Page";
@@ -27,13 +27,12 @@ const ClassScreen: React.FC<Props> = ({ workoutClass, classIndex }) => {
 
   const isTodayClass = isToday(workoutClass.date);
   const backTo = isTodayClass ? "/" : "/week";
-  const backLabel = isTodayClass ? "היום" : "השבוע";
 
   return (
     <div className={styles.classScreen}>
       <BrandHeader isCompact />
       <Page className={styles.classPage}>
-        <BackLink className={styles.back} to={backTo} label={backLabel} />
+        <BackButton className={styles.back} to={backTo} />
         <h1 className={styles.title}>
           <ClassName workoutClass={workoutClass} />
         </h1>
