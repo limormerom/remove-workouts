@@ -35,12 +35,18 @@
           "interval": "2:00",
           "total": "10:00",
           "options": [
-            [
-              "BB Box Squat 5/5/4/4/3"
-            ],
-            [
-              "BB Strict Press 5/5/4/4/3"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "BB Box Squat 5/5/4/4/3"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "BB Strict Press 5/5/4/4/3"
+              ]
+            }
           ]
         },
         {
@@ -57,14 +63,20 @@
           "interval": "2:30",
           "total": "10:00",
           "options": [
-            [
-              "5 BB Rack Pull *כבד*",
-              "10 DB Tempo Elevated Goblet Squat *3*1*3"
-            ],
-            [
-              "8 DB Shoulder Abduction",
-              "10 DB Reverse Fly"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "5 BB Rack Pull *כבד*",
+                "10 DB Tempo Elevated Goblet Squat *3*1*3"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "8 DB Shoulder Abduction",
+                "10 DB Reverse Fly"
+              ]
+            }
           ]
         },
         {
@@ -105,16 +117,22 @@
           "interval": "3:00",
           "total": "12:00",
           "options": [
-            [
-              "8 DB RDL",
-              "15/15 Hip Extension With Band",
-              "10/10 Side Bend"
-            ],
-            [
-              "12 DB Biceps Curl S To P",
-              "8/8 DB Over Head Triceps Extension",
-              "10/10 Side Bend"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "8 DB RDL",
+                "15/15 Hip Extension With Band",
+                "10/10 Side Bend"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "12 DB Biceps Curl S To P",
+                "8/8 DB Over Head Triceps Extension",
+                "10/10 Side Bend"
+              ]
+            }
           ]
         }
       ]
@@ -129,12 +147,18 @@
           "interval": "2:00",
           "total": "10:00",
           "options": [
-            [
-              "BB RDL 6/5/5/4/3"
-            ],
-            [
-              "BB Bench Press 6/5/5/4/3"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "BB RDL 6/5/5/4/3"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "BB Bench Press 6/5/5/4/3"
+              ]
+            }
           ]
         },
         {
@@ -152,16 +176,22 @@
           "interval": "3:00",
           "total": "12:00",
           "options": [
-            [
-              "25 Sec Single Leg Long Lever Bridge R+L",
-              "7/7 Single Leg DB Cossack Squat",
-              "20 Sec Side Plank R+L"
-            ],
-            [
-              "6 Ring Dips/ 30 Sec Ring Support",
-              "Max Nerrow Push Ups",
-              "20 Sec Side Plank R+L"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "25 Sec Single Leg Long Lever Bridge R+L",
+                "7/7 Single Leg DB Cossack Squat",
+                "20 Sec Side Plank R+L"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "6 Ring Dips/ 30 Sec Ring Support",
+                "Max Nerrow Push Ups",
+                "20 Sec Side Plank R+L"
+              ]
+            }
           ]
         }
       ]
@@ -230,12 +260,18 @@
           "interval": "2:00",
           "total": "10:00",
           "options": [
-            [
-              "BB Back Squat 7/5/5/4/4"
-            ],
-            [
-              "BB Bent Over Row 7/5/5/4/4"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "BB Back Squat 7/5/5/4/4"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "BB Bent Over Row 7/5/5/4/4"
+              ]
+            }
           ]
         },
         {
@@ -252,18 +288,24 @@
           "interval": "3:00",
           "total": "12:00",
           "options": [
-            [
-              "8 DB Sumo Squat",
-              "8/8 DB Single Leg Copenhagen Plank",
-              "15/15 KB Russian Twist"
-            ],
-            [
-              "5 Reps BB Biceps Curl",
-              "5 Sec Hold",
-              "5 Reps BB Biceps Curl",
-              "Max Reverse Grip",
-              "15/15 KB Russian Twist"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "8 DB Sumo Squat",
+                "8/8 DB Single Leg Copenhagen Plank",
+                "15/15 KB Russian Twist"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "5 Reps BB Biceps Curl",
+                "5 Sec Hold",
+                "5 Reps BB Biceps Curl",
+                "Max Reverse Grip",
+                "15/15 KB Russian Twist"
+              ]
+            }
           ]
         }
       ]
@@ -323,16 +365,22 @@
           "interval": "3:00",
           "total": "12:00",
           "options": [
-            [
-              "12 DB Elevated Goblet Squat",
-              "40 Sec Wall Sit",
-              "40 Sec Hollow Hold"
-            ],
-            [
-              "12 DB Biceps Curl",
-              "15 Triceps Push Down With Band",
-              "40 Sec Hollow Hold"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "12 DB Elevated Goblet Squat",
+                "40 Sec Wall Sit",
+                "40 Sec Hollow Hold"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "12 DB Biceps Curl",
+                "15 Triceps Push Down With Band",
+                "40 Sec Hollow Hold"
+              ]
+            }
           ]
         }
       ]
@@ -373,16 +421,22 @@
           "interval": "3:00",
           "total": "12:00",
           "options": [
-            [
-              "8 BB Hip Thrust",
-              "7/7 Single Leg DB Bench RDL",
-              "20 Sec Pallof Press R+L"
-            ],
-            [
-              "7/7 DB Single Arm Bench Row",
-              "10 DB Shoulder Abduction",
-              "20 Sec Pallof Press R+L"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "8 BB Hip Thrust",
+                "7/7 Single Leg DB Bench RDL",
+                "20 Sec Pallof Press R+L"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "7/7 DB Single Arm Bench Row",
+                "10 DB Shoulder Abduction",
+                "20 Sec Pallof Press R+L"
+              ]
+            }
           ]
         }
       ]
@@ -415,16 +469,22 @@
           "interval": "3:00",
           "total": "12:00",
           "options": [
-            [
-              "7/7 Single Leg RDL",
-              "12 DB Tempo Sumo Squat",
-              "10 L Crunches"
-            ],
-            [
-              "10 DB Biceps Curl",
-              "Max Bench Dips",
-              "10 L Crunches"
-            ]
+            {
+              "title": "Lower body",
+              "exercises": [
+                "7/7 Single Leg RDL",
+                "12 DB Tempo Sumo Squat",
+                "10 L Crunches"
+              ]
+            },
+            {
+              "title": "Upper body",
+              "exercises": [
+                "10 DB Biceps Curl",
+                "Max Bench Dips",
+                "10 L Crunches"
+              ]
+            }
           ]
         }
       ]
