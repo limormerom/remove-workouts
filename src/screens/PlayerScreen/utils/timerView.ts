@@ -2,24 +2,25 @@ import type { Part, TimedPartInfo } from "@/models";
 import type { TimerState, TimerView } from "@/screens/PlayerScreen/types";
 import { formatShortTime, formatTime } from "@/utils/timeUtils";
 
-export const getNow = (): number => performance.now();
+export const getTotalTime = (info: TimedPartInfo): number =>
+  info.rounds * info.interval;
 
-export const createTimerState = (info: TimedPartInfo): TimerState => ({
-  round: 1,
-  remaining: info.interval,
-  endAt: 0,
-  isRunning: false,
-  isDone: false,
-  isStarted: false,
-  hasRestBeeped: false,
-});
+export const getTimerState = (
+  totalRemaining: number,
+  isRunning: boolean,
+  isStarted: boolean,
+  info: TimedPartInfo,
+): TimerState => {
+  const elapsed = getTotalTime(info) - totalRemaining;
+  const round = Math.min(info.rounds, Math.floor(elapsed / info.interval) + 1);
 
-const getRemaining = (timer: TimerState): number => {
-  if (timer.isRunning) {
-    return timer.endAt - getNow();
-  }
-
-  return timer.remaining;
+  return {
+    round,
+    remaining: totalRemaining - (info.rounds - round) * info.interval,
+    isRunning,
+    isDone: isStarted && totalRemaining <= 0,
+    isStarted,
+  };
 };
 
 const getMainButtonLabel = (timer: TimerState): string => {
@@ -83,7 +84,7 @@ export const getTimerView = (
   timer: TimerState,
   info: TimedPartInfo,
 ): TimerView => {
-  const remaining = getRemaining(timer);
+  const { remaining } = timer;
   const isResting = info.rest > 0 && !timer.isDone && remaining <= info.rest;
 
   return {
