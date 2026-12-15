@@ -1,0 +1,9 @@
+/* Round-by-round rep schemes (6/5/5/4/3): the player highlights this round's number. */
+.steps {
+  white-space: nowrap;
+}
+.current {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}

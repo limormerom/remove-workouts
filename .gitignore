@@ -1,2 +1,11 @@
 *:Zone.Identifier
 Part*.jpg
+
+node_modules
+dist
+
+# Local Netlify folder
+.netlify
+
+# Built shared package
+packages/shared/dist

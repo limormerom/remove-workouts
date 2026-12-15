@@ -1,0 +1,34 @@
+{
+  "name": "remove-workouts",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "postinstall": "npm run build:shared",
+    "dev": "netlify dev",
+    "build:shared": "tsc -p packages/shared",
+    "build": "npm run build:shared && npm run build -w @remove/web",
+    "typecheck": "npm run build:shared && tsc -p packages/shared --noEmit && npm run typecheck -w @remove/web && tsc -p netlify/functions --noEmit",
+    "format": "prettier --write \"{apps,packages}/*/src/**/*.{ts,tsx}\" \"apps/*/vite.config.ts\" \"netlify/functions/**/*.ts\"",
+    "format:check": "prettier --check \"{apps,packages}/*/src/**/*.{ts,tsx}\" \"apps/*/vite.config.ts\" \"netlify/functions/**/*.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "netlify-cli": "^27.29.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@netlify/blobs": "^11.1.13",
+    "@netlify/cache": "^4.2.3",
+    "@netlify/functions": "^7.0.0",
+    "@remove/shared": "file:packages/shared"
+  }
+}

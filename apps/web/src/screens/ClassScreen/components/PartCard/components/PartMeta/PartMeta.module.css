@@ -1,0 +1,5 @@
+.meta { font-size: 28px; font-variant-numeric: tabular-nums; }
+
+@media (orientation: landscape) {
+  .meta { font-size: max(11px, 1.15vw); line-height: 1.4; }
+}

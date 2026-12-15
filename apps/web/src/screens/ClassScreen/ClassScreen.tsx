@@ -1,0 +1,55 @@
+import React, { useEffect, useRef } from "react";
+import { BackButton } from "@components/BackButton";
+import { BrandHeader } from "@components/BrandHeader";
+import { ClassName } from "@components/ClassName";
+import { Page } from "@components/Page";
+import type { WorkoutClass } from "@/models";
+import { isToday } from "@/utils/dateUtils";
+import PartCard from "./components/PartCard";
+import When from "./components/When";
+import { useFitPartsText } from "./hooks/useFitPartsText";
+import styles from "./ClassScreen.module.css";
+
+interface Props {
+  workoutClass: WorkoutClass;
+  classId: string;
+}
+
+const ClassScreen: React.FC<Props> = ({ workoutClass, classId }) => {
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.title = `RE MOVE – ${workoutClass.name}`;
+    window.scrollTo(0, 0);
+  }, [workoutClass]);
+
+  useFitPartsText(gridRef, workoutClass);
+
+  const isTodayClass = isToday(workoutClass.date);
+  const backTo = isTodayClass ? "/" : "/week";
+
+  return (
+    <div className={styles.classScreen}>
+      <BrandHeader isCompact />
+      <Page className={styles.classPage}>
+        <BackButton className={styles.back} to={backTo} />
+        <div className={styles.title}>
+          <ClassName workoutClass={workoutClass} />
+        </div>
+        <When workoutClass={workoutClass} />
+        <div className={styles.partsGrid} ref={gridRef}>
+          {workoutClass.parts.map((part, partIndex) => (
+            <PartCard
+              key={partIndex}
+              part={part}
+              partIndex={partIndex}
+              classId={classId}
+            />
+          ))}
+        </div>
+      </Page>
+    </div>
+  );
+};
+
+export default ClassScreen;

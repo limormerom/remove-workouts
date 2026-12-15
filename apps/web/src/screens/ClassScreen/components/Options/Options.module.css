@@ -1,0 +1,37 @@
+.options {
+  display: grid;
+  gap: 18px;
+  font-size: 19px;
+}
+
+/* Side-by-side class page: the text size is set by useFitPartsText */
+@media (orientation: landscape) {
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7em;
+  }
+}
+
+/* "OR" between two options */
+.or {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: -6px 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.or::before,
+.or::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--hairline);
+}
+@media (orientation: landscape) {
+  .or {
+    font-size: 0.5em;
+    margin: -0.5em 0;
+  }
+}

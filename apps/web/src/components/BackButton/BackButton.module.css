@@ -1,0 +1,12 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px #ffffff2e;
+  font-size: 15px; /* the class page shrinks it in landscape */
+  transition: box-shadow .18s, color .18s;
+}
+.back:hover { box-shadow: inset 0 0 0 1.5px var(--gold-deep); color: var(--gold); }

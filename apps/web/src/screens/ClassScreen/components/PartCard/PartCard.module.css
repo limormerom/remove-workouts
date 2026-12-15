@@ -1,0 +1,30 @@
+.head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.label {
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  flex: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+}
+
+/* Side-by-side class page: each card fills its column */
+@media (orientation: landscape) {
+  .partCard {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 2.5vh 1.4vw;
+  }
+  .partCard:hover, .partCard:focus-visible { transform: none; }
+  .head {
+    flex-wrap: wrap;
+    gap: .6vw 1vw;
+    margin-bottom: 2vh;
+  }
+  .label { width: 3.6vw; height: 3.6vw; font-size: 1.9vw; }
+  .body { flex: 1; min-height: 0; overflow: hidden; }
+}

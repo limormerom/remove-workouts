@@ -1,0 +1,50 @@
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.05;
+  margin: 20px 0 28px;
+}
+.partsGrid { display: grid; gap: 16px; }
+
+/* ---------- Side-by-side layout (any landscape screen) ----------
+   Parts are shown side by side and fill the screen; text scales with the screen. */
+@media (orientation: landscape) {
+  .classScreen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .classPage {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 1.5vh 2.5vw 2.5vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .back {
+    position: absolute;
+    top: 3vh;
+    inset-inline-start: 2.5vw;
+    font-size: max(14px, 1vw);
+  }
+  .title {
+    margin: 0;
+    font-size: 3.6vw;
+  }
+  .partsGrid {
+    flex: 1;
+    min-height: 0;
+    margin-top: 2.5vh;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 1.2vw;
+    /* Parts A, B, C read left to right */
+    direction: ltr;
+  }
+}
