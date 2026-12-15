@@ -1,20 +1,42 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { validateWorkouts } from "@remove/shared";
 import { BackButton } from "@components/BackButton";
 import { BrandHeader } from "@components/BrandHeader";
 import { Page } from "@components/Page";
+import { Text } from "@components/Text";
 import { WORKOUTS_KEY, WORKOUTS_SOURCE_KEY } from "@/api/queryKeys";
-import { fetchWorkoutsSource, uploadWorkouts } from "@/api/workoutsApi";
+import {
+  fetchWorkoutsSource,
+  scanWorkouts,
+  uploadWorkouts,
+} from "@/api/workoutsApi";
+import type { WorkoutClass } from "@/models";
 import { getErrorMessage } from "@/utils/errorUtils";
+import SourcePicker from "./components/SourcePicker";
+import WeekPreview from "./components/WeekPreview";
+import {
+  isImageFile,
+  isJsonFile,
+  MAX_IMAGES,
+  readJsonFile,
+} from "./utils/fileUtils";
+import { toScanImage } from "./utils/imageUtils";
+import { getSheetWeekStart } from "./utils/weekUtils";
 import styles from "./UploadScreen.module.css";
+
+/** What is about to be published: the workouts JSON and its classes. */
+interface Draft {
+  json: unknown;
+  classes: WorkoutClass[];
+}
 
 const LOCALE = "he-IL";
 
-const toPrettyJson = (json: unknown): string => JSON.stringify(json, null, 2);
-
 const formatUpdatedAt = (updatedAt?: string | null): string => {
   if (!updatedAt) {
-    return "עדיין לא הועלה קובץ, מוצג הקובץ ההתחלתי.";
+    return "עדיין לא הועלו אימונים.";
   }
   const date = new Date(updatedAt).toLocaleString(LOCALE, {
     dateStyle: "short",
@@ -24,10 +46,16 @@ const formatUpdatedAt = (updatedAt?: string | null): string => {
   return `עודכן לאחרונה: ${date}`;
 };
 
+const toDraft = (json: unknown): Draft => ({
+  json,
+  classes: validateWorkouts(json),
+});
+
 const UploadScreen: React.FC = () => {
   const queryClient = useQueryClient();
-  const [text, setText] = useState<string | null>(null);
-  const [fileError, setFileError] = useState<string | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [isPreparing, setIsPreparing] = useState(false);
+  const [pickError, setPickError] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = "RE MOVE – העלאת אימונים";
@@ -40,89 +68,168 @@ const UploadScreen: React.FC = () => {
     refetchOnWindowFocus: false,
   });
 
-  const upload = useMutation({
+  const scan = useMutation({
+    mutationFn: scanWorkouts,
+    onSuccess: (result) => setDraft(result),
+  });
+
+  const publish = useMutation({
     mutationFn: uploadWorkouts,
     onSuccess: (response) => {
       queryClient.setQueryData(WORKOUTS_KEY, response);
       queryClient.invalidateQueries({ queryKey: WORKOUTS_SOURCE_KEY });
-      setText(null);
+      setDraft(null);
     },
   });
 
-  const shownText = text ?? (source.data ? toPrettyJson(source.data.json) : "");
-  const isSaving = upload.isPending;
-  const error = fileError ?? (upload.error && getErrorMessage(upload.error));
-  const savedCount = upload.isSuccess ? upload.data.classes.length : null;
+  const isReading = isPreparing || scan.isPending;
+  const error =
+    pickError ??
+    (scan.error && getErrorMessage(scan.error)) ??
+    (publish.error && getErrorMessage(publish.error));
 
-  const handleTextChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setText(event.target.value);
-    setFileError(null);
-    upload.reset();
+  const startOver = () => {
+    setDraft(null);
+    setPickError(null);
+    scan.reset();
+    publish.reset();
   };
 
-  const handleFileChange = async (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file) {
-      return;
+  const readImages = async (files: File[]) => {
+    if (files.length > MAX_IMAGES) {
+      throw new Error(`אפשר עד ${MAX_IMAGES} תמונות בכל פעם.`);
     }
-    upload.reset();
+    setIsPreparing(true);
     try {
-      setText(await file.text());
-      setFileError(null);
-    } catch (readError) {
-      setFileError(`לא הצלחנו לקרוא את הקובץ: ${getErrorMessage(readError)}`);
+      const images = await Promise.all(files.map(toScanImage));
+      scan.mutate({ images, weekStart: getSheetWeekStart() });
+    } finally {
+      setIsPreparing(false);
     }
   };
 
-  const handleSave = () => upload.mutate(shownText);
+  const handleFiles = async (files: File[]) => {
+    startOver();
+    const jsonFile = files.find(isJsonFile);
+    const imageFiles = files.filter(isImageFile);
+    try {
+      if (jsonFile) {
+        setDraft(toDraft(await readJsonFile(jsonFile)));
+      } else if (imageFiles.length > 0) {
+        await readImages(imageFiles);
+      } else {
+        throw new Error("אפשר להעלות תמונה או קובץ JSON.");
+      }
+    } catch (fileError) {
+      setPickError(getErrorMessage(fileError));
+    }
+  };
+
+  const handlePublish = () => draft && publish.mutate(draft.json);
+
+  const renderBody = () => {
+    if (isReading) {
+      return (
+        <div className={styles.status} role="status">
+          <span className={styles.spinner} aria-hidden="true" />
+          <Text size="lg" isBold>
+            קוראים את הדף…
+          </Text>
+          <Text size="sm" color="faint">
+            זה יכול לקחת עד דקה.
+          </Text>
+        </div>
+      );
+    }
+    if (publish.isSuccess) {
+      return (
+        <div className={styles.status} role="status">
+          <span className={styles.check} aria-hidden="true">
+            ✓
+          </span>
+          <Text size="xl" isBold>
+            פורסם!
+          </Text>
+          <Text color="muted">
+            {publish.data.classes.length} שיעורים. המסכים הפתוחים יתעדכנו תוך
+            כמה דקות.
+          </Text>
+          <div className={styles.actions}>
+            <Link className={styles.primaryButton} to="/week">
+              לאימוני השבוע
+            </Link>
+            <button
+              className={styles.secondaryButton}
+              type="button"
+              onClick={startOver}
+            >
+              העלאה נוספת
+            </button>
+          </div>
+        </div>
+      );
+    }
+    if (draft) {
+      return (
+        <>
+          <div className={styles.previewHeader}>
+            <Text size="xxl" isBold>
+              תצוגה מקדימה
+            </Text>
+            <Text color="muted">
+              {draft.classes.length} שיעורים. בודקים שהכול נכון, ואז מפרסמים.
+              הפרסום מחליף את כל האימונים.
+            </Text>
+          </div>
+          <WeekPreview classes={draft.classes} />
+          <div className={styles.actions}>
+            <button
+              className={styles.primaryButton}
+              type="button"
+              disabled={publish.isPending}
+              onClick={handlePublish}
+            >
+              {publish.isPending ? "מפרסם…" : "פרסום"}
+            </button>
+            <button
+              className={styles.secondaryButton}
+              type="button"
+              disabled={publish.isPending}
+              onClick={startOver}
+            >
+              ביטול
+            </button>
+          </div>
+        </>
+      );
+    }
+
+    return <SourcePicker onFiles={handleFiles} />;
+  };
 
   return (
     <>
       <BrandHeader isCompact />
       <Page>
         <BackButton to="/" />
-        <h1 className={styles.title}>העלאת אימונים</h1>
-        <p className={styles.hint}>
-          בוחרים קובץ JSON או מדביקים את הטקסט, ואז שומרים. השמירה מחליפה את כל
-          האימונים, והמסכים הפתוחים יתעדכנו תוך כמה דקות.
-        </p>
-        <p className={styles.updatedAt}>
-          {source.isPending ? "טוען…" : formatUpdatedAt(source.data?.updatedAt)}
-        </p>
-        <textarea
-          className={styles.editor}
-          dir="ltr"
-          spellCheck={false}
-          value={shownText}
-          onChange={handleTextChange}
-          aria-label="JSON של האימונים"
-        />
-        {error && <p className={styles.error}>{error}</p>}
-        {savedCount !== null && (
-          <p className={styles.success}>נשמר. מספר שיעורים: {savedCount}.</p>
+        <header className={styles.header}>
+          <h1 className={styles.title}>העלאת אימונים</h1>
+          <Text color="muted">
+            מצלמים את דף האימונים או בוחרים קובץ, בודקים את התצוגה המקדימה
+            ומפרסמים.
+          </Text>
+          <Text size="sm" color="faint">
+            {source.isPending
+              ? "טוען…"
+              : formatUpdatedAt(source.data?.updatedAt)}
+          </Text>
+        </header>
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
         )}
-        <div className={styles.actions}>
-          <button
-            className={styles.saveButton}
-            type="button"
-            disabled={isSaving || !shownText.trim()}
-            onClick={handleSave}
-          >
-            {isSaving ? "שומר…" : "שמירה"}
-          </button>
-          <label className={styles.fileButton}>
-            בחירת קובץ
-            <input
-              className={styles.fileInput}
-              type="file"
-              accept=".json,application/json"
-              onChange={handleFileChange}
-            />
-          </label>
-        </div>
+        {renderBody()}
       </Page>
     </>
   );
