@@ -35,8 +35,13 @@ function formatTime(ms) {
 }
 
 function partInfo(part) {
-  const interval = parseTime(part.interval);
-  const total = parseTime(part.total);
+  // A part has either "exercises" (one list) or "options" (lists separated by OR).
+  const options = part.options ?? [part.exercises ?? []];
+  // A part with no times (e.g. a Tabata finisher) is shown, but has no timer.
+  if (!part.interval && !part.total) return { untimed: true, options };
+  // Only a total (e.g. "24 Min AMRAP"): one countdown of the whole total.
+  const interval = parseTime(part.interval ?? part.total);
+  const total = parseTime(part.total ?? part.interval);
   const rounds = Math.max(1, Math.floor(total / interval));
   if (total % interval !== 0) {
     console.warn(`Part ${part.label}: total ${part.total} is not a multiple of ${part.interval}; using ${rounds} rounds.`);
@@ -44,9 +49,8 @@ function partInfo(part) {
   // Optional "rest": the last part of each interval is rest (e.g. Tabata 0:30 with 0:10 rest).
   const rest = part.rest ? parseTime(part.rest) : 0;
   if (rest >= interval) throw new Error(`Part ${part.label}: rest ${part.rest} must be shorter than interval ${part.interval}`);
-  // A part has either "exercises" (one list) or "options" (lists separated by OR).
-  const options = part.options ?? [part.exercises ?? []];
-  return { interval, total, rounds, rest, work: interval - rest, options };
+  return { interval, total, rounds, rest, work: interval - rest, options,
+    intervalText: formatTime(interval), totalText: formatTime(total) };
 }
 
 // "0:20" -> "20 sec", "2:30" -> "2:30"
@@ -79,12 +83,19 @@ function whenView(cls) {
 // Line under a part label, e.g. "Every 2:30 · 5 rounds · Total 12:30"
 function partMetaView(part, info) {
   const num = (x) => el('span', { class: 'num' }, x);
+  if (info.untimed) return el('span', { class: 'part-meta' }, part.title && el('span', { class: 'part-title' }, part.title));
+  // Only a total given: a single countdown.
+  if (!part.interval) {
+    return el('span', { class: 'part-meta' },
+      part.title && [el('span', { class: 'part-title' }, part.title), ' · '],
+      'Total ', num(info.totalText));
+  }
   const timing = info.rest
     ? [num(shortTime(info.work)), ' work / ', num(shortTime(info.rest)), ' rest']
-    : ['Every ', num(part.interval)];
+    : ['Every ', num(info.intervalText)];
   return el('span', { class: 'part-meta' },
     part.title && [el('span', { class: 'part-title' }, part.title), ' · '],
-    timing, ' · ', num(info.rounds), ' rounds · Total ', num(part.total));
+    timing, ' · ', num(info.rounds), ' rounds · Total ', num(info.totalText));
 }
 
 function brandHeader() {
@@ -106,6 +117,24 @@ function optionsView(options) {
 // A line with no letters (e.g. "5/5/4/4/3") is a rep scheme for the exercise above it.
 const isRepScheme = (line) => !/[a-z]/i.test(line);
 
+// A rep scheme that changes each round, at the end of a line: "BB RDL 6/5/5/4/3".
+// Needs at least 3 numbers, so "8/8 DB Curl" (per side) isn't one.
+const ROUND_SCHEME = /(\d+(?:\s*\/\s*\d+){2,})\s*$/;
+
+// Text with its round scheme split into one span per round, so the player can
+// highlight the current round's number.
+function schemeText(line) {
+  const m = ROUND_SCHEME.exec(line);
+  if (!m) return [line];
+  const steps = m[1].split('/').map((n) => n.trim());
+  const nodes = [];
+  steps.forEach((n, i) => {
+    if (i) nodes.push(el('span', { class: 'rep-sep' }, '/'));
+    nodes.push(el('span', { class: 'rep-step' }, n));
+  });
+  return [line.slice(0, m.index), el('span', { class: 'rep-steps' }, nodes)];
+}
+
 // Part view: one box per exercise; rep-scheme lines stay in the box of the
 // exercise above them. With OR, a yellow "OR" separates the alternatives.
 function exerciseBoxesView(options) {
@@ -115,8 +144,8 @@ function exerciseBoxesView(options) {
     const boxes = [];
     for (const line of list) {
       const last = boxes[boxes.length - 1];
-      if (last && isRepScheme(line)) last.append(el('span', { class: 'reps' }, line));
-      else boxes.push(el('div', { class: 'ex-box' }, el('span', {}, line)));
+      if (last && isRepScheme(line)) last.append(el('span', { class: 'reps' }, schemeText(line)));
+      else boxes.push(el('div', { class: 'ex-box' }, el('span', {}, schemeText(line))));
     }
     nodes.push(el('div', { class: 'ex-group' }, boxes));
   });
@@ -163,12 +192,47 @@ function showFilePicker(errorText) {
   );
 }
 
+// Start of today (local time), so today's classes are still shown.
+function startOfToday() {
+  const d = new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+}
+
+// "14/11/2026" -> timestamp of that day; null when it isn't a valid date.
+function dayTimestamp(text) {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(text ?? '').trim());
+  return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : null;
+}
+
+// workouts.json is keyed by date: { "15/12/2026": [ { name, parts, ... } ] }.
+// Turn it into one list of classes, each with its "date", keeping only the
+// dates from today on. (The older { "classes": [...] } format is still accepted.)
+function readClasses(json) {
+  if (!json || typeof json !== 'object' || Array.isArray(json)) return null;
+  let classes;
+  if (Array.isArray(json.classes)) {
+    classes = json.classes;
+  } else {
+    classes = [];
+    for (const [date, list] of Object.entries(json)) {
+      if (!Array.isArray(list)) continue;
+      for (const cls of list) classes.push({ ...cls, date: cls.date ?? date });
+    }
+  }
+  const today = startOfToday();
+  return classes.filter((cls) => {
+    const day = dayTimestamp(cls.date);
+    return day == null || day >= today;
+  });
+}
+
 function start(json) {
-  if (!json || !Array.isArray(json.classes)) {
-    showFilePicker('The file has no "classes" list.');
+  const classes = readClasses(json);
+  if (!classes) {
+    showFilePicker('The file has no classes by date.');
     return;
   }
-  data = json;
+  data = { classes };
   window.addEventListener('hashchange', route);
   route();
 }
@@ -182,7 +246,7 @@ function route() {
   const cls = kind === 'class' ? data.classes[c] : null;
 
   try {
-    if (cls && sub === 'part' && cls.parts[p]) return renderPlayer(Number(c), Number(p));
+    if (cls && sub === 'part' && cls.parts[p] && !partInfo(cls.parts[p]).untimed) return renderPlayer(Number(c), Number(p));
     if (cls) return renderClass(Number(c));
     renderHome();
   } catch (err) {
@@ -237,6 +301,7 @@ function renderHome() {
   app.replaceChildren(
     brandHeader(),
     el('div', { class: 'page' },
+      !data.classes.length && el('p', { class: 'notice' }, 'No upcoming classes.'),
       classesByDate().map((group) =>
         el('section', { class: 'day' },
           el('h2', { class: 'day-heading' }, dayHeading(group.key)),
@@ -274,7 +339,8 @@ function renderClass(c) {
         el('div', { class: 'list parts-grid' },
           cls.parts.map((part, p) => {
             const info = partInfo(part);
-            return el('a', {
+            // Parts without times have no timer page, so they aren't links.
+            return el(info.untimed ? 'div' : 'a', info.untimed ? { class: 'card part-card' } : {
               class: 'card part-card',
               href: `#/class/${c}/part/${p}`,
               onclick: enterFullscreen,
@@ -334,7 +400,7 @@ function renderPlayer(c, p) {
     el('div', { class: 'clock-panel' },
       el('div', { class: 'heading' }, el('b', {}, part.label), ' · ',
         info.rest ? `${part.title ? part.title + ' · ' : ''}${shortTime(info.work)} / ${shortTime(info.rest)}`
-                  : `${part.title ? part.title + ' · ' : ''}Every ${part.interval}`),
+                  : `${part.title ? part.title + ' · ' : ''}${part.interval ? `Every ${info.intervalText}` : `Total ${info.totalText}`}`),
       info.rest > 0 && phase,
       clock, round, totalLeft,
       el('div', { class: 'controls' }, mainBtn, resetBtn)),
@@ -358,8 +424,16 @@ function renderPlayer(c, p) {
     player.classList.toggle('resting', resting);
     clock.classList.toggle('done', t.done);
     round.replaceChildren('Round ', el('span', { class: 'n' }, t.round), ` of ${info.rounds}`);
+    // Highlight this round's number in schemes like 6/5/5/4/3 (the last number
+    // stays on if there are more rounds than numbers).
+    for (const scheme of exercises.querySelectorAll('.rep-steps')) {
+      const steps = scheme.querySelectorAll('.rep-step');
+      const current = t.done ? -1 : Math.min(t.round, steps.length) - 1;
+      scheme.classList.toggle('has-current', current >= 0);
+      steps.forEach((step, i) => step.classList.toggle('current', i === current));
+    }
     const left = t.done ? 0 : (info.rounds - t.round) * info.interval + rem;
-    totalLeft.textContent = `Total left ${formatTime(left)} / ${part.total}`;
+    totalLeft.textContent = `Total left ${formatTime(left)} / ${info.totalText}`;
     mainBtn.textContent = t.done ? 'Start again' : t.running ? 'Pause' : t.started ? 'Resume' : 'Start';
     player.classList.toggle('paused', t.started && !t.running && !t.done);
     player.classList.toggle('running', t.running);

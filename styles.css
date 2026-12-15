@@ -514,3 +514,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .controls button { font-size: max(15px, min(4.6vh, 2.6vw)); padding: 6px 18px; }
   .exercise-panel { padding: 8px 0 8px 12px; overflow-y: auto; }
 }
+
+/* Round-by-round rep schemes (6/5/5/4/3): the player highlights this round's number. */
+.rep-steps { white-space: nowrap; }
+.has-current .rep-step,
+.has-current .rep-sep { color: var(--faint); }
+.has-current .rep-step.current {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .12em;
+}
