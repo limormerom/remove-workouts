@@ -25,7 +25,7 @@ const isInEveryOption = (key: string, optionKeys: Set<string>[]): boolean =>
   optionKeys.every((keys) => keys.has(key));
 
 // An exercise that appears in every option is done in all of them, so it is
-// taken out of the options and shown once, under "בכל האפשרויות".
+// taken out of the options and shown once, under "BOTH".
 export const splitSharedExercises = (
   options: string[][],
   titles: (string | undefined)[] = [],
@@ -56,7 +56,7 @@ export const splitSharedExercises = (
   return { options: remaining, shared: sharedBoxes.flat(), titles };
 };
 
-// The heading over an option: its own title, else "אפשרות N" when there are
+// The heading over an option: its own title, else "Option N" when there are
 // several options to tell apart.
 export const getOptionTitle = (
   titles: (string | undefined)[],
@@ -67,7 +67,7 @@ export const getOptionTitle = (
     return titles[optionIndex];
   }
 
-  return titles[optionIndex] ?? `אפשרות ${optionIndex + 1}`;
+  return titles[optionIndex] ?? `Option ${optionIndex + 1}`;
 };
 
-export const SHARED_OPTIONS_TITLE = "בכל האפשרויות";
+export const SHARED_OPTIONS_TITLE = "Both options";

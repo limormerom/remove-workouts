@@ -23,7 +23,7 @@ const PartMeta: React.FC<Props> = ({ part, info }) => {
     return (
       <span className={styles.meta}>
         <PartTitle title={part.title} hasSeparator />
-        סה״כ <span className={num}>{info.totalText}</span>
+        Total <span className={num}>{info.totalText}</span>
       </span>
     );
   }
@@ -32,7 +32,7 @@ const PartMeta: React.FC<Props> = ({ part, info }) => {
     <span className={styles.meta}>
       <PartTitle title={part.title} hasSeparator />
       <PartTiming info={info} /> · <span className={num}>{info.rounds}</span>{" "}
-      סבבים · סה״כ <span className={num}>{info.totalText}</span>
+      rounds · Total <span className={num}>{info.totalText}</span>
     </span>
   );
 };

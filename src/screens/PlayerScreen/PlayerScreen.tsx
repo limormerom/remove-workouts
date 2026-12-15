@@ -89,7 +89,7 @@ const PlayerScreen: React.FC<Props> = ({
           </button>
         </div>
       </div>
-      <div className={styles.exercisePanel} ref={exercisesRef}>
+      <div className={styles.exercisePanel} ref={exercisesRef} dir="ltr">
         <ExerciseBoxes
           options={info.options}
           shared={info.shared}

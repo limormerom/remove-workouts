@@ -52,7 +52,7 @@ const ExerciseBoxes: React.FC<Props> = ({ options, shared, titles, round }) => (
   <div className={styles.boxes}>
     {options.map((lines, optionIndex) => (
       <Fragment key={optionIndex}>
-        {optionIndex > 0 && <div className={styles.or}>או</div>}
+        {optionIndex > 0 && <div className={styles.or}>OR</div>}
         <ExerciseGroup
           lines={lines}
           round={round}

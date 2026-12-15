@@ -5,21 +5,26 @@ import styles from "./Card.module.css";
 
 interface Props {
   className?: string;
+  dir?: string;
   /** When given, the card is a link to this route. */
   to?: string;
   onClick?: () => void;
   children: React.ReactNode;
 }
 
-const Card: React.FC<Props> = ({ className, to, onClick, children }) => {
+const Card: React.FC<Props> = ({ className, dir, to, onClick, children }) => {
   const cardClassName = joinClassNames(styles.card, className);
 
   if (!to) {
-    return <div className={cardClassName}>{children}</div>;
+    return (
+      <div className={cardClassName} dir={dir}>
+        {children}
+      </div>
+    );
   }
 
   return (
-    <Link className={cardClassName} to={to} onClick={onClick}>
+    <Link className={cardClassName} dir={dir} to={to} onClick={onClick}>
       {children}
     </Link>
   );

@@ -11,7 +11,7 @@ const ExerciseBox: React.FC<Props> = ({ lines, round }) => {
   const [exercise, ...repLines] = lines;
 
   return (
-    <div className={styles.box} dir="ltr">
+    <div className={styles.box}>
       <span>
         <SchemeText line={exercise} round={round} />
       </span>

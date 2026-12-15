@@ -123,7 +123,7 @@
   align-items: flex-start;
   justify-content: center;
   /* No frame: a vertical yellow line separates it from the clock panel */
-  border-inline-start: 3px solid var(--gold);
+  border-inline-end: 3px solid var(--gold);
   padding: 3vh 2.5vw;
 }
 
@@ -135,7 +135,7 @@
     padding-top: max(68px, env(safe-area-inset-top));
   }
   /* Stacked layout: the divider becomes a horizontal line */
-  .exercisePanel { border-inline-start: 0; border-top: 3px solid var(--gold); overflow-y: auto; }
+  .exercisePanel { border-inline-end: 0; border-top: 3px solid var(--gold); overflow-y: auto; }
   .clock { font-size: min(24vh, 30vw); }
   .heading { font-size: min(3vh, 4.5vw); }
   .round { font-size: min(5vh, 8vw); }

@@ -33,12 +33,17 @@ const PartCard: React.FC<Props> = ({ part, partIndex, classIndex }) => {
   );
 
   if (info.isUntimed) {
-    return <Card className={styles.partCard}>{content}</Card>;
+    return (
+      <Card className={styles.partCard} dir="ltr">
+        {content}
+      </Card>
+    );
   }
 
   return (
     <Card
       className={styles.partCard}
+      dir="ltr"
       to={`/class/${classIndex}/part/${partIndex}`}
       onClick={enterFullscreen}
     >
