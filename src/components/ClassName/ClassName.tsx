@@ -11,7 +11,7 @@ const ClassName: React.FC<Props> = ({ workoutClass }) => {
 
   return (
     <>
-      {workoutClass.name}
+      <bdi>{workoutClass.name}</bdi>
       {hasCoach && (
         <>
           <span className={styles.sep}> · </span>

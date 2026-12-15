@@ -11,15 +11,15 @@ const PartTiming: React.FC<Props> = ({ info }) => {
   if (!info.rest) {
     return (
       <>
-        Every <span className={styles.num}>{info.intervalText}</span>
+        כל <span className={styles.num}>{info.intervalText}</span>
       </>
     );
   }
 
   return (
     <>
-      <span className={styles.num}>{formatShortTime(info.work)}</span> work /{" "}
-      <span className={styles.num}>{formatShortTime(info.rest)}</span> rest
+      <span className={styles.num}>{formatShortTime(info.work)}</span> עבודה /{" "}
+      <span className={styles.num}>{formatShortTime(info.rest)}</span> מנוחה
     </>
   );
 };

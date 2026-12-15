@@ -1,4 +1,4 @@
-import React, { Fragment } from "react";
+import React from "react";
 import type { WorkoutClass } from "@/models";
 import { formatDate } from "@/utils/dateUtils";
 import { formatHour } from "@/utils/workoutUtils";
@@ -9,22 +9,18 @@ interface Props {
 }
 
 const When: React.FC<Props> = ({ workoutClass }) => {
-  const texts = [
-    formatDate(workoutClass.date),
-    formatHour(workoutClass),
-  ].filter(Boolean);
-  if (texts.length === 0) {
+  const date = formatDate(workoutClass.date);
+  const hour = formatHour(workoutClass);
+  if (!date && !hour) {
     return null;
   }
 
   return (
     <div className={styles.when}>
-      {texts.map((text, index) => (
-        <Fragment key={index}>
-          {index > 0 && <span className={styles.sep}>·</span>}
-          {text}
-        </Fragment>
-      ))}
+      {date}
+      {date && hour && <span className={styles.sep}>·</span>}
+      {/* Hour ranges such as 08:00–09:00 read left to right */}
+      {hour && <bdi dir="ltr">{hour}</bdi>}
     </div>
   );
 };

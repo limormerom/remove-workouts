@@ -37,7 +37,11 @@ const ExerciseGroup: React.FC<GroupProps> = ({
   isShared,
 }) => (
   <section className={getGroupClassName(title, isShared)}>
-    {title && <h3 className={styles.groupTitle}>{title}</h3>}
+    {title && (
+      <h3 className={styles.groupTitle}>
+        <bdi>{title}</bdi>
+      </h3>
+    )}
     {groupLinesIntoBoxes(lines).map((boxLines, boxIndex) => (
       <ExerciseBox key={boxIndex} lines={boxLines} round={round} />
     ))}
@@ -48,7 +52,7 @@ const ExerciseBoxes: React.FC<Props> = ({ options, shared, titles, round }) => (
   <div className={styles.boxes}>
     {options.map((lines, optionIndex) => (
       <Fragment key={optionIndex}>
-        {optionIndex > 0 && <div className={styles.or}>OR</div>}
+        {optionIndex > 0 && <div className={styles.or}>או</div>}
         <ExerciseGroup
           lines={lines}
           round={round}

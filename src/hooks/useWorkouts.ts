@@ -9,7 +9,7 @@ export type WorkoutsState =
   | { status: LoadStatus.READY; classes: WorkoutClass[] };
 
 const WORKOUTS_URL = "workouts.json";
-const NO_CLASSES_ERR = "The file has no classes by date.";
+const NO_CLASSES_ERR = "אין בקובץ שיעורים לפי תאריך.";
 
 const fetchWorkouts = async (signal: AbortSignal): Promise<unknown> => {
   const response = await fetch(WORKOUTS_URL, { cache: "no-cache", signal });

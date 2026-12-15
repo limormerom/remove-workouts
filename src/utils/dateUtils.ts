@@ -1,5 +1,5 @@
 const DATE_PATTERN = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/;
-const LOCALE = "en-GB";
+const LOCALE = "he-IL";
 
 export const parseDate = (text?: string): Date | null => {
   const match = DATE_PATTERN.exec((text ?? "").trim());
@@ -25,7 +25,7 @@ export const getDayHeading = (text: string): string => {
   const dateText = text.trim();
   const date = parseDate(dateText);
   if (!date) {
-    return dateText || "No date";
+    return dateText || "ללא תאריך";
   }
   const weekday = date.toLocaleDateString(LOCALE, { weekday: "long" });
 

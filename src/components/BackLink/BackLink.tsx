@@ -11,7 +11,7 @@ interface Props {
 
 const BackLink: React.FC<Props> = ({ to, label, className }) => (
   <Link className={joinClassNames(styles.back, className)} to={to}>
-    {`← ${label}`}
+    {`→ ${label}`}
   </Link>
 );
 

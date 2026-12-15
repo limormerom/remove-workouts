@@ -25,16 +25,16 @@ export const getTimerState = (
 
 const getMainButtonLabel = (timer: TimerState): string => {
   if (timer.isDone) {
-    return "Start again";
+    return "מההתחלה";
   }
   if (timer.isRunning) {
-    return "Pause";
+    return "השהיה";
   }
   if (timer.isStarted) {
-    return "Resume";
+    return "המשך";
   }
 
-  return "Start";
+  return "התחלה";
 };
 
 const getPhaseLabel = (timer: TimerState, isResting: boolean): string => {
@@ -42,10 +42,10 @@ const getPhaseLabel = (timer: TimerState, isResting: boolean): string => {
     return "";
   }
   if (isResting) {
-    return "Rest";
+    return "מנוחה";
   }
 
-  return "Work";
+  return "עבודה";
 };
 
 const getPhaseTime = (
@@ -106,10 +106,10 @@ const getTimingText = (part: Part, info: TimedPartInfo): string => {
     return `${formatShortTime(info.work)} / ${formatShortTime(info.rest)}`;
   }
   if (part.interval) {
-    return `Every ${info.intervalText}`;
+    return `כל ${info.intervalText}`;
   }
 
-  return `Total ${info.totalText}`;
+  return `סה״כ ${info.totalText}`;
 };
 
 export const getPlayerHeading = (part: Part, info: TimedPartInfo): string => {
@@ -118,5 +118,5 @@ export const getPlayerHeading = (part: Part, info: TimedPartInfo): string => {
     return timingText;
   }
 
-  return `${part.title} · ${timingText}`;
+  return `\u2068${part.title}\u2069 · ${timingText}`;
 };

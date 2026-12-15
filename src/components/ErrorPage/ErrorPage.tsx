@@ -9,8 +9,10 @@ interface Props {
 
 const ErrorPage: React.FC<Props> = ({ message }) => (
   <Page>
-    <BackLink to="/" label="All classes" />
-    <p className={styles.error}>Error in workouts.json: {message}</p>
+    <BackLink to="/" label="כל השיעורים" />
+    <p className={styles.error}>
+      שגיאה בקובץ <bdi>workouts.json</bdi>: {message}
+    </p>
   </Page>
 );
 

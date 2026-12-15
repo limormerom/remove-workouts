@@ -1,7 +1,9 @@
 {
   "name": "RE MOVE Workouts",
   "short_name": "RE MOVE",
-  "description": "RE MOVE gym workout programs with an interval timer",
+  "description": "תוכניות האימון של RE MOVE עם טיימר אינטרוולים",
+  "lang": "he",
+  "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

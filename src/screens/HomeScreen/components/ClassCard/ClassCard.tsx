@@ -22,13 +22,17 @@ const ClassCard: React.FC<Props> = ({ workoutClass, index }) => {
       onClick={enterFullscreen}
     >
       <div>
-        {hasHour && <div className={styles.hour}>{hour}</div>}
+        {hasHour && (
+          <div className={styles.hour}>
+            <bdi dir="ltr">{hour}</bdi>
+          </div>
+        )}
         <div className={styles.name}>
           <ClassName workoutClass={workoutClass} />
         </div>
       </div>
       <span className={styles.arrow} aria-hidden="true">
-        →
+        ←
       </span>
     </Card>
   );

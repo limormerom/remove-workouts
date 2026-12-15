@@ -13,7 +13,7 @@ const PartTitle: React.FC<Props> = ({ title, hasSeparator = false }) => {
 
   return (
     <>
-      <span className={styles.title}>{title}</span>
+      <bdi className={styles.title}>{title}</bdi>
       {hasSeparator && " · "}
     </>
   );

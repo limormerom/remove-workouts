@@ -17,9 +17,7 @@ interface Props {
 
 const HomeScreen: React.FC<Props> = ({ classes, showWeek = false }) => {
   useEffect(() => {
-    document.title = showWeek
-      ? "RE MOVE – This week"
-      : "RE MOVE – Today's workout";
+    document.title = showWeek ? "RE MOVE – השבוע" : "RE MOVE – האימון של היום";
     window.scrollTo(0, 0);
   }, [showWeek]);
 
@@ -28,21 +26,21 @@ const HomeScreen: React.FC<Props> = ({ classes, showWeek = false }) => {
     ? allGroups
     : allGroups.filter((group) => isToday(group.key));
   const hasOtherDays = allGroups.length > groups.length;
-  const emptyText = showWeek ? "No upcoming classes." : "No workout today.";
+  const emptyText = showWeek ? "אין שיעורים קרובים." : "אין אימון היום.";
 
   return (
     <>
       <BrandHeader />
       <Page>
-        {showWeek && <BackLink className={styles.back} to="/" label="Today" />}
+        {showWeek && <BackLink className={styles.back} to="/" label="היום" />}
         {groups.length === 0 && <Notice as="p">{emptyText}</Notice>}
         {groups.map((group, groupIndex) => (
           <DaySection key={`${groupIndex}:${group.key}`} group={group} />
         ))}
         {!showWeek && hasOtherDays && (
           <Link className={styles.weekButton} to="/week">
-            Rest of the week
-            <span aria-hidden="true">→</span>
+            המשך השבוע
+            <span aria-hidden="true">←</span>
           </Link>
         )}
       </Page>

@@ -11,7 +11,7 @@ const getRest = (part: Part, interval: number): number => {
   const rest = parseTime(part.rest);
   if (rest >= interval) {
     throw new Error(
-      `Part ${part.label}: rest ${part.rest} must be shorter than interval ${part.interval}`,
+      `חלק ${part.label}: המנוחה ${part.rest} חייבת להיות קצרה מהאינטרוול ${part.interval}`,
     );
   }
 

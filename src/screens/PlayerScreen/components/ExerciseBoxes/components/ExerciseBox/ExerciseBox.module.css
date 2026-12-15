@@ -4,6 +4,8 @@
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.15;
+  /* English exercises: left to right, aligned with the RTL page */
+  text-align: right;
 }
 .box + .box { border-top: 1px solid var(--hairline); }
 .reps { display: block; color: var(--muted); }

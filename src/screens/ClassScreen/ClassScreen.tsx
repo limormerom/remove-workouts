@@ -27,7 +27,7 @@ const ClassScreen: React.FC<Props> = ({ workoutClass, classIndex }) => {
 
   const isTodayClass = isToday(workoutClass.date);
   const backTo = isTodayClass ? "/" : "/week";
-  const backLabel = isTodayClass ? "Today" : "This week";
+  const backLabel = isTodayClass ? "היום" : "השבוע";
 
   return (
     <div className={styles.classScreen}>

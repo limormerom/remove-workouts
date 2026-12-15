@@ -30,8 +30,12 @@ const getGroupClassName = (title?: string, isShared?: boolean): string => {
 // One row per exercise; rep-scheme lines stay in the row of their exercise.
 const ExerciseGroup: React.FC<GroupProps> = ({ lines, title, isShared }) => (
   <section className={getGroupClassName(title, isShared)}>
-    {title && <h3 className={styles.groupTitle}>{title}</h3>}
-    <ul className={styles.exercises}>
+    {title && (
+      <h3 className={styles.groupTitle}>
+        <bdi>{title}</bdi>
+      </h3>
+    )}
+    <ul className={styles.exercises} dir="ltr">
       {groupLinesIntoBoxes(lines).map((boxLines, boxIndex) => (
         <li className={styles.exercise} key={boxIndex}>
           {boxLines.map((line, lineIndex) => (
@@ -49,7 +53,7 @@ const Options: React.FC<Props> = ({ options, shared, titles }) => (
   <div className={styles.options}>
     {options.map((lines, optionIndex) => (
       <Fragment key={optionIndex}>
-        {optionIndex > 0 && <div className={styles.or}>OR</div>}
+        {optionIndex > 0 && <div className={styles.or}>או</div>}
         <ExerciseGroup
           lines={lines}
           title={getOptionTitle(titles, optionIndex, options.length)}

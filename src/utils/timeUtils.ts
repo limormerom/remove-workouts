@@ -6,7 +6,7 @@ const MS_IN_MINUTE = MS_IN_SECOND * SECONDS_IN_MINUTE;
 export const parseTime = (text: string): number => {
   const match = TIME_PATTERN.exec(text.trim());
   if (!match) {
-    throw new Error(`Invalid time "${text}" (use m:ss, e.g. 2:30)`);
+    throw new Error(`זמן לא תקין "${text}" (יש לכתוב m:ss, למשל 2:30)`);
   }
   const [, minutes, seconds] = match;
 
@@ -23,7 +23,7 @@ export const formatTime = (ms: number): string => {
 
 export const formatShortTime = (ms: number): string => {
   if (ms < MS_IN_MINUTE) {
-    return `${ms / MS_IN_SECOND} sec`;
+    return `${ms / MS_IN_SECOND} שנ׳`;
   }
 
   return formatTime(ms);

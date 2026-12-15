@@ -14,7 +14,7 @@
 .topButtons {
   position: absolute;
   top: max(12px, env(safe-area-inset-top));
-  left: max(12px, env(safe-area-inset-left));
+  inset-inline-start: max(12px, env(safe-area-inset-right));
   display: flex;
   gap: 8px;
   z-index: 2;
@@ -123,7 +123,7 @@
   align-items: flex-start;
   justify-content: center;
   /* No frame: a vertical yellow line separates it from the clock panel */
-  border-left: 3px solid var(--gold);
+  border-inline-start: 3px solid var(--gold);
   padding: 3vh 2.5vw;
 }
 
@@ -135,7 +135,7 @@
     padding-top: max(68px, env(safe-area-inset-top));
   }
   /* Stacked layout: the divider becomes a horizontal line */
-  .exercisePanel { border-left: 0; border-top: 3px solid var(--gold); overflow-y: auto; }
+  .exercisePanel { border-inline-start: 0; border-top: 3px solid var(--gold); overflow-y: auto; }
   .clock { font-size: min(24vh, 30vw); }
   .heading { font-size: min(3vh, 4.5vw); }
   .round { font-size: min(5vh, 8vw); }
@@ -153,5 +153,5 @@
   .totalLeft { font-size: max(12px, min(4vh, 2.4vw)); }
   .controls { margin-top: 1vh; gap: 8px; }
   .controls button { font-size: max(15px, min(4.6vh, 2.6vw)); padding: 6px 18px; }
-  .exercisePanel { padding: 8px 0 8px 12px; overflow-y: auto; }
+  .exercisePanel { padding: 8px 12px 8px 0; overflow-y: auto; }
 }

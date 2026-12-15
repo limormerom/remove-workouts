@@ -29,7 +29,7 @@ const FilePickerScreen: React.FC<Props> = ({
       const text = await file.text();
       onJsonLoad(JSON.parse(text));
     } catch (readError) {
-      onLoadError(`Couldn't read that file: ${getErrorMessage(readError)}`);
+      onLoadError(`לא הצלחנו לקרוא את הקובץ: ${getErrorMessage(readError)}`);
     }
   };
 
@@ -39,16 +39,16 @@ const FilePickerScreen: React.FC<Props> = ({
       <Page>
         <Notice>
           <p>
-            The browser blocked loading <code>workouts.json</code> automatically
-            (this happens when the page is opened straight from a file).
+            הדפדפן חסם את הטעינה האוטומטית של <code>workouts.json</code> (זה
+            קורה כשפותחים את הדף ישירות מקובץ).
           </p>
           <p>
-            Pick the file below, or run <code>npm run dev</code> in this folder
-            and open <code>http://localhost:8765</code>.
+            אפשר לבחור את הקובץ למטה, או להריץ <code>npm run dev</code> בתיקייה
+            הזו ולפתוח את <code>http://localhost:8765</code>.
           </p>
           {hasError && <p className={styles.error}>{error}</p>}
           <label className={styles.pickButton}>
-            Choose workouts.json
+            בחירת <bdi>workouts.json</bdi>
             <input
               className={styles.fileInput}
               type="file"
