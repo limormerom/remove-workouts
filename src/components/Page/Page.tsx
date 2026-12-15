@@ -4,11 +4,11 @@ import styles from "./Page.module.css";
 
 interface Props {
   className?: string;
-  children: React.ReactNode;
 }
 
-const Page: React.FC<Props> = ({ className, children }) => (
-  <div className={joinClassNames(styles.page, className)}>{children}</div>
-);
+const Page: React.FC<React.PropsWithChildren<Props>> = ({
+  className,
+  children,
+}) => <div className={joinClassNames(styles.page, className)}>{children}</div>;
 
 export default Page;

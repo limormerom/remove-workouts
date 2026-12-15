@@ -9,10 +9,15 @@ interface Props {
   /** When given, the card is a link to this route. */
   to?: string;
   onClick?: () => void;
-  children: React.ReactNode;
 }
 
-const Card: React.FC<Props> = ({ className, dir, to, onClick, children }) => {
+const Card: React.FC<React.PropsWithChildren<Props>> = ({
+  className,
+  dir,
+  to,
+  onClick,
+  children,
+}) => {
   const cardClassName = joinClassNames(styles.card, className);
 
   if (!to) {

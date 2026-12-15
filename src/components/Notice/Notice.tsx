@@ -3,11 +3,11 @@ import styles from "./Notice.module.css";
 
 interface Props {
   as?: "div" | "p";
-  children: React.ReactNode;
 }
 
-const Notice: React.FC<Props> = ({ as: Tag = "div", children }) => (
-  <Tag className={styles.notice}>{children}</Tag>
-);
+const Notice: React.FC<React.PropsWithChildren<Props>> = ({
+  as: Tag = "div",
+  children,
+}) => <Tag className={styles.notice}>{children}</Tag>;
 
 export default Notice;
