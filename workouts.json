@@ -1,18 +1,22 @@
 {
   "classes": [
     {
-      "name": "Re-Building",
-      "date": "30/11/2026",
+      "name": "Re-Power",
+      "date": "15/12/2026",
       "hour": "09:00 - 21:00",
-      "coach": "תמיר בן עזרא",
+      "coach": "מאור",
       "parts": [
         {
           "label": "A",
-          "interval": "2:30",
+          "interval": "2:00",
           "total": "10:00",
-          "exercises": [
-            "10 BB Elevated Back Squat",
-            "16 DB Walking Lunge"
+          "options": [
+            [
+              "BB RDL 6/5/5/4/3"
+            ],
+            [
+              "BB Bench Press 6/5/5/4/3"
+            ]
           ]
         },
         {
@@ -20,8 +24,9 @@
           "interval": "2:30",
           "total": "10:00",
           "exercises": [
-            "6 Chin Ups",
-            "12 DB Reverse Fly"
+            "8 BB Good Morning",
+            "7 Pause Jumping Push Ups",
+            "*כולם מבצעים את זה עם אופציה לעבודה בשיפוע חיובי*"
           ]
         },
         {
@@ -30,18 +35,18 @@
           "total": "12:00",
           "options": [
             [
-              "8/8 Single Leg Glute Bridge",
-              "12/12 Hip Extension With Band",
-              "15/15 Side Plank"
+              "25 Sec Single Leg Long Lever Bridge R+L",
+              "7/7 Single Leg DB Cossack Squat",
+              "20 Sec Side Plank R+L"
             ],
             [
-              "12 DB Hammer Curl",
-              "8/8 DB Single Arm Triceps Extension",
-              "15/15 Side Plank"
+              "6 Ring Dips/ 30 Sec Ring Support",
+              "Max Nerrow Push Ups",
+              "20 Sec Side Plank R+L"
             ]
           ]
         }
       ]
     }
-  ]
+    ]
 }
