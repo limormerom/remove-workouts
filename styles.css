@@ -302,16 +302,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .clock.done { color: var(--gold); }
 .clock .done-text { font-size: .7em; }
 
-.phase {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: min(7vh, 4.5vw);
-  line-height: 1;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.player.resting .phase { color: var(--faint); }
 .player.resting .clock { color: var(--faint); text-shadow: none; }
 .player.paused .clock { opacity: .45; }
 .player.running .clock { text-shadow: 0 0 60px var(--gold-glow); }
@@ -381,7 +371,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 2px solid #f5b51473;
   border-radius: .45em;
   padding: .2em .5em .25em;
-  text-align: center;
+  text-align: left;
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.15;
@@ -524,4 +514,58 @@ button { font: inherit; color: inherit; cursor: pointer; }
   text-decoration: underline;
   text-decoration-thickness: .08em;
   text-underline-offset: .12em;
+}
+
+/* Rest between rounds: a small window over the player counting down the rest. */
+.rest-pop {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: .1em;
+  padding: .35em .9em .45em;
+  background: #141210f2;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 100vmax #0000008c, var(--shadow);
+  font-family: var(--font-display);
+  font-size: min(9vh, 6vw);
+  pointer-events: none; /* taps reach the Pause / Reset buttons underneath */
+  z-index: 10;
+}
+.player.resting .rest-pop { display: flex; animation: rest-pop-in .2s ease-out; }
+.player.paused .rest-pop { opacity: .6; }
+.rest-label {
+  font-weight: 800;
+  font-size: .5em;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.rest-clock {
+  font-weight: 800;
+  font-size: 1.6em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+@keyframes rest-pop-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.85); }
+}
+
+/* "\n" inside an exercise in workouts.json starts a new line. */
+.options li,
+.ex-box { white-space: pre-line; }
+
+/* EMOM / Swap: this round's exercise is highlighted, the others dimmed.
+   Only colors change, so the text size fitted by app.js stays right. */
+.ex-group.has-current .ex-box:not(.current) { opacity: .4; border-color: var(--hairline); }
+.ex-group.has-current .ex-box.current {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #f5b51429, #f5b5140d);
+  box-shadow: 0 0 24px var(--gold-glow);
+  color: var(--gold-2);
 }

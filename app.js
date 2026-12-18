@@ -14,7 +14,7 @@ function el(tag, attrs = {}, ...children) {
     else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
     else node.setAttribute(key, value);
   }
-  for (const child of children.flat()) {
+  for (const child of children.flat(Infinity)) {
     if (child == null || child === false) continue;
     node.append(child instanceof Node ? child : document.createTextNode(String(child)));
   }
@@ -34,23 +34,45 @@ function formatTime(ms) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
+// Part "type" (empty = the usual timer):
+//   EMOM       – each round is work + rest, and "total" includes the rests;
+//                the exercises are highlighted one per round, in a loop.
+//   AMRAP      – "total" is the work only; the rests come on top of it.
+//   Descending – rep schemes like 7/5/5/4/4 show the current round's number.
+//   Swap       – the exercises are highlighted one per round.
+function partType(part) {
+  return String(part.type ?? '').trim().toLowerCase();
+}
+
 function partInfo(part) {
   // A part has either "exercises" (one list) or "options" (lists separated by OR).
   const options = part.options ?? [part.exercises ?? []];
+  const type = partType(part);
   // A part with no times (e.g. a Tabata finisher) is shown, but has no timer.
-  if (!part.interval && !part.total) return { untimed: true, options };
+  if (!part.interval && !part.total) return { untimed: true, options, type };
   // Only a total (e.g. "24 Min AMRAP"): one countdown of the whole total.
   const interval = parseTime(part.interval ?? part.total);
   const total = parseTime(part.total ?? part.interval);
-  const rounds = Math.max(1, Math.floor(total / interval));
-  if (total % interval !== 0) {
-    console.warn(`Part ${part.label}: total ${part.total} is not a multiple of ${part.interval}; using ${rounds} rounds.`);
-  }
-  // Optional "rest": the last part of each interval is rest (e.g. Tabata 0:30 with 0:10 rest).
+  // Optional "rest": a rest after each round
+  // (e.g. "6 Min AMRAP X4, 30 Sec Rest": interval 6:00, rest 0:30).
   const rest = part.rest ? parseTime(part.rest) : 0;
-  if (rest >= interval) throw new Error(`Part ${part.label}: rest ${part.rest} must be shorter than interval ${part.interval}`);
-  return { interval, total, rounds, rest, work: interval - rest, options,
-    intervalText: formatTime(interval), totalText: formatTime(total) };
+  // EMOM: the total is made of whole work + rest rounds, the last rest included.
+  // Otherwise the total is the work only, and there is no rest after the last round.
+  const emom = type === 'emom';
+  const cycle = emom ? interval + rest : interval;
+  const rounds = Math.max(1, Math.floor(total / cycle));
+  if (total % cycle !== 0) {
+    console.warn(`Part ${part.label}: total ${part.total} is not a multiple of ${formatTime(cycle)}; using ${rounds} rounds.`);
+  }
+  const restAfterLast = emom && rest > 0;
+  // Whole length of the part, rests included.
+  const duration = rounds * interval + (rounds - (restAfterLast ? 0 : 1)) * rest;
+  // A whole-minute interval shows the total in minutes ("24 min").
+  const inMinutes = interval % 60000 === 0 && total % 60000 === 0;
+  return { interval, total, rounds, rest, restAfterLast, duration, options, type,
+    intervalText: formatTime(interval),
+    totalText: inMinutes ? `${total / 60000} min` : formatTime(total),
+    durationText: formatTime(duration) };
 }
 
 // "0:20" -> "20 sec", "2:30" -> "2:30"
@@ -83,18 +105,15 @@ function whenView(cls) {
 // Line under a part label, e.g. "Every 2:30 · 5 rounds · Total 12:30"
 function partMetaView(part, info) {
   const num = (x) => el('span', { class: 'num' }, x);
-  if (info.untimed) return el('span', { class: 'part-meta' }, part.title && el('span', { class: 'part-title' }, part.title));
+  const lead = part.title && [el('span', { class: 'part-title' }, part.title), ' · '];
+  if (info.untimed) return el('span', { class: 'part-meta' }, lead);
   // Only a total given: a single countdown.
   if (!part.interval) {
-    return el('span', { class: 'part-meta' },
-      part.title && [el('span', { class: 'part-title' }, part.title), ' · '],
-      'Total ', num(info.totalText));
+    return el('span', { class: 'part-meta' }, lead, 'Total ', num(info.totalText));
   }
-  const timing = info.rest
-    ? [num(shortTime(info.work)), ' work / ', num(shortTime(info.rest)), ' rest']
-    : ['Every ', num(info.intervalText)];
-  return el('span', { class: 'part-meta' },
-    part.title && [el('span', { class: 'part-title' }, part.title), ' · '],
+  const timing = ['Every ', num(info.intervalText),
+    info.rest > 0 && [' · ', num(shortTime(info.rest)), ' rest']];
+  return el('span', { class: 'part-meta' }, lead,
     timing, ' · ', num(info.rounds), ' rounds · Total ', num(info.totalText));
 }
 
@@ -113,6 +132,9 @@ function optionsView(options) {
   });
   return el('div', { class: 'options' }, nodes);
 }
+
+// "*text*" is a note, not an exercise.
+const isNote = (line) => /^\*[^]*\*$/.test(String(line).trim());
 
 // A line with no letters (e.g. "5/5/4/4/3") is a rep scheme for the exercise above it.
 const isRepScheme = (line) => !/[a-z]/i.test(line);
@@ -145,7 +167,8 @@ function exerciseBoxesView(options) {
     for (const line of list) {
       const last = boxes[boxes.length - 1];
       if (last && isRepScheme(line)) last.append(el('span', { class: 'reps' }, schemeText(line)));
-      else boxes.push(el('div', { class: 'ex-box' }, el('span', {}, schemeText(line))));
+      // A line like "*2 Min Rest*" is a note: never highlighted as an exercise.
+      else boxes.push(el('div', { class: isNote(line) ? 'ex-box note' : 'ex-box' }, el('span', {}, schemeText(line))));
     }
     nodes.push(el('div', { class: 'ex-group' }, boxes));
   });
@@ -382,13 +405,17 @@ function renderPlayer(c, p) {
   document.title = `${cls.name} – ${part.label}`;
 
   // Timer state
-  const t = { round: 1, remaining: info.interval, endAt: 0, running: false, done: false, started: false };
+  // "resting": in the rest after a round; "remaining" is what is left of the current phase.
+  const t = { round: 1, resting: false, remaining: info.interval, endAt: 0, running: false, done: false, started: false };
   let ticker = null;
   let autoClose = null; // goes back to the class page a while after the part ends
 
   const clock = el('div', { class: 'clock' });
   const round = el('div', { class: 'round' });
-  const phase = el('div', { class: 'phase' });
+  // Small window that counts down the rest between rounds.
+  const restClock = el('div', { class: 'rest-clock' });
+  const restPop = el('div', { class: 'rest-pop', role: 'status' },
+    el('div', { class: 'rest-label' }, 'Rest'), restClock);
   const totalLeft = el('div', { class: 'total-left' });
   const mainBtn = el('button', { class: 'btn-main', onclick: toggle });
   const resetBtn = el('button', { class: 'btn-ghost', onclick: reset }, 'Reset');
@@ -398,13 +425,13 @@ function renderPlayer(c, p) {
     el('div', { class: 'top-buttons' },
       el('button', { class: 'icon-btn', title: 'Close', 'aria-label': 'Close', onclick: close }, '✕'),),
     el('div', { class: 'clock-panel' },
-      el('div', { class: 'heading' }, el('b', {}, part.label), ' · ',
-        info.rest ? `${part.title ? part.title + ' · ' : ''}${shortTime(info.work)} / ${shortTime(info.rest)}`
-                  : `${part.title ? part.title + ' · ' : ''}${part.interval ? `Every ${info.intervalText}` : `Total ${info.totalText}`}`),
-      info.rest > 0 && phase,
+      el('div', { class: 'heading' },
+        `${part.title ? part.title + ' · ' : ''}${part.interval ? `Every ${info.intervalText}` : `Total ${info.totalText}`}`,
+        info.rest > 0 && ` · Rest ${shortTime(info.rest)}`),
       clock, round, totalLeft,
       el('div', { class: 'controls' }, mainBtn, resetBtn)),
     exercises,
+    restPop,
   );
   app.replaceChildren(player);
 
@@ -416,11 +443,10 @@ function renderPlayer(c, p) {
 
   function draw() {
     const rem = remainingNow();
-    const resting = info.rest > 0 && !t.done && rem <= info.rest;
-    // In a work/rest part the clock counts down the current phase only.
-    const shown = info.rest && !resting ? rem - info.rest : rem;
-    clock.replaceChildren(t.done ? el('span', { class: 'done-text' }, 'Done!') : formatTime(shown));
-    phase.textContent = t.done ? '' : resting ? 'Rest' : 'Work';
+    const resting = t.resting && !t.done;
+    // While resting, the round's clock stays at 0:00 and the rest window counts down.
+    clock.replaceChildren(t.done ? el('span', { class: 'done-text' }, 'Done!') : formatTime(resting ? 0 : rem));
+    restClock.textContent = formatTime(resting ? rem : info.rest);
     player.classList.toggle('resting', resting);
     clock.classList.toggle('done', t.done);
     round.replaceChildren('Round ', el('span', { class: 'n' }, t.round), ` of ${info.rounds}`);
@@ -432,8 +458,20 @@ function renderPlayer(c, p) {
       scheme.classList.toggle('has-current', current >= 0);
       steps.forEach((step, i) => step.classList.toggle('current', i === current));
     }
-    const left = t.done ? 0 : (info.rounds - t.round) * info.interval + rem;
-    totalLeft.textContent = `Total left ${formatTime(left)} / ${info.totalText}`;
+    // EMOM / Swap: highlight one exercise per round, in a loop.
+    if (info.type === 'emom' || info.type === 'swap') {
+      for (const group of exercises.querySelectorAll('.ex-group')) {
+        const boxes = [...group.querySelectorAll('.ex-box:not(.note)')];
+        const current = t.done || !boxes.length ? -1 : (t.round - 1) % boxes.length;
+        group.classList.toggle('has-current', current >= 0);
+        boxes.forEach((box, i) => box.classList.toggle('current', i === current));
+      }
+    }
+    // Time already done: the earlier rounds (work + rest), then this phase.
+    const elapsed = (t.round - 1) * (info.interval + info.rest)
+      + (t.resting ? info.interval + info.rest - rem : info.interval - rem);
+    const left = t.done ? 0 : info.duration - elapsed;
+    totalLeft.textContent = `Total left ${formatTime(left)} / ${info.durationText}`;
     mainBtn.textContent = t.done ? 'Start again' : t.running ? 'Pause' : t.started ? 'Resume' : 'Start';
     player.classList.toggle('paused', t.started && !t.running && !t.done);
     player.classList.toggle('running', t.running);
@@ -443,16 +481,21 @@ function renderPlayer(c, p) {
   // never drifts, even if the browser slows timers down in the background.
   function tick() {
     let beepKind = null;
-    // Low beep when the rest phase of the interval begins.
-    if (info.rest && t.running && !t.inRest && t.endAt - now() <= info.rest) {
-      t.inRest = true;
-      beepKind = 'rest';
-    }
     while (t.running && now() >= t.endAt) {
-      if (t.round < info.rounds) {
+      if (t.resting && t.round < info.rounds) {
+        // Rest is over: the next round starts.
+        t.resting = false;
         t.round += 1;
         t.endAt += info.interval;
-        t.inRest = info.rest > 0 && t.endAt - now() <= info.rest;
+        beepKind = 'round';
+      } else if (!t.resting && info.rest > 0 && (t.round < info.rounds || info.restAfterLast)) {
+        // Round is over: rest before the next one (low beep).
+        t.resting = true;
+        t.endAt += info.rest;
+        beepKind = 'rest';
+      } else if (t.round < info.rounds) {
+        t.round += 1;
+        t.endAt += info.interval;
         beepKind = 'round';
       } else {
         t.running = false;
@@ -500,7 +543,7 @@ function renderPlayer(c, p) {
 
   function resetState() {
     cancelAutoClose();
-    Object.assign(t, { round: 1, remaining: info.interval, running: false, done: false, started: false, inRest: false });
+    Object.assign(t, { round: 1, resting: false, remaining: info.interval, running: false, done: false, started: false });
   }
 
   function reset() {
