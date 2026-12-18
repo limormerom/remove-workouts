@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--gold);
   font-size: 13px;
   letter-spacing: .14em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   margin: 16px 0 4px;
 }
 
@@ -176,7 +176,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 700;
   font-size: 15px;
   letter-spacing: .08em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   font-variant-numeric: tabular-nums;
 }
 .when .sep { color: var(--faint); }
@@ -187,7 +187,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .class-title .sep { color: var(--gold); }
 .class-title .coach { color: var(--muted); }
 
-.part-title { color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.part-title { color: var(--gold); font-weight: 700; text-transform: capitalize; letter-spacing: .08em; }
 .class-card .arrow {
   display: grid;
   place-items: center;
@@ -284,8 +284,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 700;
   font-size: min(5.5vh, 3.4vw);
   letter-spacing: .12em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--muted);
+  white-space: nowrap; /* one line; app.js shrinks it when it's too wide */
+  max-width: 100%;
 }
 .player .heading b { color: var(--gold); }
 
@@ -542,7 +544,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 800;
   font-size: .5em;
   letter-spacing: .14em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--gold);
 }
 .rest-clock {
@@ -568,4 +570,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: linear-gradient(180deg, #f5b51429, #f5b5140d);
   box-shadow: 0 0 24px var(--gold-glow);
   color: var(--gold-2);
+}
+
+/* Part type shown in place of the label (EMOM, AMRAP, For Time): a pill, not a circle. */
+.part-label.is-type,
+.part-card .part-label.is-type {
+  width: auto;
+  padding: 0 .75em;
+  font-size: 18px;
+  white-space: nowrap;
+  letter-spacing: .04em;
+  text-transform: capitalize;
+}
+@media (orientation: landscape) {
+  .part-card .part-label.is-type { font-size: 1.3vw; }
+}
+
+/* Part page: the type (EMOM, AMRAP, For Time) above the "Every …" line. */
+.player .part-label.player-type {
+  height: auto;
+  padding: .25em .9em;
+  font-size: min(5vh, 3vw);
+  line-height: 1.1;
 }

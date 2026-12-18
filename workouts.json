@@ -4,7 +4,7 @@
       "name": "Re - Strength",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "type": "Descending",
           "interval": "2:30",
           "total": "12:30",
@@ -14,7 +14,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "interval": "3:00",
           "total": "21:00",
           "exercises": [
@@ -32,7 +32,7 @@
       "name": "Re-Power",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
@@ -46,7 +46,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "interval": "2:30",
           "total": "10:00",
           "exercises": [
@@ -55,7 +55,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:00",
           "total": "12:00",
           "options": [
@@ -81,7 +81,7 @@
       "name": "Re - Strength",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "interval": "2:30",
           "total": "12:30",
           "exercises": [
@@ -90,7 +90,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "type": "For Time",
           "total": "25:00",
           "exercises": [
@@ -108,7 +108,7 @@
       "name": "Re-Building",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "interval": "2:30",
           "total": "10:00",
           "exercises": [
@@ -117,7 +117,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "interval": "2:30",
           "total": "10:00",
           "exercises": [
@@ -126,7 +126,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:00",
           "total": "12:00",
           "options": [
@@ -150,7 +150,7 @@
       "name": "Re-Power",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
@@ -164,7 +164,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
@@ -178,7 +178,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:00",
           "total": "12:00",
           "options": [
@@ -202,7 +202,7 @@
       "name": "FBW",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "interval": "2:30",
           "total": "12:30",
           "exercises": [
@@ -211,7 +211,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "interval": "2:30",
           "total": "12:30",
           "exercises": [
@@ -220,7 +220,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:00",
           "total": "12:00",
           "options": [
@@ -244,7 +244,7 @@
       "name": "Re - Strength",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "type": "Descending",
           "interval": "2:30",
           "total": "12:30",
@@ -254,7 +254,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "type": "AMRAP",
           "interval": "6:00",
           "rest": "00:30",
@@ -274,7 +274,7 @@
       "name": "Re-Power",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
@@ -288,7 +288,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "interval": "3:00",
           "total": "12:00",
           "exercises": [
@@ -297,7 +297,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:00",
           "total": "12:00",
           "options": [
@@ -321,7 +321,7 @@
       "name": "Re-Building",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "interval": "2:30",
           "total": "10:00",
           "exercises": [
@@ -330,7 +330,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "interval": "2:30",
           "total": "10:00",
           "exercises": [
@@ -339,7 +339,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:00",
           "total": "12:00",
           "options": [
@@ -363,7 +363,7 @@
       "name": "Re-Power",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
@@ -377,7 +377,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "interval": "3:00",
           "total": "12:00",
           "exercises": [
@@ -386,7 +386,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:00",
           "total": "12:00",
           "options": [
@@ -408,7 +408,7 @@
       "name": "Re - Strength",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "interval": "2:30",
           "total": "12:30",
           "exercises": [
@@ -417,7 +417,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "type": "EMOM",
           "interval": "0:40",
           "rest": "00:20",
@@ -438,7 +438,7 @@
       "name": "Re-Power",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
@@ -452,7 +452,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "interval": "3:00",
           "total": "12:00",
           "exercises": [
@@ -461,7 +461,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:00",
           "total": "12:00",
           "options": [
@@ -483,7 +483,7 @@
       "name": "Re - Strength",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "type": "Descending",
           "interval": "2:30",
           "total": "12:30",
@@ -493,7 +493,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "type": "For Time",
           "total": "25:00",
           "exercises": [
@@ -514,7 +514,7 @@
       "name": "Re - Strength",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "interval": "2:30",
           "total": "12:30",
           "exercises": [
@@ -523,7 +523,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "type": "Swap",
           "interval": "10:00",
           "rest": "02:00",
@@ -539,7 +539,7 @@
       "name": "Re-Building",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "interval": "2:30",
           "total": "10:00",
           "exercises": [
@@ -548,7 +548,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "interval": "2:30",
           "total": "10:00",
           "exercises": [
@@ -557,7 +557,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:00",
           "total": "12:00",
           "options": [
@@ -581,7 +581,7 @@
       "name": "Re-Power",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "type": "Descending",
           "interval": "2:30",
           "total": "12:30",
@@ -595,7 +595,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
@@ -609,7 +609,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:30",
           "total": "14:00",
           "options": [
@@ -633,7 +633,7 @@
       "name": "FBW",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "interval": "2:30",
           "total": "12:30",
           "exercises": [
@@ -642,7 +642,7 @@
           ]
         },
         {
-          "label": "B",
+          "label": 2,
           "interval": "2:30",
           "total": "12:30",
           "exercises": [
@@ -651,7 +651,7 @@
           ]
         },
         {
-          "label": "C",
+          "label": 3,
           "interval": "3:00",
           "total": "12:00",
           "options": [

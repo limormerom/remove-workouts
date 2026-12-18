@@ -118,6 +118,21 @@ function partMetaView(part, info) {
     timing, ' · ', num(info.rounds), ' rounds · Total ', num(info.totalText));
 }
 
+// The type to show for a part (EMOM, AMRAP, For Time…); none for an empty
+// type, Descending or Swap.
+function shownType(part) {
+  const type = partType(part);
+  return type && type !== 'descending' && type !== 'swap' ? String(part.type).trim() : '';
+}
+
+// The badge on a part card: the shown type, otherwise the label (A, B…).
+function partBadge(part) {
+  const type = shownType(part);
+  return type
+    ? el('span', { class: 'part-label is-type' }, type)
+    : el('span', { class: 'part-label' }, part.label);
+}
+
 function brandHeader() {
   return el('header', { class: 'brand' },
     el('a', { href: '#/' }, el('img', { class: 'logo', src: 'logo-light.webp', alt: 'RE MOVE' })),
@@ -373,7 +388,7 @@ function renderClass(c) {
               onclick: enterFullscreen,
             },
               el('div', { class: 'part-head' },
-                el('span', { class: 'part-label' }, part.label),
+                partBadge(part),
                 partMetaView(part, info)),
               el('div', { class: 'card-body' }, optionsView(info.options)));
           })),
@@ -414,6 +429,7 @@ function renderPlayer(c, p) {
   let ticker = null;
   let autoClose = null; // goes back to the class page a while after the part ends
 
+  let heading; // the "Every 2:30 · Rest 30 sec" line, kept on one line
   const clock = el('div', { class: 'clock' });
   const round = el('div', { class: 'round' });
   // Small window that counts down the rest between rounds.
@@ -429,7 +445,8 @@ function renderPlayer(c, p) {
     el('div', { class: 'top-buttons' },
       el('button', { class: 'icon-btn', title: 'Close', 'aria-label': 'Close', onclick: close }, '✕'),),
     el('div', { class: 'clock-panel' },
-      el('div', { class: 'heading' },
+      shownType(part) && el('span', { class: 'part-label is-type player-type' }, shownType(part)),
+      heading = el('div', { class: 'heading' },
         `${part.title ? part.title + ' · ' : ''}${part.interval ? `Every ${info.intervalText}` : `Total ${info.totalText}`}`,
         info.rest > 0 && ` · Rest ${shortTime(info.rest)}`),
       clock, round, totalLeft,
@@ -565,6 +582,7 @@ function renderPlayer(c, p) {
   const fit = () => {
     // Exercise boxes: as large as fits, but never above 60px.
     fitText(exercises, ['column'], 60);
+    fitLine(heading, clockPanel);
     fitClock(clockPanel, clock, formatTime(info.interval));
   };
   const onKey = (e) => {
@@ -589,6 +607,17 @@ function renderPlayer(c, p) {
   draw();
   requestAnimationFrame(fit);
   document.fonts?.ready.then(fit); // re-fit once the web fonts have loaded
+}
+
+// Keep a line of text on one line: shrink it from its CSS size until it fits
+// the panel's width.
+function fitLine(line, panel) {
+  line.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(line).fontSize);
+  while (line.scrollWidth > panel.clientWidth && size > 8) {
+    size -= 1;
+    line.style.fontSize = `${size}px`;
+  }
 }
 
 // Make the countdown as large as its panel allows, leaving room for the other
