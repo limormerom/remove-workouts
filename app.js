@@ -40,8 +40,9 @@ function formatTime(ms) {
 //   AMRAP      – "total" is the work only; the rests come on top of it.
 //   Descending – rep schemes like 7/5/5/4/4 show the current round's number.
 //   Swap       – the exercises are highlighted one per round.
+//   For Time   – every line of the exercises gets its own box.
 function partType(part) {
-  return String(part.type ?? '').trim().toLowerCase();
+  return String(part.type ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
 function partInfo(part) {
@@ -159,14 +160,17 @@ function schemeText(line) {
 
 // Part view: one box per exercise; rep-scheme lines stay in the box of the
 // exercise above them. With OR, a yellow "OR" separates the alternatives.
-function exerciseBoxesView(options) {
+// With "separate" (For Time), every line gets its own box: rep schemes such as
+// "10-20-10-20-10" aren't joined to the line above, and "\n" lines are split.
+function exerciseBoxesView(options, separate = false) {
   const nodes = [];
   options.forEach((list, i) => {
     if (i > 0) nodes.push(el('div', { class: 'ex-or' }, 'OR'));
     const boxes = [];
-    for (const line of list) {
+    const lines = separate ? list.flatMap((line) => String(line).split('\n')).filter((l) => l.trim()) : list;
+    for (const line of lines) {
       const last = boxes[boxes.length - 1];
-      if (last && isRepScheme(line)) last.append(el('span', { class: 'reps' }, schemeText(line)));
+      if (last && !separate && isRepScheme(line)) last.append(el('span', { class: 'reps' }, schemeText(line)));
       // A line like "*2 Min Rest*" is a note: never highlighted as an exercise.
       else boxes.push(el('div', { class: isNote(line) ? 'ex-box note' : 'ex-box' }, el('span', {}, schemeText(line))));
     }
@@ -419,7 +423,7 @@ function renderPlayer(c, p) {
   const totalLeft = el('div', { class: 'total-left' });
   const mainBtn = el('button', { class: 'btn-main', onclick: toggle });
   const resetBtn = el('button', { class: 'btn-ghost', onclick: reset }, 'Reset');
-  const exercises = el('div', { class: 'exercise-panel' }, exerciseBoxesView(info.options));
+  const exercises = el('div', { class: 'exercise-panel' }, exerciseBoxesView(info.options, info.type === 'for time'));
 
   const player = el('section', { class: 'player' },
     el('div', { class: 'top-buttons' },

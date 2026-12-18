@@ -5,6 +5,7 @@
       "parts": [
         {
           "label": "A",
+          "type": "Descending",
           "interval": "2:30",
           "total": "12:30",
           "exercises": [
@@ -32,6 +33,7 @@
       "parts": [
         {
           "label": "A",
+          "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
           "options": [
@@ -89,11 +91,11 @@
         },
         {
           "label": "B",
+          "type": "For Time",
           "total": "25:00",
           "exercises": [
-            "For Time (25 Min Time Cap)",
-            "10-20-10-20-10-20",
             "100M Run",
+            "10-20-10-20-10-20",
             "KB Gorilla Row (Total)",
             "KB Swing",
             "Jump Lunges (Total)",
@@ -149,6 +151,7 @@
       "parts": [
         {
           "label": "A",
+          "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
           "options": [
@@ -162,6 +165,7 @@
         },
         {
           "label": "B",
+          "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
           "options": [
@@ -241,11 +245,11 @@
       "parts": [
         {
           "label": "A",
+          "type": "Descending",
           "interval": "2:30",
           "total": "12:30",
           "exercises": [
-            "BB Tempo Back Squat 6/5/5/4/4",
-            "*ירידה של 3 שניות*",
+            "BB Tempo Back Squat 6/5/5/4/4\n*ירידה של 3 שניות*",
             "8/8 DB Single Arm Bench Row"
           ]
         },
@@ -256,7 +260,6 @@
           "rest": "00:30",
           "total": "24:00",
           "exercises": [
-            "*כמה שפחות מנוחה תוך כדי*",
             "50M Run",
             "5 Squat Jumps",
             "5/5 KB Single Arm Swing",
@@ -272,16 +275,15 @@
       "parts": [
         {
           "label": "A",
+          "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
           "options": [
             [
-              "BB Tempo Back Squat 5/5/5/4/4",
-              "*ירידה של 3 שניות*"
+              "BB Tempo Back Squat 5/5/5/4/4\n*ירידה של 3 שניות*"
             ],
             [
-              "Tempo Pull Ups 5/5/5/4/4",
-              "*ירידה של 3 שניות*"
+              "Tempo Pull Ups 5/5/5/4/4\n*ירידה של 3 שניות*"
             ]
           ]
         },
@@ -290,8 +292,7 @@
           "interval": "3:00",
           "total": "12:00",
           "exercises": [
-            "7/7 DB Side Step Up",
-            "*רגל שניה להרים לגובה של 90 מעלות בברך*",
+            "7/7 DB Side Step Up\n*רגל שניה להרים לגובה של 90 מעלות בברך*",
             "8/8 DB Single Arm Bench Row"
           ]
         },
@@ -301,8 +302,7 @@
           "total": "12:00",
           "options": [
             [
-              "6 Sumo BB Good Morning *כבד*",
-              "*לא לוותר על טכניקה לטובת משקל*",
+              "6 Sumo BB Good Morning *כבד*\n*לא לוותר על טכניקה לטובת משקל*",
               "12 DB Goblet Sumo Squat",
               "12 L Crunches"
             ],
@@ -364,6 +364,7 @@
       "parts": [
         {
           "label": "A",
+          "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
           "options": [
@@ -395,8 +396,7 @@
               "10/10 Pallof Press"
             ],
             [
-              "8 Tempo Deficit Push Ups",
-              "*ירידה של 3 שניות*",
+              "8 Tempo Deficit Push Ups\n*ירידה של 3 שניות*",
               "12 Band Pull Apart",
               "10/10 Pallof Press"
             ]
@@ -456,8 +456,7 @@
           "interval": "3:00",
           "total": "12:00",
           "exercises": [
-            "30 Sec Isometric Hamstring Bridge R+L",
-            "*רגליים על ספה*",
+            "30 Sec Isometric Hamstring Bridge R+L\n*רגליים על ספה*",
             "7/7 Single Arm Z Press"
           ]
         },
@@ -495,11 +494,11 @@
         },
         {
           "label": "B",
+          "type": "For Time",
           "total": "25:00",
           "exercises": [
-            "For Time (25 Min Time Cap)",
-            "10-20-10-20-10",
             "100M Run",
+            "10-20-10-20-10",
             "BB Deadlift 50%",
             "KB Swing",
             "Slam Ball",
@@ -583,6 +582,7 @@
       "parts": [
         {
           "label": "A",
+          "type": "Descending",
           "interval": "2:30",
           "total": "12:30",
           "options": [
@@ -596,6 +596,7 @@
         },
         {
           "label": "B",
+          "type": "Descending",
           "interval": "2:00",
           "total": "10:00",
           "options": [
