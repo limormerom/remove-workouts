@@ -5,6 +5,7 @@ import type { Part, TimedPartInfo, WorkoutClass } from "@/models";
 import { joinClassNames } from "@/utils/classNameUtils";
 import ClockFace from "./components/ClockFace";
 import ExerciseBoxes from "./components/ExerciseBoxes";
+import NextPartPreview from "./components/NextPartPreview";
 import { useFitPlayer } from "./hooks/useFitPlayer";
 import { usePlayerKeys } from "./hooks/usePlayerKeys";
 import { useTimer } from "./hooks/useTimer";
@@ -16,6 +17,8 @@ interface Props {
   classId: string;
   part: Part;
   info: TimedPartInfo;
+  /** The part after this one, previewed during the last set */
+  nextPart?: Part;
 }
 
 const PlayerScreen: React.FC<Props> = ({
@@ -23,6 +26,7 @@ const PlayerScreen: React.FC<Props> = ({
   classId,
   part,
   info,
+  nextPart,
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const clockRef = useRef<HTMLDivElement>(null);
@@ -34,10 +38,14 @@ const PlayerScreen: React.FC<Props> = ({
     navigate(`/class/${classId}`);
   };
 
-  const { view, handleToggle, handleReset } = useTimer(info, handleClose);
+  const { view, handleToggle, handleReset, handleSkip } = useTimer(
+    info,
+    handleClose,
+  );
+  const isPreviewShown = Boolean(nextPart) && view.isLastRound;
 
-  usePlayerKeys(handleToggle, handleReset);
-  useFitPlayer({ panelRef, clockRef, exercisesRef }, info);
+  usePlayerKeys(handleToggle, handleReset, handleSkip);
+  useFitPlayer({ panelRef, clockRef, exercisesRef }, info, isPreviewShown);
 
   useEffect(() => {
     document.title = `${workoutClass.name} – ${part.label}`;
@@ -87,9 +95,16 @@ const PlayerScreen: React.FC<Props> = ({
             <ClockFace isDone={view.isDone} clockText={view.clockText} />
           </Text>
         </div>
+        <div className={styles.setLabel} dir="rtl">
+          <Text color="gold">{view.setLabel}</Text>
+        </div>
+        <div className={styles.setHint} dir="rtl">
+          {/* Always rendered so the clock keeps its size when the hint shows */}
+          <Text color="muted">{view.setHint || "\u00a0"}</Text>
+        </div>
         <div className={styles.round}>
-          <Text>
-            Round <Text color="gold">{view.round}</Text> of {info.rounds}
+          <Text color="faint">
+            Round {view.round} of {info.rounds}
           </Text>
         </div>
         <div className={styles.totalLeft}>
@@ -105,6 +120,15 @@ const PlayerScreen: React.FC<Props> = ({
           <button className={styles.ghostButton} onClick={handleReset}>
             <Text>Reset</Text>
           </button>
+          <button
+            className={joinClassNames(styles.ghostButton, styles.skipButton)}
+            onClick={handleSkip}
+            disabled={!view.canSkip}
+            title="Skip to the next set (N)"
+            aria-label="Skip to the next set"
+          >
+            <Text>Skip ⏭</Text>
+          </button>
         </div>
       </div>
       <div className={styles.exercisePanel} ref={exercisesRef}>
@@ -113,7 +137,9 @@ const PlayerScreen: React.FC<Props> = ({
           shared={info.shared}
           titles={info.titles}
           round={view.highlightedRound}
-        />
+        >
+          {isPreviewShown && nextPart && <NextPartPreview part={nextPart} />}
+        </ExerciseBoxes>
       </div>
     </section>
   );

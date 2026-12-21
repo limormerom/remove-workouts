@@ -1,6 +1,7 @@
 import type { Part, TimedPartInfo } from "@/models";
 import type { TimerState, TimerView } from "@/screens/PlayerScreen/types";
 import { formatShortTime, formatTime } from "@/utils/timeUtils";
+import { getSetHint, getSetLabel } from "./setLabel";
 
 export const getTotalTime = (info: TimedPartInfo): number =>
   info.rounds * info.interval;
@@ -80,6 +81,12 @@ const getHighlightedRound = (timer: TimerState): number => {
   return timer.round;
 };
 
+// Total time left at the start of the round after this one.
+export const getNextRoundTotal = (
+  timer: TimerState,
+  info: TimedPartInfo,
+): number => (info.rounds - timer.round) * info.interval;
+
 export const getTimerView = (
   timer: TimerState,
   info: TimedPartInfo,
@@ -94,6 +101,10 @@ export const getTimerView = (
     isRunning: timer.isRunning,
     isResting,
     isPaused: timer.isStarted && !timer.isRunning && !timer.isDone,
+    isLastRound: timer.round === info.rounds,
+    canSkip: !timer.isDone && timer.round < info.rounds,
+    setLabel: timer.isDone ? "סיום" : getSetLabel(timer.round, info.rounds),
+    setHint: timer.isDone ? "" : getSetHint(timer.round, info.rounds),
     clockText: formatTime(getPhaseTime(remaining, isResting, info)),
     phaseLabel: getPhaseLabel(timer, isResting),
     totalLeftText: formatTime(getTotalLeft(timer, remaining, info)),

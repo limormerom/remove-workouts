@@ -14,6 +14,8 @@ interface PlayerRefs {
 export const useFitPlayer = (
   { panelRef, clockRef, exercisesRef }: PlayerRefs,
   info: TimedPartInfo,
+  // Refit when the exercise panel's content changes (the next-part preview)
+  isPreviewShown: boolean,
 ) => {
   useEffect(() => {
     const effect = { isActive: true };
@@ -42,5 +44,5 @@ export const useFitPlayer = (
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", handleResize);
     };
-  }, [panelRef, clockRef, exercisesRef, info]);
+  }, [panelRef, clockRef, exercisesRef, info, isPreviewShown]);
 };

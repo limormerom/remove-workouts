@@ -23,6 +23,7 @@ const PlayerRoute: React.FC = () => {
       classId={workoutClass.id}
       part={timedPart.part}
       info={timedPart.info}
+      nextPart={workoutClass.parts[Number(partIndex) + 1]}
     />
   );
 };

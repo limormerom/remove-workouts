@@ -11,7 +11,15 @@ interface Props {
   round: number;
 }
 
-const ExerciseBoxes: React.FC<Props> = ({ options, shared, titles, round }) => (
+// Children go under the exercises (the next-part preview), so they are
+// sized to fit together with them.
+const ExerciseBoxes: React.FC<React.PropsWithChildren<Props>> = ({
+  options,
+  shared,
+  titles,
+  round,
+  children,
+}) => (
   <div className={styles.boxes}>
     {options.map((lines, optionIndex) => (
       <Fragment key={optionIndex}>
@@ -35,6 +43,7 @@ const ExerciseBoxes: React.FC<Props> = ({ options, shared, titles, round }) => (
         isShared
       />
     )}
+    {children}
   </div>
 );
 

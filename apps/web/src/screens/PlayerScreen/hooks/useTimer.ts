@@ -4,6 +4,7 @@ import { BeepKind } from "@/enum";
 import { useKeepAwake } from "@/hooks/useKeepAwake";
 import type { TimedPartInfo } from "@/models";
 import {
+  getNextRoundTotal,
   getTimerState,
   getTimerView,
   getTotalTime,
@@ -24,15 +25,13 @@ export const useTimer = (info: TimedPartInfo, onClose: () => void) => {
     onExpire: () => beep(BeepKind.END),
   });
 
-  const view = getTimerView(
-    getTimerState(
-      countdown.totalMilliseconds,
-      countdown.isRunning,
-      isStarted,
-      info,
-    ),
+  const timer = getTimerState(
+    countdown.totalMilliseconds,
+    countdown.isRunning,
+    isStarted,
     info,
   );
+  const view = getTimerView(timer, info);
 
   useKeepAwake(view.isRunning);
 
@@ -88,5 +87,18 @@ export const useTimer = (info: TimedPartInfo, onClose: () => void) => {
     countdown.restart(getExpiry(getTotalTime(info)), false);
   };
 
-  return { view, handleToggle, handleReset };
+  // Jumps to the start of the next set, keeping the timer running or paused.
+  const handleSkip = () => {
+    if (!view.canSkip) {
+      return;
+    }
+    unlockAudio();
+    setIsStarted(true);
+    countdown.restart(
+      getExpiry(getNextRoundTotal(timer, info)),
+      countdown.isRunning,
+    );
+  };
+
+  return { view, handleToggle, handleReset, handleSkip };
 };
