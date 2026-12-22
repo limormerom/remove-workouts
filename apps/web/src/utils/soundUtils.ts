@@ -24,7 +24,15 @@ const STOP_PADDING_SECONDS = 0.02;
 
 const audioState: { context: AudioContext | null } = { context: null };
 
+// Safari 17+: duck other apps' music briefly for each beep instead of mixing under it.
+const configureAudioSession = (): void => {
+  if (navigator.audioSession) {
+    navigator.audioSession.type = "transient";
+  }
+};
+
 export const unlockAudio = async (): Promise<void> => {
+  configureAudioSession();
   const AudioContextClass = window.AudioContext ?? window.webkitAudioContext;
   if (!AudioContextClass) {
     return;
