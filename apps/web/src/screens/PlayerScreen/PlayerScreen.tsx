@@ -4,7 +4,7 @@ import { Text, type TextColor } from "@components/Text";
 import { PartType } from "@/enum";
 import type { Part, TimedPartInfo, WorkoutClass } from "@/models";
 import { joinClassNames } from "@/utils/classNameUtils";
-import { getPartBadge } from "@/utils/workoutUtils";
+import { getPartBadge, getShownType } from "@/utils/workoutUtils";
 import ClockFace from "./components/ClockFace";
 import ExerciseBoxes from "./components/ExerciseBoxes";
 import NextPartPreview from "./components/NextPartPreview";
@@ -46,11 +46,11 @@ const PlayerScreen: React.FC<Props> = ({
     handleClose,
   );
   const isPreviewShown = Boolean(nextPart) && view.isLastRound;
-  // EMOM and Swap go through numbered exercises (1, 2, 3…) one per round;
-  // only these name the set ("סט ראשון"…)
   const isExerciseHighlighted =
     info.type === PartType.EMOM || info.type === PartType.SWAP;
-  const isSetCounted = isExerciseHighlighted;
+  // Only parts headed by their number (1, 2, 3…) name the set ("סט ראשון"…);
+  // parts headed by a type (EMOM, AMRAP, For Time) don't
+  const isSetCounted = !getShownType(part);
 
   usePlayerKeys(handleToggle, handleReset, handleSkip);
   useFitPlayer(
@@ -137,15 +137,17 @@ const PlayerScreen: React.FC<Props> = ({
             <Text>Reset</Text>
           </button>
         </div>
-        <button
-          className={styles.skipButton}
-          onClick={handleSkip}
-          disabled={!view.canSkip}
-          title="דילוג לסט הבא (N)"
-          dir="rtl"
-        >
-          <Text>דילוג לסט הבא ›</Text>
-        </button>
+        {/* No next set to skip to with one set, on the last set or when done */}
+        {view.canSkip && (
+          <button
+            className={styles.skipButton}
+            onClick={handleSkip}
+            title="דילוג לסט הבא (N)"
+            dir="rtl"
+          >
+            <Text>דילוג לסט הבא ›</Text>
+          </button>
+        )}
       </div>
       <div className={styles.exercisePanel} ref={exercisesRef}>
         <ExerciseBoxes
