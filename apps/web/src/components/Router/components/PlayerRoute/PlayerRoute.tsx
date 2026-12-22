@@ -15,6 +15,10 @@ const PlayerRoute: React.FC = () => {
   if (!timedPart) {
     return <Navigate to={`/class/${workoutClass.id}`} replace />;
   }
+  const nextPartIndex = String(Number(partIndex) + 1);
+  const nextPartPath = findTimedPart(workoutClass, nextPartIndex)
+    ? `/class/${workoutClass.id}/part/${nextPartIndex}`
+    : undefined;
 
   return (
     <PlayerScreen
@@ -23,6 +27,7 @@ const PlayerRoute: React.FC = () => {
       part={timedPart.part}
       info={timedPart.info}
       nextPart={workoutClass.parts[Number(partIndex) + 1]}
+      nextPartPath={nextPartPath}
     />
   );
 };

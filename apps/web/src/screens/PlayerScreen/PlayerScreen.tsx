@@ -19,6 +19,7 @@ interface Props {
   part: Part;
   info: TimedPartInfo;
   nextPart?: Part;
+  nextPartPath?: string;
 }
 
 const PlayerScreen: React.FC<Props> = ({
@@ -26,6 +27,7 @@ const PlayerScreen: React.FC<Props> = ({
   part,
   info,
   nextPart,
+  nextPartPath,
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
@@ -47,7 +49,18 @@ const PlayerScreen: React.FC<Props> = ({
     info.type === PartType.EMOM || info.type === PartType.SWAP;
   const isSetCounted = !getShownType(part);
 
-  usePlayerKeys(handleToggle, handleReset, handleSkip);
+  const isNextPartShown = view.isDone && Boolean(nextPartPath);
+  const handleNextPart = () => {
+    if (nextPartPath) {
+      navigate(nextPartPath);
+    }
+  };
+
+  usePlayerKeys(
+    isNextPartShown ? handleNextPart : handleToggle,
+    handleReset,
+    handleSkip,
+  );
   useFitPlayer(
     { panelRef, headingRef, clockRef, exercisesRef },
     info,
@@ -123,12 +136,24 @@ const PlayerScreen: React.FC<Props> = ({
           </Text>
         </div>
         <div className={styles.controls}>
-          <button className={styles.mainButton} onClick={handleToggle}>
-            <Text>{view.mainButtonLabel}</Text>
-          </button>
-          <button className={styles.ghostButton} onClick={handleReset}>
-            <Text>Reset</Text>
-          </button>
+          {isNextPartShown ? (
+            <button
+              className={styles.mainButton}
+              onClick={handleNextPart}
+              dir="rtl"
+            >
+              <Text>מעבר לסט הבא ›</Text>
+            </button>
+          ) : (
+            <>
+              <button className={styles.mainButton} onClick={handleToggle}>
+                <Text>{view.mainButtonLabel}</Text>
+              </button>
+              <button className={styles.ghostButton} onClick={handleReset}>
+                <Text>Reset</Text>
+              </button>
+            </>
+          )}
         </div>
         {view.canSkip && (
           <button
