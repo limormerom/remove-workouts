@@ -105,37 +105,93 @@ const FRIDAY_RE_POWER_TITLES = [
   [LOWER_BODY, UPPER_BODY],
 ];
 
-export const getDefaultOptionTitles = (
+export const getFixedOptionTitles = (
   workoutClass: WorkoutClass,
   part: Part,
-): string[] => {
+): string[] | undefined => {
   const isFridayRePower =
     RE_POWER_PATTERN.test(workoutClass.name.trim()) &&
     parseDate(workoutClass.date)?.getDay() === FRIDAY;
   if (!isFridayRePower) {
-    return TWO_OPTION_TITLES;
+    return undefined;
   }
 
-  return (
-    FRIDAY_RE_POWER_TITLES[workoutClass.parts.indexOf(part)] ??
-    TWO_OPTION_TITLES
-  );
+  return FRIDAY_RE_POWER_TITLES[workoutClass.parts.indexOf(part)];
+};
+
+const CORE_PATTERN =
+  /pallof|(?<!copenhagen )plank|leg raise|crunch|sit ups?|hollow|russian twist|mountain climber/i;
+const LOWER_PATTERN =
+  /squat|deadlift|\brdl\b|lunge|hip thrust|glute|bridge|good morning|copenhagen|wall sit|side walk|hip abduction|step ups?|\bleg\b|calf|box jump|hamstring/i;
+const UPPER_PATTERN =
+  /press|\brows?\b|curl|pull ?ups?|chin ?ups?|push ?ups?|\bdips?\b|triceps|biceps|shoulder|lateral raise|pull over|pull apart|pulldown|face pull|\bfly\b|\barm\b/i;
+
+const getLineBody = (line: string): string | undefined => {
+  if (CORE_PATTERN.test(line)) {
+    return undefined;
+  }
+  if (LOWER_PATTERN.test(line)) {
+    return LOWER_BODY;
+  }
+  if (UPPER_PATTERN.test(line)) {
+    return UPPER_BODY;
+  }
+
+  return undefined;
+};
+
+export const detectOptionBody = (lines: string[]): string | undefined => {
+  const bodies = lines.flatMap(splitRows).map(getLineBody);
+  const lowerCount = bodies.filter((body) => body === LOWER_BODY).length;
+  const upperCount = bodies.filter((body) => body === UPPER_BODY).length;
+  if (lowerCount === upperCount) {
+    return undefined;
+  }
+
+  return lowerCount > upperCount ? LOWER_BODY : UPPER_BODY;
+};
+
+const OPPOSITE_BODY: Record<string, string> = {
+  [LOWER_BODY]: UPPER_BODY,
+  [UPPER_BODY]: LOWER_BODY,
+};
+
+const getOtherOptionTitle = (
+  titles: (string | undefined)[],
+  options: string[][],
+  optionIndex: number,
+): string | undefined => {
+  const otherIndex = 1 - optionIndex;
+  const otherTitle =
+    titles[otherIndex] ?? detectOptionBody(options[otherIndex]);
+
+  return otherTitle ? OPPOSITE_BODY[otherTitle] : undefined;
 };
 
 export const getOptionTitle = (
   titles: (string | undefined)[],
+  options: string[][],
   optionIndex: number,
-  optionCount: number,
-  defaultTitles: string[],
+  fixedTitles?: string[],
 ): string | undefined => {
-  if (optionCount < 2) {
+  if (options.length < 2) {
     return titles[optionIndex];
   }
-  if (optionCount === 2) {
-    return titles[optionIndex] ?? defaultTitles[optionIndex];
+  if (options.length > 2) {
+    return titles[optionIndex] ?? `Option ${optionIndex + 1}`;
+  }
+  const title = titles[optionIndex] ?? detectOptionBody(options[optionIndex]);
+  if (title) {
+    return title;
+  }
+  if (fixedTitles) {
+    return fixedTitles[optionIndex];
   }
 
-  return titles[optionIndex] ?? `Option ${optionIndex + 1}`;
+  return (
+    getOtherOptionTitle(titles, options, optionIndex) ??
+    TWO_OPTION_TITLES[optionIndex]
+  );
 };
 
 export const SHARED_OPTIONS_TITLE = "Both options";

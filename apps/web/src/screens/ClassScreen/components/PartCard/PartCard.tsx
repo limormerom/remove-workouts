@@ -3,7 +3,7 @@ import { Card } from "@components/Card";
 import { Text } from "@components/Text";
 import type { Part, WorkoutClass } from "@/models";
 import Options from "@/screens/ClassScreen/components/Options";
-import { getDefaultOptionTitles } from "@/utils/exerciseUtils";
+import { getFixedOptionTitles } from "@/utils/exerciseUtils";
 import { enterFullscreen } from "@/utils/fullscreenUtils";
 import { joinClassNames } from "@/utils/classNameUtils";
 import { getPartInfo, getShownType } from "@/utils/workoutUtils";
@@ -37,7 +37,7 @@ const PartCard: React.FC<Props> = ({ part, partIndex, workoutClass }) => {
           options={info.options}
           shared={info.shared}
           titles={info.titles}
-          defaultTitles={getDefaultOptionTitles(workoutClass, part)}
+          fixedTitles={getFixedOptionTitles(workoutClass, part)}
           isSeparate={info.isSeparate}
         />
       </div>

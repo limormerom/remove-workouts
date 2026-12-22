@@ -8,7 +8,7 @@ interface Props {
   options: string[][];
   shared: string[];
   titles: (string | undefined)[];
-  defaultTitles: string[];
+  fixedTitles?: string[];
   isSeparate: boolean;
 }
 
@@ -16,7 +16,7 @@ const Options: React.FC<Props> = ({
   options,
   shared,
   titles,
-  defaultTitles,
+  fixedTitles,
   isSeparate,
 }) => (
   <div className={styles.options}>
@@ -32,12 +32,7 @@ const Options: React.FC<Props> = ({
         <ExerciseGroup
           lines={lines}
           isSeparate={isSeparate}
-          title={getOptionTitle(
-            titles,
-            optionIndex,
-            options.length,
-            defaultTitles,
-          )}
+          title={getOptionTitle(titles, options, optionIndex, fixedTitles)}
         />
       </Fragment>
     ))}

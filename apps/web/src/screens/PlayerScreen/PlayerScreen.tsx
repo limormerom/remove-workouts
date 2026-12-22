@@ -4,7 +4,7 @@ import { Text, type TextColor } from "@components/Text";
 import { PartType } from "@/enum";
 import type { Part, TimedPartInfo, WorkoutClass } from "@/models";
 import { joinClassNames } from "@/utils/classNameUtils";
-import { getDefaultOptionTitles } from "@/utils/exerciseUtils";
+import { getFixedOptionTitles } from "@/utils/exerciseUtils";
 import { getPartBadge, getShownType } from "@/utils/workoutUtils";
 import ClockFace from "./components/ClockFace";
 import ExerciseBoxes from "./components/ExerciseBoxes";
@@ -172,7 +172,7 @@ const PlayerScreen: React.FC<Props> = ({
           options={info.options}
           shared={info.shared}
           titles={info.titles}
-          defaultTitles={getDefaultOptionTitles(workoutClass, part)}
+          fixedTitles={getFixedOptionTitles(workoutClass, part)}
           round={view.highlightedRound}
           isExerciseHighlighted={isExerciseHighlighted}
           isSeparate={info.isSeparate}

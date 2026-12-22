@@ -8,7 +8,7 @@ interface Props {
   options: string[][];
   shared: string[];
   titles: (string | undefined)[];
-  defaultTitles: string[];
+  fixedTitles?: string[];
   round: number;
   isExerciseHighlighted: boolean;
   isSeparate: boolean;
@@ -18,7 +18,7 @@ const ExerciseBoxes: React.FC<React.PropsWithChildren<Props>> = ({
   options,
   shared,
   titles,
-  defaultTitles,
+  fixedTitles,
   round,
   isExerciseHighlighted,
   isSeparate,
@@ -37,12 +37,7 @@ const ExerciseBoxes: React.FC<React.PropsWithChildren<Props>> = ({
           round={round}
           isExerciseHighlighted={isExerciseHighlighted}
           isSeparate={isSeparate}
-          title={getOptionTitle(
-            titles,
-            optionIndex,
-            options.length,
-            defaultTitles,
-          )}
+          title={getOptionTitle(titles, options, optionIndex, fixedTitles)}
         />
       </Fragment>
     ))}
