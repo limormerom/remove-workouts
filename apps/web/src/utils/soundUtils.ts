@@ -4,7 +4,13 @@ interface Tone {
   offset: number;
   duration: number;
   frequency: number;
+  /** Default "square" (a beep); "sine" with a trill sounds like a whistle */
+  wave?: OscillatorType;
+  /** A fast wobble of the pitch, in Hz, like a referee's whistle */
+  trill?: number;
 }
+
+const TRILL_DEPTH_HZ = 120;
 
 const BEEP_TONES: Record<BeepKind, Tone[]> = {
   [BeepKind.ROUND]: [{ offset: 0, duration: 0.5, frequency: 880 }],
@@ -13,6 +19,11 @@ const BEEP_TONES: Record<BeepKind, Tone[]> = {
     { offset: 0, duration: 0.25, frequency: 880 },
     { offset: 0.35, duration: 0.25, frequency: 880 },
     { offset: 0.7, duration: 1, frequency: 1320 },
+  ],
+  [BeepKind.WORK_ENDING]: [{ offset: 0, duration: 0.2, frequency: 520 }],
+  [BeepKind.REST_ENDING]: [{ offset: 0, duration: 0.2, frequency: 1250 }],
+  [BeepKind.WHISTLE]: [
+    { offset: 0, duration: 1.2, frequency: 2600, wave: "sine", trill: 28 },
   ],
 };
 
@@ -50,13 +61,22 @@ export const unlockAudio = async (): Promise<void> => {
 
 const playTone = (
   context: AudioContext,
-  { offset, duration, frequency }: Tone,
+  { offset, duration, frequency, wave = "square", trill }: Tone,
 ): void => {
   const start = context.currentTime + offset;
   const oscillator = context.createOscillator();
   const gain = context.createGain();
-  oscillator.type = "square";
+  oscillator.type = wave;
   oscillator.frequency.value = frequency;
+  if (trill) {
+    const wobble = context.createOscillator();
+    const depth = context.createGain();
+    wobble.frequency.value = trill;
+    depth.gain.value = TRILL_DEPTH_HZ;
+    wobble.connect(depth).connect(oscillator.frequency);
+    wobble.start(start);
+    wobble.stop(start + duration + STOP_PADDING_SECONDS);
+  }
   gain.gain.setValueAtTime(SILENT_VOLUME, start);
   gain.gain.exponentialRampToValueAtTime(VOLUME, start + FADE_IN_SECONDS);
   gain.gain.setValueAtTime(VOLUME, start + duration - FADE_OUT_SECONDS);

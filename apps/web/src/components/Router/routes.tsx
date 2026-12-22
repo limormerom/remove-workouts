@@ -3,6 +3,7 @@ import { Navigate, type RouteObject } from "react-router";
 import ClassRoute from "@components/Router/components/ClassRoute";
 import PlayerRoute from "@components/Router/components/PlayerRoute";
 import RouteError from "@components/Router/components/RouteError";
+import TabataRoute from "@components/Router/components/TabataRoute";
 import WorkoutsGate from "@components/Router/components/WorkoutsGate";
 import HomeScreen from "@/screens/HomeScreen";
 import UploadScreen from "@/screens/UploadScreen";
@@ -22,6 +23,7 @@ export const routes: RouteObject[] = [
             path: "/class/:classId/part/:partIndex",
             element: <PlayerRoute />,
           },
+          { path: "/class/:classId/tabata", element: <TabataRoute /> },
         ],
       },
       { path: "*", element: <Navigate to="/" replace /> },

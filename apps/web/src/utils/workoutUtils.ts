@@ -107,3 +107,9 @@ export const getUpcomingClasses = (
   startOfToday: number,
 ): WorkoutClass[] =>
   classes.filter((workoutClass) => isUpcoming(workoutClass, startOfToday));
+
+// "Re-Power", "RE POWER", "re power"… all end with a Tabata finisher
+const TABATA_CLASS_PATTERN = /^re\W*power$/i;
+
+export const hasTabata = (workoutClass: WorkoutClass): boolean =>
+  TABATA_CLASS_PATTERN.test(workoutClass.name.trim());
