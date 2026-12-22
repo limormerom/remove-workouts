@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { Text, type TextColor } from "@components/Text";
+import { PartType } from "@/enum";
 import type { Part, TimedPartInfo, WorkoutClass } from "@/models";
 import { joinClassNames } from "@/utils/classNameUtils";
+import { getPartBadge } from "@/utils/workoutUtils";
 import ClockFace from "./components/ClockFace";
 import ExerciseBoxes from "./components/ExerciseBoxes";
 import NextPartPreview from "./components/NextPartPreview";
@@ -29,6 +31,7 @@ const PlayerScreen: React.FC<Props> = ({
   nextPart,
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
   const clockRef = useRef<HTMLDivElement>(null);
   const exercisesRef = useRef<HTMLDivElement>(null);
 
@@ -45,7 +48,11 @@ const PlayerScreen: React.FC<Props> = ({
   const isPreviewShown = Boolean(nextPart) && view.isLastRound;
 
   usePlayerKeys(handleToggle, handleReset, handleSkip);
-  useFitPlayer({ panelRef, clockRef, exercisesRef }, info, isPreviewShown);
+  useFitPlayer(
+    { panelRef, headingRef, clockRef, exercisesRef },
+    info,
+    isPreviewShown,
+  );
 
   useEffect(() => {
     document.title = `${workoutClass.name} – ${part.label}`;
@@ -77,9 +84,9 @@ const PlayerScreen: React.FC<Props> = ({
         </button>
       </div>
       <div className={styles.clockPanel} ref={panelRef}>
-        <div className={styles.heading}>
+        <div className={styles.heading} ref={headingRef}>
           <Text color="muted" isBold>
-            <Text color="gold">{part.label}</Text> ·{" "}
+            <Text color="gold">{getPartBadge(part)}</Text> ·{" "}
             {getPlayerHeading(part, info)}
           </Text>
         </div>
@@ -109,7 +116,7 @@ const PlayerScreen: React.FC<Props> = ({
         </div>
         <div className={styles.totalLeft}>
           <Text color="faint">
-            Total left {view.totalLeftText} / {info.totalText}
+            Total left {view.totalLeftText} / {info.durationText}
           </Text>
         </div>
         <div className={styles.controls}>
@@ -137,6 +144,10 @@ const PlayerScreen: React.FC<Props> = ({
           shared={info.shared}
           titles={info.titles}
           round={view.highlightedRound}
+          isExerciseHighlighted={
+            info.type === PartType.EMOM || info.type === PartType.SWAP
+          }
+          isSeparate={info.isSeparate}
         >
           {isPreviewShown && nextPart && <NextPartPreview part={nextPart} />}
         </ExerciseBoxes>

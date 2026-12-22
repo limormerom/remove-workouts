@@ -65,6 +65,7 @@ const parsePart = (value: unknown): Part => {
   return {
     label: toText(part.label) ?? "",
     title: toFilledText(part.title),
+    type: toFilledText(part.type)?.trim() || undefined,
     interval: toFilledText(part.interval),
     total: toFilledText(part.total),
     rest: toFilledText(part.rest),

@@ -4,7 +4,8 @@ import { Text } from "@components/Text";
 import type { Part } from "@/models";
 import Options from "@/screens/ClassScreen/components/Options";
 import { enterFullscreen } from "@/utils/fullscreenUtils";
-import { getPartInfo } from "@/utils/workoutUtils";
+import { joinClassNames } from "@/utils/classNameUtils";
+import { getPartInfo, getShownType } from "@/utils/workoutUtils";
 import PartMeta from "./components/PartMeta";
 import styles from "./PartCard.module.css";
 
@@ -16,11 +17,18 @@ interface Props {
 
 const PartCard: React.FC<Props> = ({ part, partIndex, classId }) => {
   const info = getPartInfo(part);
+  // EMOM, AMRAP, For Time… replace the label (1, 2…) in the badge.
+  const shownType = getShownType(part);
   const content = (
     <>
       <div className={styles.head}>
-        <div className={styles.label}>
-          <Text color="onAccent">{part.label}</Text>
+        <div
+          className={joinClassNames(
+            styles.label,
+            shownType && styles.typeLabel,
+          )}
+        >
+          <Text color="onAccent">{shownType ?? part.label}</Text>
         </div>
         <PartMeta part={part} info={info} />
       </div>
@@ -30,6 +38,7 @@ const PartCard: React.FC<Props> = ({ part, partIndex, classId }) => {
           options={info.options}
           shared={info.shared}
           titles={info.titles}
+          isSeparate={info.isSeparate}
         />
       </div>
     </>

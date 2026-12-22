@@ -9,6 +9,10 @@ interface Props {
   shared: string[];
   titles: (string | undefined)[];
   round: number;
+  /** EMOM / Swap: one exercise is highlighted each round, in a loop */
+  isExerciseHighlighted: boolean;
+  /** For Time: every row gets its own box */
+  isSeparate: boolean;
 }
 
 // Children go under the exercises (the next-part preview), so they are
@@ -18,6 +22,8 @@ const ExerciseBoxes: React.FC<React.PropsWithChildren<Props>> = ({
   shared,
   titles,
   round,
+  isExerciseHighlighted,
+  isSeparate,
   children,
 }) => (
   <div className={styles.boxes}>
@@ -31,6 +37,8 @@ const ExerciseBoxes: React.FC<React.PropsWithChildren<Props>> = ({
         <ExerciseGroup
           lines={lines}
           round={round}
+          isExerciseHighlighted={isExerciseHighlighted}
+          isSeparate={isSeparate}
           title={getOptionTitle(titles, optionIndex, options.length)}
         />
       </Fragment>
@@ -39,6 +47,8 @@ const ExerciseBoxes: React.FC<React.PropsWithChildren<Props>> = ({
       <ExerciseGroup
         lines={shared}
         round={round}
+        isExerciseHighlighted={isExerciseHighlighted}
+        isSeparate={isSeparate}
         title={SHARED_OPTIONS_TITLE}
         isShared
       />

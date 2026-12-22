@@ -31,7 +31,7 @@ export const useTimer = (info: TimedPartInfo, onClose: () => void) => {
     isStarted,
     info,
   );
-  const view = getTimerView(timer, info);
+  const view = getTimerView(timer, countdown.totalMilliseconds, info);
 
   useKeepAwake(view.isRunning);
 

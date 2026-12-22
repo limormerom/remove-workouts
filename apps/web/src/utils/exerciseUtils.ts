@@ -2,7 +2,18 @@ import type { PartOptions } from "@/models";
 
 const LETTER_PATTERN = /[a-z]/i;
 
+const NOTE_LINE_PATTERN = /^\*[^]*\*$/;
+
 const isRepScheme = (line: string): boolean => !LETTER_PATTERN.test(line);
+
+// A line written as "*2 Min Rest*" is a note, not an exercise: it is never
+// highlighted as the round's exercise.
+export const isNoteLine = (line: string): boolean =>
+  NOTE_LINE_PATTERN.test(line.trim());
+
+// "\n" inside a line starts a new row in the same box.
+export const splitRows = (line: string): string[] =>
+  line.split("\n").filter((row) => row.trim() !== "");
 
 const addLineToBoxes = (boxes: string[][], line: string): string[][] => {
   const lastBox = boxes.at(-1);
@@ -15,8 +26,18 @@ const addLineToBoxes = (boxes: string[][], line: string): string[][] => {
 };
 
 // One box per exercise: the exercise line and the rep-scheme lines under it.
-export const groupLinesIntoBoxes = (lines: string[]): string[][] =>
-  lines.reduce<string[][]>(addLineToBoxes, []);
+// "Separate" (For Time) gives every row its own box: rep schemes such as
+// "10-20-10-20-10" aren't joined to the line above, and "\n" rows are split.
+export const groupLinesIntoBoxes = (
+  lines: string[],
+  isSeparate = false,
+): string[][] => {
+  if (isSeparate) {
+    return lines.flatMap(splitRows).map((row) => [row]);
+  }
+
+  return lines.reduce<string[][]>(addLineToBoxes, []);
+};
 
 const getBoxKey = (box: string[]): string =>
   box.map((line) => line.trim().replace(/\s+/g, " ").toLowerCase()).join("\n");
@@ -29,31 +50,44 @@ const isInEveryOption = (key: string, optionKeys: Set<string>[]): boolean =>
 export const splitSharedExercises = (
   options: string[][],
   titles: (string | undefined)[] = [],
+  isSeparate = false,
 ): PartOptions => {
   if (options.length < 2) {
-    return { options, shared: [], titles };
+    return { options, shared: [], titles, isSeparate };
   }
-  const optionBoxes = options.map(groupLinesIntoBoxes);
+  const optionBoxes = options.map((lines) =>
+    groupLinesIntoBoxes(lines, isSeparate),
+  );
   const optionKeys = optionBoxes.map((boxes) => new Set(boxes.map(getBoxKey)));
   const [firstBoxes] = optionBoxes;
   const sharedBoxes = firstBoxes.filter((box) =>
     isInEveryOption(getBoxKey(box), optionKeys),
   );
   if (sharedBoxes.length === 0) {
-    return { options, shared: [], titles };
+    return { options, shared: [], titles, isSeparate };
   }
   const sharedKeys = new Set(sharedBoxes.map(getBoxKey));
   const remaining = optionBoxes.map((boxes) =>
     boxes.filter((box) => !sharedKeys.has(getBoxKey(box))).flat(),
   );
   if (remaining.every((lines) => lines.length === 0)) {
-    return { options: [options[0]], shared: [], titles: [titles[0]] };
+    return {
+      options: [options[0]],
+      shared: [],
+      titles: [titles[0]],
+      isSeparate,
+    };
   }
   if (remaining.some((lines) => lines.length === 0)) {
-    return { options, shared: [], titles };
+    return { options, shared: [], titles, isSeparate };
   }
 
-  return { options: remaining, shared: sharedBoxes.flat(), titles };
+  return {
+    options: remaining,
+    shared: sharedBoxes.flat(),
+    titles,
+    isSeparate,
+  };
 };
 
 // The heading over an option: its own title, else "Option N" when there are

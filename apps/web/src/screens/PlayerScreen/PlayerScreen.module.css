@@ -46,6 +46,7 @@
   font-size: min(5.5vh, 3.4vw);
   letter-spacing: .12em;
   text-transform: uppercase;
+  white-space: nowrap; /* fitLine() in src/utils/fitUtils.ts shrinks it to fit */
 }
 
 .clock {

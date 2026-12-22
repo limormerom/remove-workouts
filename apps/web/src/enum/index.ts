@@ -1,3 +1,4 @@
 import { BeepKind } from "./beepKind";
+import { PartType } from "./partType";
 
-export { BeepKind };
+export { BeepKind, PartType };

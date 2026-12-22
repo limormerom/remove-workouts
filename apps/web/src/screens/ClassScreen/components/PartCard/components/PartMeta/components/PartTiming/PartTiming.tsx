@@ -7,30 +7,24 @@ interface Props {
   info: TimedPartInfo;
 }
 
-const PartTiming: React.FC<Props> = ({ info }) => {
-  if (!info.rest) {
-    return (
+// "Every 6:00", and "· 30 sec rest" when there is a rest after each round.
+const PartTiming: React.FC<Props> = ({ info }) => (
+  <>
+    Every{" "}
+    <Text color="text" isBold>
+      {info.intervalText}
+    </Text>
+    {info.rest > 0 && (
       <>
-        Every{" "}
+        {" "}
+        ·{" "}
         <Text color="text" isBold>
-          {info.intervalText}
-        </Text>
+          {formatShortTime(info.rest)}
+        </Text>{" "}
+        rest
       </>
-    );
-  }
-
-  return (
-    <>
-      <Text color="text" isBold>
-        {formatShortTime(info.work)}
-      </Text>{" "}
-      work /{" "}
-      <Text color="text" isBold>
-        {formatShortTime(info.rest)}
-      </Text>{" "}
-      rest
-    </>
-  );
-};
+    )}
+  </>
+);
 
 export default PartTiming;

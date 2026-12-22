@@ -10,6 +10,15 @@
   font-weight: 800;
   font-size: 24px;
 }
+/* A type (EMOM, For Time…) instead of the label: a pill that fits the word */
+.typeLabel {
+  width: auto;
+  padding: 0 18px;
+  font-size: 18px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 
 /* Side-by-side class page: each card fills its column */
 @media (orientation: landscape) {
@@ -26,5 +35,6 @@
     margin-bottom: 2vh;
   }
   .label { width: 3.6vw; height: 3.6vw; font-size: 1.9vw; }
+  .typeLabel { width: auto; padding: 0 1.2vw; font-size: 1.3vw; }
   .body { flex: 1; min-height: 0; overflow: hidden; }
 }

@@ -8,9 +8,11 @@ interface Props {
   options: string[][];
   shared: string[];
   titles: (string | undefined)[];
+  /** For Time: every row gets its own line */
+  isSeparate: boolean;
 }
 
-const Options: React.FC<Props> = ({ options, shared, titles }) => (
+const Options: React.FC<Props> = ({ options, shared, titles, isSeparate }) => (
   <div className={styles.options}>
     {options.map((lines, optionIndex) => (
       <Fragment key={optionIndex}>
@@ -23,12 +25,18 @@ const Options: React.FC<Props> = ({ options, shared, titles }) => (
         )}
         <ExerciseGroup
           lines={lines}
+          isSeparate={isSeparate}
           title={getOptionTitle(titles, optionIndex, options.length)}
         />
       </Fragment>
     ))}
     {shared.length > 0 && (
-      <ExerciseGroup lines={shared} title={SHARED_OPTIONS_TITLE} isShared />
+      <ExerciseGroup
+        lines={shared}
+        isSeparate={isSeparate}
+        title={SHARED_OPTIONS_TITLE}
+        isShared
+      />
     )}
   </div>
 );

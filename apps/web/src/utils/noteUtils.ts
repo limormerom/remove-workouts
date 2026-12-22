@@ -17,8 +17,17 @@ const toPiece = (text: string, index: number): TextPiece => {
   return { text, isNote };
 };
 
-export const splitNotes = (line: string): TextPiece[] =>
-  line
+// A whole line between asterisks ("*2 Min Rest*") is a note as well.
+const WHOLE_NOTE_PATTERN = /^\s*\*([^*]+)\*\s*$/;
+
+export const splitNotes = (line: string): TextPiece[] => {
+  const wholeNote = WHOLE_NOTE_PATTERN.exec(line);
+  if (wholeNote) {
+    return [{ text: wholeNote[1].trim(), isNote: true }];
+  }
+
+  return line
     .split(NOTE_PATTERN)
     .map(toPiece)
     .filter((piece) => piece.text !== "");
+};

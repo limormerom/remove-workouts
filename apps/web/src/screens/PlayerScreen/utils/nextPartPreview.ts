@@ -1,5 +1,5 @@
 import type { Part } from "@/models";
-import { groupLinesIntoBoxes } from "@/utils/exerciseUtils";
+import { groupLinesIntoBoxes, splitRows } from "@/utils/exerciseUtils";
 import { splitNotes } from "@/utils/noteUtils";
 import { splitScheme } from "./repScheme";
 
@@ -9,6 +9,15 @@ const LEADING_REPS_PATTERN =
 
 // A tempo such as "*3*1*3"
 const TEMPO_PATTERN = /\*[\d*]+/g;
+
+const LETTER_PATTERN = /\p{L}/u;
+
+// The first row with words: "1.\n200M Run" names "200M Run".
+const getFirstRow = (line: string): string => {
+  const rows = splitRows(line);
+
+  return rows.find((row) => LETTER_PATTERN.test(row)) ?? rows[0] ?? "";
+};
 
 // Just the exercise's name: no reps, no round scheme and no notes.
 const getExerciseName = (line: string): string => {
@@ -27,8 +36,8 @@ const getExerciseName = (line: string): string => {
 // The names of the exercises in a part, each once, in order.
 export const getExerciseNames = (part: Part): string[] => {
   const names = part.options
-    .flatMap(groupLinesIntoBoxes)
-    .map(([exercise]) => getExerciseName(exercise))
+    .flatMap((lines) => groupLinesIntoBoxes(lines))
+    .map(([exercise]) => getExerciseName(getFirstRow(exercise)))
     .filter((name) => name !== "");
 
   return [...new Set(names)];

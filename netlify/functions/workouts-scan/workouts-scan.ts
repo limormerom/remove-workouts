@@ -36,7 +36,8 @@ const SYSTEM_PROMPT = `You turn photos of a gym's weekly workouts sheet into JSO
 
 Rules:
 - Copy exercise lines exactly as written (keep numbers, reps, weights, notes such as *כבד*, Hebrew and English as they are). One exercise line per array item. Lines like "45 Sec Work 15 Sec Rest" or "3 Rounds" are lines too.
-- Each class has a name (e.g. "Re - Strength", "Re-Power") and parts. A part has a label (A, B, C… as on the sheet), and interval, total and rest when the sheet shows them (e.g. "2:30", "12:30"). Use an empty string when the sheet doesn't show one.
+- Each class has a name (e.g. "Re - Strength", "Re-Power") and parts. A part has a label (A, B, C… as on the sheet), and interval, total and rest when the sheet shows them (e.g. "2:30", "12:30"). "rest" is the rest after each round (e.g. "6 Min AMRAP X4, 30 Sec Rest" is interval "6:00", rest "0:30", total "24:00"). Use an empty string when the sheet doesn't show one.
+- type: the part's format when the sheet names it: "EMOM", "AMRAP", "For Time" or "Swap"; "Descending" for round-by-round rep schemes like 7/5/5/4/4. For EMOM the total includes the rests. Otherwise an empty string.
 - Upper / lower body: when a part gives separate exercises for the lower body and the upper body (marked e.g. "Lower"/"Upper", "LB"/"UB", "פלג גוף תחתון"/"פלג גוף עליון", "רגליים"/"ידיים"), put them in "options": first {"title": "Lower body", ...}, then {"title": "Upper body", ...}, and leave "exercises" empty. Otherwise put the lines in "exercises" and leave "options" empty.
 - Dates: use DD/MM/YYYY. If the sheet shows only weekdays, the week starts on Sunday {weekStart} (ראשון = Sunday). Several classes can share a date.
 - hour and coach: only when the sheet shows them, otherwise empty strings.
@@ -75,6 +76,7 @@ const OUTPUT_SCHEMA = {
               additionalProperties: false,
               required: [
                 "label",
+                "type",
                 "interval",
                 "total",
                 "rest",
@@ -83,6 +85,10 @@ const OUTPUT_SCHEMA = {
               ],
               properties: {
                 label: { type: "string" },
+                type: {
+                  type: "string",
+                  enum: ["", "EMOM", "AMRAP", "Descending", "Swap", "For Time"],
+                },
                 interval: { type: "string" },
                 total: { type: "string" },
                 rest: { type: "string" },
@@ -99,6 +105,7 @@ const OUTPUT_SCHEMA = {
 
 interface ScannedPart {
   label: string;
+  type: string;
   interval: string;
   total: string;
   rest: string;
@@ -166,7 +173,9 @@ const toWorkoutPart = (part: ScannedPart) => {
       ? { options: part.options }
       : { exercises: part.exercises };
 
-  return { label: part.label, ...timing, ...lines };
+  const type = part.type.trim() ? { type: part.type.trim() } : {};
+
+  return { label: part.label, ...type, ...timing, ...lines };
 };
 
 const toWorkoutClass = (scanned: ScannedClass) => ({
