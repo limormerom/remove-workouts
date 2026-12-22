@@ -1,0 +1,673 @@
+{
+  "16/12/2026": [
+    {
+      "name": "Re - Strength",
+      "parts": [
+        {
+          "label": 1,
+          "type": "Descending",
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "BB Back Squat 7/5/5/4/4",
+            "BB Bent Over Row 7/5/5/4/4"
+          ]
+        },
+        {
+          "label": 2,
+          "interval": "3:00",
+          "total": "21:00",
+          "exercises": [
+            "50M Farmers Carry",
+            "8 Slam Ball",
+            "8 Squat Jumps",
+            "8 Pull Ups / Ring Row",
+            "8 Sit Ups",
+            "50M Run"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Re-Power",
+      "parts": [
+        {
+          "label": 1,
+          "type": "Descending",
+          "interval": "2:00",
+          "total": "10:00",
+          "options": [
+            [
+              "BB Back Squat 7/5/5/4/4"
+            ],
+            [
+              "BB Bent Over Row 7/5/5/4/4"
+            ]
+          ]
+        },
+        {
+          "label": 2,
+          "interval": "2:30",
+          "total": "10:00",
+          "exercises": [
+            "6 Pull Ups",
+            "7/7 Single Leg DB Bulgarian Split Squat"
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "8 DB Sumo Squat",
+              "8/8 DB Single Leg Copenhagen Plank",
+              "15/15 KB Russian Twist"
+            ],
+            [
+              "5 Reps BB Biceps Curl",
+              "5 Sec Hold",
+              "5 Reps BB Biceps Curl",
+              "Max Reverse Grip",
+              "15/15 KB Russian Twist"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "17/12/2026": [
+    {
+      "name": "Re - Strength",
+      "parts": [
+        {
+          "label": 1,
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "10 BB Deadlift",
+            "12 Ring Face Pull"
+          ]
+        },
+        {
+          "label": 2,
+          "type": "For Time",
+          "total": "25:00",
+          "exercises": [
+            "100M Run",
+            "10-20-10-20-10-20",
+            "KB Gorilla Row (Total)",
+            "KB Swing",
+            "Jump Lunges (Total)",
+            "V - Ups"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Re-Building",
+      "parts": [
+        {
+          "label": 1,
+          "interval": "2:30",
+          "total": "10:00",
+          "exercises": [
+            "8 BB Deadlift",
+            "12 Plate Reverse Nordic"
+          ]
+        },
+        {
+          "label": 2,
+          "interval": "2:30",
+          "total": "10:00",
+          "exercises": [
+            "10 KB Upright Row",
+            "10 Ring Face Pull"
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "12 DB Elevated Goblet Squat",
+              "40 Sec Wall Sit",
+              "40 Sec Hollow Hold"
+            ],
+            [
+              "12 DB Biceps Curl",
+              "15 Triceps Push Down With Band",
+              "40 Sec Hollow Hold"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "18/12/2026": [
+    {
+      "name": "Re-Power",
+      "parts": [
+        {
+          "label": 1,
+          "type": "Descending",
+          "interval": "2:00",
+          "total": "10:00",
+          "options": [
+            [
+              "BB Sumo Squat 6/5/5/4/4"
+            ],
+            [
+              "BB Deficit Deadlift 6/5/5/4/4"
+            ]
+          ]
+        },
+        {
+          "label": 2,
+          "type": "Descending",
+          "interval": "2:00",
+          "total": "10:00",
+          "options": [
+            [
+              "BB Push Press 6/5/5/4/4"
+            ],
+            [
+              "BB Inverted Row 6/5/5/4/4"
+            ]
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "8 BB Hip Thrust",
+              "7/7 Single Leg DB Bench RDL",
+              "20 Sec Pallof Press R+L"
+            ],
+            [
+              "7/7 DB Single Arm Bench Row",
+              "10 DB Shoulder Abduction",
+              "20 Sec Pallof Press R+L"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "19/12/2026": [
+    {
+      "name": "FBW",
+      "parts": [
+        {
+          "label": 1,
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "7/7 Single Leg Low Box Squat",
+            "10 DB Good Morning"
+          ]
+        },
+        {
+          "label": 2,
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "6 Chin Ups",
+            "12 Pull Apart"
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "7/7 Single Leg RDL",
+              "12 DB Tempo Sumo Squat",
+              "10 L Crunches"
+            ],
+            [
+              "10 DB Biceps Curl",
+              "Max Bench Dips",
+              "10 L Crunches"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "20/12/2026": [
+    {
+      "name": "Re - Strength",
+      "parts": [
+        {
+          "label": 1,
+          "type": "Descending",
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "BB Tempo Back Squat 6/5/5/4/4\n*ירידה של 3 שניות*",
+            "8/8 DB Single Arm Bench Row"
+          ]
+        },
+        {
+          "label": 2,
+          "type": "AMRAP",
+          "interval": "6:00",
+          "rest": "00:30",
+          "total": "24:00",
+          "exercises": [
+            "50M Run",
+            "5 Squat Jumps",
+            "5/5 KB Single Arm Swing",
+            "5 Pull Ups/Ring Row",
+            "5 Reverse Burpee",
+            "5/5 V Ups"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Re-Power",
+      "parts": [
+        {
+          "label": 1,
+          "type": "Descending",
+          "interval": "2:00",
+          "total": "10:00",
+          "options": [
+            [
+              "BB Tempo Back Squat 5/5/5/4/4\n*ירידה של 3 שניות*"
+            ],
+            [
+              "Tempo Pull Ups 5/5/5/4/4\n*ירידה של 3 שניות*"
+            ]
+          ]
+        },
+        {
+          "label": 2,
+          "interval": "3:00",
+          "total": "12:00",
+          "exercises": [
+            "7/7 DB Side Step Up\n*רגל שניה להרים לגובה של 90 מעלות בברך*",
+            "8/8 DB Single Arm Bench Row"
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "6 Sumo BB Good Morning *כבד*\n*לא לוותר על טכניקה לטובת משקל*",
+              "12 DB Goblet Sumo Squat",
+              "12 L Crunches"
+            ],
+            [
+              "8 DB Pull Over",
+              "7/7 DB Single Arm French Press",
+              "12 L Crunches"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "21/12/2026": [
+    {
+      "name": "Re-Building",
+      "parts": [
+        {
+          "label": 1,
+          "interval": "2:30",
+          "total": "10:00",
+          "exercises": [
+            "8 BB Rack Pull",
+            "8/8 DB Deficit Reverse Lunge"
+          ]
+        },
+        {
+          "label": 2,
+          "interval": "2:30",
+          "total": "10:00",
+          "exercises": [
+            "12 Plate Shoulder Flexion",
+            "10 DB Lu's Raises"
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "8 BB Hip Thrust\n*עצירה של 2 שניות כל חזרה*",
+              "12/12 Side Walks With Band",
+              "10/10 Mountain Climbers"
+            ],
+            [
+              "12 DB Biceps Curl",
+              "12 Nerrow Push Ups",
+              "10/10 Mountain Climbers"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "22/12/2026": [
+    {
+      "name": "Re-Power",
+      "parts": [
+        {
+          "label": 1,
+          "type": "Descending",
+          "interval": "2:00",
+          "total": "10:00",
+          "options": [
+            [
+              "BB Over Head Squat 8/6/6/5/5"
+            ],
+            [
+              "BB Strict Press 8/6/6/5/5"
+            ]
+          ]
+        },
+        {
+          "label": 2,
+          "interval": "3:00",
+          "total": "12:00",
+          "exercises": [
+            "8/8 DB Eccentric Single Leg Box Squat",
+            "8 Hanstand Push Ups/ 20 Sec Hold"
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "8/8 Single Leg Elevated Bench Glute Bridge",
+              "7/7 Single Leg Bench Copenhagen Plank",
+              "10/10 Pallof Press"
+            ],
+            [
+              "8 Tempo Deficit Push Ups\n*ירידה של 3 שניות*",
+              "12 Band Pull Apart",
+              "10/10 Pallof Press"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Re - Strength",
+      "parts": [
+        {
+          "label": 1,
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "8 BB Strict Press",
+            "8 Plate Over Head Squat"
+          ]
+        },
+        {
+          "label": 2,
+          "type": "EMOM",
+          "interval": "0:40",
+          "rest": "00:20",
+          "total": "25:00",
+          "exercises": [
+            "1. DB Thruster",
+            "2. Push Ups",
+            "3. Single Leg Plate Jumps 20+20",
+            "4. Band Pull Apart",
+            "5. Plate Russian Twist"
+          ]
+        }
+      ]
+    }
+  ],
+  "23/12/2026": [
+    {
+      "name": "Re-Power",
+      "parts": [
+        {
+          "label": 1,
+          "type": "Descending",
+          "interval": "2:00",
+          "total": "10:00",
+          "options": [
+            [
+              "BB Deadlift 7/5/5/4/4"
+            ],
+            [
+              "BB Bench Press 7/5/5/4/4"
+            ]
+          ]
+        },
+        {
+          "label": 2,
+          "interval": "3:00",
+          "total": "12:00",
+          "exercises": [
+            "30 Sec Isometric Hamstring Bridge R+L\n*רגליים על ספה*",
+            "7/7 Single Arm Z Press"
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "7/7 DB Cursty Lunge",
+              "8 DB RDL",
+              "30 Sec Side Plank R+L"
+            ],
+            [
+              "8 Ring Biceps Curl",
+              "10 KB Upright Row",
+              "30 Sec Side Plank R+L"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Re - Strength",
+      "parts": [
+        {
+          "label": 1,
+          "type": "Descending",
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "BB Dedlift 7/5/5/4/4",
+            "BB Bench Press 7/5/5/4/4"
+          ]
+        },
+        {
+          "label": 2,
+          "type": "For Time",
+          "total": "25:00",
+          "exercises": [
+            "100M Run",
+            "10-20-10-20-10",
+            "BB Deadlift 50%",
+            "KB Swing",
+            "Slam Ball",
+            "Push Press",
+            "V Ups"
+          ]
+        }
+      ]
+    }
+  ],
+  "24/12/2026": [
+    {
+      "name": "Re - Strength",
+      "parts": [
+        {
+          "label": 1,
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "12 Sissi Squat",
+            "6 Chin Ups"
+          ]
+        },
+        {
+          "label": 2,
+          "type": "Swap",
+          "interval": "10:00",
+          "rest": "02:00",
+          "total": "20:00",
+          "exercises": [
+            "1.\n200M Run\n10 DB Renagad Row (Total)\n10 Burpee\n10 Squat Jumps\n10 DB Kneeling To Stand Transition (Total)\n10 Sit Ups",
+            "2.\n100M Run\n16 DB Renagad Row (Total)\n16 Burpee\n16 Squat Jumps\n16 DB Kneeling To Stand Transition (Total)\n16 Sit Ups"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Re-Building",
+      "parts": [
+        {
+          "label": 1,
+          "interval": "2:30",
+          "total": "10:00",
+          "exercises": [
+            "8/8 DB Kneeling To Stand Transition",
+            "10 Sisi Squat"
+          ]
+        },
+        {
+          "label": 2,
+          "interval": "2:30",
+          "total": "10:00",
+          "exercises": [
+            "5 Chin Ups",
+            "12 DB Bent Over Row"
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "10 1.5 DB Sumo Squat",
+              "12/12 Hip Abduction With Plate",
+              "20 Sit Ups"
+            ],
+            [
+              "12 DB Zottnam Curl",
+              "12 Triceps Extension With Band",
+              "20 Sit Ups"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "25/12/2026": [
+    {
+      "name": "Re-Power",
+      "parts": [
+        {
+          "label": 1,
+          "type": "Descending",
+          "interval": "2:30",
+          "total": "12:30",
+          "options": [
+            [
+              "BB Box Squat 7/5/5/4/4"
+            ],
+            [
+              "BB Sumo Deadlift 7/5/5/4/4"
+            ]
+          ]
+        },
+        {
+          "label": 2,
+          "type": "Descending",
+          "interval": "2:00",
+          "total": "10:00",
+          "options": [
+            [
+              "BB Pendlay Row 7/5/5/4/4"
+            ],
+            [
+              "DB Single Arm Srict Press 7/5/5/4/4"
+            ]
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:30",
+          "total": "14:00",
+          "options": [
+            [
+              "8/8 KB Single Leg Suitcase RDL",
+              "8/8 DB Single Leg Cossack Squat",
+              "30 Sec Hold Side Plank R+L"
+            ],
+            [
+              "8 BB Pronation Biceps Curl",
+              "12 DB Shoulder Abduction",
+              "30 Sec Hold Side Plank R+L"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "26/12/2026": [
+    {
+      "name": "FBW",
+      "parts": [
+        {
+          "label": 1,
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "16 DB Walking Lunge",
+            "7/7 KB Single Leg Deadlift"
+          ]
+        },
+        {
+          "label": 2,
+          "interval": "2:30",
+          "total": "12:30",
+          "exercises": [
+            "12 Push Ups",
+            "12 Ring Row"
+          ]
+        },
+        {
+          "label": 3,
+          "interval": "3:00",
+          "total": "12:00",
+          "options": [
+            [
+              "10/10 Single Leg DB Hip Thrust",
+              "40 Sec Wall Sit",
+              "40 Sec Hollow Hold"
+            ],
+            [
+              "12 DB Hamer Curl",
+              "8/8 DB Over Head Triceps Extension",
+              "40 Sec Hollow Hold"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
