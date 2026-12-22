@@ -116,7 +116,7 @@ export const getUpcomingClasses = (
 ): WorkoutClass[] =>
   classes.filter((workoutClass) => isUpcoming(workoutClass, startOfToday));
 
-const TABATA_CLASS_PATTERN = /^re\W*power$/i;
+const TABATA_CLASS_PATTERN = /^re\W*(power|building)$/i;
 
 export const hasTabata = (workoutClass: WorkoutClass): boolean =>
   TABATA_CLASS_PATTERN.test(workoutClass.name.trim());
