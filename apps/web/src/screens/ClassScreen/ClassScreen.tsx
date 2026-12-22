@@ -15,10 +15,10 @@ import styles from "./ClassScreen.module.css";
 
 interface Props {
   workoutClass: WorkoutClass;
-  classId: string;
 }
 
-const ClassScreen: React.FC<Props> = ({ workoutClass, classId }) => {
+const ClassScreen: React.FC<Props> = ({ workoutClass }) => {
+  const classId = workoutClass.id;
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,7 +36,6 @@ const ClassScreen: React.FC<Props> = ({ workoutClass, classId }) => {
       <BrandHeader isCompact />
       <Page className={styles.classPage}>
         <BackButton className={styles.back} to={backTo} />
-        {/* The class name, and for Re-Power the TABATA button on the far side */}
         <div className={styles.titleRow}>
           <div className={styles.title}>
             <ClassName workoutClass={workoutClass} />

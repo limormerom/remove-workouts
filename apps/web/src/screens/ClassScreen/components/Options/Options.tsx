@@ -8,7 +8,6 @@ interface Props {
   options: string[][];
   shared: string[];
   titles: (string | undefined)[];
-  /** For Time: every row gets its own line */
   isSeparate: boolean;
 }
 

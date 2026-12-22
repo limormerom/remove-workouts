@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo, useMemo } from "react";
 import { Text } from "@components/Text";
 import { groupLinesIntoBoxes, isNoteLine } from "@/utils/exerciseUtils";
 import { joinClassNames } from "@/utils/classNameUtils";
@@ -16,8 +16,6 @@ interface Props {
 
 const NO_BOX = -1;
 
-// The box of this round's exercise, looping back to the first one. Notes
-// ("*2 Min Rest*") are skipped.
 const getCurrentBoxIndex = (
   boxes: string[][],
   round: number,
@@ -36,7 +34,6 @@ const getCurrentBoxIndex = (
   return exerciseIndexes[(round - 1) % exerciseIndexes.length];
 };
 
-// An option: a small heading and one row per exercise.
 const ExerciseGroup: React.FC<Props> = ({
   lines,
   round,
@@ -45,7 +42,10 @@ const ExerciseGroup: React.FC<Props> = ({
   title,
   isShared,
 }) => {
-  const boxes = groupLinesIntoBoxes(lines, isSeparate);
+  const boxes = useMemo(
+    () => groupLinesIntoBoxes(lines, isSeparate),
+    [lines, isSeparate],
+  );
   const currentIndex = getCurrentBoxIndex(boxes, round, isExerciseHighlighted);
 
   return (
@@ -76,4 +76,4 @@ const ExerciseGroup: React.FC<Props> = ({
   );
 };
 
-export default ExerciseGroup;
+export default memo(ExerciseGroup);

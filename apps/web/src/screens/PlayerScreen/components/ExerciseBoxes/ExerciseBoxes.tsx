@@ -9,14 +9,10 @@ interface Props {
   shared: string[];
   titles: (string | undefined)[];
   round: number;
-  /** EMOM / Swap: one exercise is highlighted each round, in a loop */
   isExerciseHighlighted: boolean;
-  /** For Time: every row gets its own box */
   isSeparate: boolean;
 }
 
-// Children go under the exercises (the next-part preview), so they are
-// sized to fit together with them.
 const ExerciseBoxes: React.FC<React.PropsWithChildren<Props>> = ({
   options,
   shared,

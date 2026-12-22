@@ -4,7 +4,6 @@ import styles from "./SourcePicker.module.css";
 
 interface Props {
   onFiles: (files: File[]) => void;
-  isDisabled?: boolean;
 }
 
 const FileIcon: React.FC = () => (
@@ -14,8 +13,7 @@ const FileIcon: React.FC = () => (
   </svg>
 );
 
-// One big tile, easy to tap on an iPad: pick the workouts JSON file.
-const SourcePicker: React.FC<Props> = ({ onFiles, isDisabled = false }) => {
+const SourcePicker: React.FC<Props> = ({ onFiles }) => {
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = [...(event.target.files ?? [])];
     event.target.value = "";
@@ -26,7 +24,7 @@ const SourcePicker: React.FC<Props> = ({ onFiles, isDisabled = false }) => {
 
   return (
     <div className={styles.picker}>
-      <label className={styles.tile} aria-disabled={isDisabled}>
+      <label className={styles.tile}>
         <span className={styles.icon}>
           <FileIcon />
         </span>
@@ -40,7 +38,6 @@ const SourcePicker: React.FC<Props> = ({ onFiles, isDisabled = false }) => {
           className={styles.input}
           type="file"
           accept=".json,application/json"
-          disabled={isDisabled}
           onChange={handleChange}
         />
       </label>

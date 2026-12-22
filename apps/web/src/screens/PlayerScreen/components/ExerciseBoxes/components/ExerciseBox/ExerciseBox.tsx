@@ -12,9 +12,7 @@ import styles from "./ExerciseBox.module.css";
 interface Props {
   lines: string[];
   round: number;
-  /** EMOM / Swap: this round's exercise */
   isCurrent?: boolean;
-  /** EMOM / Swap: another exercise is this round's */
   isDimmed?: boolean;
 }
 
@@ -54,7 +52,6 @@ const ExerciseBox: React.FC<Props> = ({
 
   return (
     <div className={styles.box}>
-      {/* "\n" in a line starts a new row */}
       {splitRows(exercise).map((row, rowIndex) => (
         <div key={rowIndex}>
           <Text color={getExerciseColor(isCurrent, isDimmed)} isBold>

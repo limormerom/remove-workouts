@@ -76,8 +76,6 @@ const DayColumn: React.FC<{ day: PreviewDay }> = ({ day }) => {
   );
 };
 
-// The classes about to be published, as a Sunday-to-Saturday timetable:
-// per class its hour, name and first exercise.
 const WeekPreview: React.FC<Props> = ({ classes }) => {
   const weeks = getPreviewWeeks(classes);
   const undated = getUndatedClasses(classes);

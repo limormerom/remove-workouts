@@ -46,13 +46,13 @@
   font-size: min(5.5vh, 3.4vw);
   letter-spacing: .12em;
   text-transform: uppercase;
-  white-space: nowrap; /* fitLine() in src/utils/fitUtils.ts shrinks it to fit */
+  white-space: nowrap;
 }
 
 .clock {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: min(36vh, 14.5vw); /* starting size; fitClock() in src/utils/fitUtils.ts enlarges it to fill the panel */
+  font-size: min(36vh, 14.5vw);
   line-height: 1;
   white-space: nowrap;
   letter-spacing: -0.02em;
@@ -117,7 +117,6 @@
   background: transparent;
   box-shadow: inset 0 0 0 1.5px #ffffff2e;
 }
-/* A quiet text link under the main buttons */
 .skipButton {
   margin-top: 1.2vh;
   border: 0;
@@ -144,22 +143,17 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  /* No frame: a vertical yellow line separates it from the clock panel */
   border-left: 3px solid var(--gold);
   padding: 3vh 2.5vw;
 }
-/* Center the exercises vertically when they don't fill the panel. Auto margins
-   (not align-items: center) keep the top reachable when the list scrolls. */
 .exercisePanel > * { margin-block: auto; }
 
-/* Portrait fallback: stack the clock above the exercises */
 @media (orientation: portrait) {
   .player {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     padding-top: max(68px, env(safe-area-inset-top));
   }
-  /* Stacked layout: the divider becomes a horizontal line */
   .exercisePanel { border-left: 0; border-top: 3px solid var(--gold); overflow-y: auto; }
   .clock { font-size: min(24vh, 30vw); }
   .heading { font-size: min(3vh, 4.5vw); }
@@ -170,11 +164,10 @@
   .controls button { font-size: min(3vh, 20px); }
 }
 
-/* ---------- Phones held sideways (short landscape screens) ---------- */
 @media (orientation: landscape) and (max-height: 600px) {
   .player { gap: 12px; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
                                 max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
-  .clockPanel { padding-top: 40px; gap: 0.5vh; }   /* room for the ✕ button */
+  .clockPanel { padding-top: 40px; gap: 0.5vh; }
   .heading { font-size: max(13px, min(5vh, 3vw)); letter-spacing: .08em; }
   .setLabel { font-size: max(18px, min(9vh, 5.5vw)); }
   .setHint { font-size: max(12px, min(4vh, 2.4vw)); }

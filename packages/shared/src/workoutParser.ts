@@ -35,8 +35,6 @@ const toLines = (value: unknown): string[] => {
   return value.map(String);
 };
 
-// An option is either a list of exercises, or
-// { "title": "Upper body", "exercises": [...] } to give it a heading.
 const toOptionLines = (option: unknown): string[] =>
   isRecord(option) ? toLines(option.exercises) : toLines(option);
 

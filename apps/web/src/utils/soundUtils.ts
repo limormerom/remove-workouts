@@ -4,9 +4,7 @@ interface Tone {
   offset: number;
   duration: number;
   frequency: number;
-  /** Default "square" (a beep); "sine" with a trill sounds like a whistle */
   wave?: OscillatorType;
-  /** A fast wobble of the pitch, in Hz, like a referee's whistle */
   trill?: number;
 }
 
@@ -35,7 +33,6 @@ const STOP_PADDING_SECONDS = 0.02;
 
 const audioState: { context: AudioContext | null } = { context: null };
 
-// Safari 17+: duck other apps' music briefly for each beep instead of mixing under it.
 const configureAudioSession = (): void => {
   if (navigator.audioSession) {
     navigator.audioSession.type = "transient";

@@ -10,7 +10,6 @@
   font-weight: 800;
   font-size: 24px;
 }
-/* A type (EMOM, For Time…) instead of the label: a pill that fits the word */
 .typeLabel {
   width: auto;
   padding: 0 18px;
@@ -20,7 +19,6 @@
   white-space: nowrap;
 }
 
-/* Side-by-side class page: each card fills its column */
 @media (orientation: landscape) {
   .partCard {
     display: flex;

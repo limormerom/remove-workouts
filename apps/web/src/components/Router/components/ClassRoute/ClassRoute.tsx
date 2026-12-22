@@ -12,16 +12,9 @@ const ClassRoute: React.FC = () => {
   if (!workoutClass) {
     return <Navigate to="/" replace />;
   }
-  // Throws on invalid parts, so the route shows its error page.
   workoutClass.parts.forEach(getPartInfo);
 
-  return (
-    <ClassScreen
-      key={workoutClass.id}
-      workoutClass={workoutClass}
-      classId={workoutClass.id}
-    />
-  );
+  return <ClassScreen key={workoutClass.id} workoutClass={workoutClass} />;
 };
 
 export default ClassRoute;

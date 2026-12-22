@@ -6,14 +6,12 @@
   margin: 20px 0 28px;
 }
 .partsGrid { display: grid; gap: 16px; }
-/* The class name, and the TABATA button on the far side */
 .titleRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
-/* The Tabata finisher of Re-Power classes, opens its own timer */
 .tabataButton {
   display: inline-flex;
   align-items: center;
@@ -29,8 +27,6 @@
 }
 .tabataButton:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -14px #957d18a6; }
 
-/* ---------- Side-by-side layout (any landscape screen) ----------
-   Parts are shown side by side and fill the screen; text scales with the screen. */
 @media (orientation: landscape) {
   .classScreen {
     display: flex;
@@ -67,7 +63,6 @@
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     gap: 1.2vw;
-    /* Parts A, B, C read left to right */
     direction: ltr;
   }
 }

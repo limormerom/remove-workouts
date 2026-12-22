@@ -20,7 +20,6 @@ const PlayerRoute: React.FC = () => {
     <PlayerScreen
       key={`${workoutClass.id}/${partIndex}`}
       workoutClass={workoutClass}
-      classId={workoutClass.id}
       part={timedPart.part}
       info={timedPart.info}
       nextPart={workoutClass.parts[Number(partIndex) + 1]}

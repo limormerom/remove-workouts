@@ -7,7 +7,6 @@ import {
   getNextRoundTotal,
   getTimerState,
   getTimerView,
-  getTotalTime,
 } from "@/screens/PlayerScreen/utils/timerView";
 import { beep, unlockAudio } from "@/utils/soundUtils";
 
@@ -19,7 +18,7 @@ const getExpiry = (ms: number): Date => new Date(Date.now() + ms);
 export const useTimer = (info: TimedPartInfo, onClose: () => void) => {
   const [isStarted, setIsStarted] = useState(false);
   const countdown = useCountdown({
-    expiryTimestamp: getExpiry(getTotalTime(info)),
+    expiryTimestamp: getExpiry(info.duration),
     autoStart: false,
     interval: TICK_MS,
     onExpire: () => beep(BeepKind.END),
@@ -69,7 +68,7 @@ export const useTimer = (info: TimedPartInfo, onClose: () => void) => {
   const handleToggle = () => {
     unlockAudio();
     if (view.isDone) {
-      countdown.restart(getExpiry(getTotalTime(info)));
+      countdown.restart(getExpiry(info.duration));
 
       return;
     }
@@ -84,10 +83,9 @@ export const useTimer = (info: TimedPartInfo, onClose: () => void) => {
 
   const handleReset = () => {
     setIsStarted(false);
-    countdown.restart(getExpiry(getTotalTime(info)), false);
+    countdown.restart(getExpiry(info.duration), false);
   };
 
-  // Jumps to the start of the next set, keeping the timer running or paused.
   const handleSkip = () => {
     if (!view.canSkip) {
       return;

@@ -5,7 +5,6 @@ import styles from "./Text.module.css";
 
 interface Props {
   size?: TextSize;
-  /** true: bold, false: regular, not given: the parent's weight. */
   isBold?: boolean;
   color?: TextColor;
 }
@@ -31,9 +30,6 @@ const COLOR_CLASS_NAMES: Record<TextColor, string> = {
   error: styles.error,
 };
 
-// The one text component of the app: a size, bold or not, and a palette color.
-// It renders <bdi>, so Hebrew and English text keep their own direction
-// (the direction is detected from the text).
 const Text: React.FC<React.PropsWithChildren<Props>> = ({
   size = "inherit",
   isBold,

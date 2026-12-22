@@ -14,7 +14,6 @@ const PartTitle: React.FC<Props> = ({ title, hasSeparator = false }) => {
 
   return (
     <>
-      {/* The wrapper only adds capitals and letter spacing */}
       <span className={styles.title}>
         <Text color="gold" isBold>
           {title}

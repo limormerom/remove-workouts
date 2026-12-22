@@ -7,7 +7,6 @@ interface Props {
   info: TimedPartInfo;
 }
 
-// "Every 6:00", and "· 30 sec rest" when there is a rest after each round.
 const PartTiming: React.FC<Props> = ({ info }) => (
   <>
     Every{" "}

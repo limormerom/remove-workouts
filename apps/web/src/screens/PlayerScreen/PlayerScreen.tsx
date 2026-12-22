@@ -16,16 +16,13 @@ import styles from "./PlayerScreen.module.css";
 
 interface Props {
   workoutClass: WorkoutClass;
-  classId: string;
   part: Part;
   info: TimedPartInfo;
-  /** The part after this one, previewed during the last set */
   nextPart?: Part;
 }
 
 const PlayerScreen: React.FC<Props> = ({
   workoutClass,
-  classId,
   part,
   info,
   nextPart,
@@ -38,7 +35,7 @@ const PlayerScreen: React.FC<Props> = ({
   const navigate = useNavigate();
 
   const handleClose = () => {
-    navigate(`/class/${classId}`);
+    navigate(`/class/${workoutClass.id}`);
   };
 
   const { view, handleToggle, handleReset, handleSkip } = useTimer(
@@ -48,8 +45,6 @@ const PlayerScreen: React.FC<Props> = ({
   const isPreviewShown = Boolean(nextPart) && view.isLastRound;
   const isExerciseHighlighted =
     info.type === PartType.EMOM || info.type === PartType.SWAP;
-  // Only parts headed by their number (1, 2, 3…) name the set ("סט ראשון"…);
-  // parts headed by a type (EMOM, AMRAP, For Time) don't
   const isSetCounted = !getShownType(part);
 
   usePlayerKeys(handleToggle, handleReset, handleSkip);
@@ -61,7 +56,7 @@ const PlayerScreen: React.FC<Props> = ({
 
   useEffect(() => {
     document.title = `${workoutClass.name} – ${part.label}`;
-  }, [workoutClass, part]);
+  }, [workoutClass.name, part.label]);
 
   const hasPhase = info.rest > 0;
   const clockColor: TextColor = view.isDone
@@ -114,7 +109,6 @@ const PlayerScreen: React.FC<Props> = ({
         )}
         {isSetCounted && (
           <div className={styles.setHint} dir="rtl">
-            {/* Always rendered so the clock keeps its size when the hint shows */}
             <Text color="muted">{view.setHint || "\u00a0"}</Text>
           </div>
         )}
@@ -129,7 +123,6 @@ const PlayerScreen: React.FC<Props> = ({
           </Text>
         </div>
         <div className={styles.controls}>
-          {/* The buttons set the text color (gold on hover) */}
           <button className={styles.mainButton} onClick={handleToggle}>
             <Text>{view.mainButtonLabel}</Text>
           </button>
@@ -137,7 +130,6 @@ const PlayerScreen: React.FC<Props> = ({
             <Text>Reset</Text>
           </button>
         </div>
-        {/* No next set to skip to with one set, on the last set or when done */}
         {view.canSkip && (
           <button
             className={styles.skipButton}

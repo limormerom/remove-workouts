@@ -17,7 +17,6 @@ interface Props {
 
 const PartCard: React.FC<Props> = ({ part, partIndex, classId }) => {
   const info = getPartInfo(part);
-  // EMOM, AMRAP, For Time… replace the label (1, 2…) in the badge.
   const shownType = getShownType(part);
   const content = (
     <>
@@ -32,7 +31,6 @@ const PartCard: React.FC<Props> = ({ part, partIndex, classId }) => {
         </div>
         <PartMeta part={part} info={info} />
       </div>
-      {/* useFitPartsText finds the bodies by data-fit-body */}
       <div className={styles.body} data-fit-body>
         <Options
           options={info.options}

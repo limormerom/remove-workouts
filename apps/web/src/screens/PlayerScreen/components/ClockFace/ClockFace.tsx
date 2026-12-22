@@ -9,7 +9,6 @@ interface Props {
 
 const ClockFace: React.FC<Props> = ({ isDone, clockText }) => {
   if (isDone) {
-    // The wrapper only makes "Done!" smaller than the clock digits.
     return (
       <span className={styles.doneText}>
         <Text>Done!</Text>

@@ -15,7 +15,6 @@ interface PlayerRefs {
 export const useFitPlayer = (
   { panelRef, headingRef, clockRef, exercisesRef }: PlayerRefs,
   info: TimedPartInfo,
-  // Refit when the exercise panel's content changes (the next-part preview)
   isPreviewShown: boolean,
 ) => {
   useEffect(() => {
@@ -29,7 +28,6 @@ export const useFitPlayer = (
         return;
       }
       fitText(exercises, MAX_EXERCISE_FONT_SIZE);
-      // The heading ("EMOM · Every 0:40 · Rest 20 sec") stays on one line.
       fitLine(heading, panel);
       fitClock(panel, clock, formatTime(info.interval));
     };

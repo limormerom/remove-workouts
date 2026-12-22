@@ -4,7 +4,6 @@
   font-size: 19px;
 }
 
-/* Side-by-side class page: the text size is set by useFitPartsText */
 @media (orientation: landscape) {
   .options {
     display: flex;
@@ -13,7 +12,6 @@
   }
 }
 
-/* "OR" between two options */
 .or {
   display: flex;
   align-items: center;

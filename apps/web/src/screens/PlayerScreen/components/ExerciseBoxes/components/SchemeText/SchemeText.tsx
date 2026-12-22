@@ -19,19 +19,16 @@ const SchemeText: React.FC<Props> = ({ line, round }) => {
   }
   const currentIndex = getCurrentStepIndex(round, steps.length);
   const hasCurrent = currentIndex >= 0;
-  // Once a round is highlighted, the other numbers dim.
   const otherColor: TextColor = hasCurrent ? "faint" : "inherit";
 
   return (
     <>
       <ExerciseText text={text} />
-      {/* The wrapper keeps the scheme on one line */}
       <span className={styles.steps}>
         {steps.map((step, index) => (
           <Fragment key={index}>
             {index > 0 && <Text color={otherColor}>/</Text>}
             {index === currentIndex && (
-              // The wrapper only underlines this round's number
               <span className={styles.current}>
                 <Text color="gold">{step}</Text>
               </span>

@@ -8,24 +8,18 @@ const DASHED_REPS_PATTERN = /^\d+(\s*-\s*\d+)+$/;
 
 const isRepScheme = (line: string): boolean => !LETTER_PATTERN.test(line);
 
-// A For Time rep scheme such as "10-20-10-20-10": the reps of the
-// exercises under it, shown apart from the exercises.
 export const isDashedReps = (line: string): boolean =>
   DASHED_REPS_PATTERN.test(line.trim());
 
-// "10-20-10" → "10 – 20 – 10"
 export const formatDashedReps = (line: string): string =>
   line
     .trim()
     .split(/\s*-\s*/)
     .join(" – ");
 
-// A line written as "*2 Min Rest*" is a note, not an exercise: it is never
-// highlighted as the round's exercise.
 export const isNoteLine = (line: string): boolean =>
   NOTE_LINE_PATTERN.test(line.trim());
 
-// "\n" inside a line starts a new row in the same box.
 export const splitRows = (line: string): string[] =>
   line.split("\n").filter((row) => row.trim() !== "");
 
@@ -39,9 +33,6 @@ const addLineToBoxes = (boxes: string[][], line: string): string[][] => {
   return boxes;
 };
 
-// One box per exercise: the exercise line and the rep-scheme lines under it.
-// "Separate" (For Time) gives every row its own box: rep schemes such as
-// "10-20-10-20-10" aren't joined to the line above, and "\n" rows are split.
 export const groupLinesIntoBoxes = (
   lines: string[],
   isSeparate = false,
@@ -59,8 +50,6 @@ const getBoxKey = (box: string[]): string =>
 const isInEveryOption = (key: string, optionKeys: Set<string>[]): boolean =>
   optionKeys.every((keys) => keys.has(key));
 
-// An exercise that appears in every option is done in all of them, so it is
-// taken out of the options and shown once, under "BOTH".
 export const splitSharedExercises = (
   options: string[][],
   titles: (string | undefined)[] = [],
@@ -104,11 +93,8 @@ export const splitSharedExercises = (
   };
 };
 
-// Two options are a lower-body track and an upper-body track, in that order.
 const TWO_OPTION_TITLES = ["Lower Body", "Upper Body"];
 
-// The heading over an option: its own title, else "Lower Body" / "Upper Body"
-// for two options, or "Option N" for more.
 export const getOptionTitle = (
   titles: (string | undefined)[],
   optionIndex: number,

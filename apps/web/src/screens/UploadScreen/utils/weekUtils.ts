@@ -19,9 +19,6 @@ const addDays = (date: Date, days: number): Date =>
 
 const getSunday = (date: Date): Date => addDays(date, -date.getDay());
 
-export const formatDayMonthYear = (date: Date): string =>
-  `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
-
 const toWeek = (
   start: Date,
   byDay: Map<number, WorkoutClass[]>,
@@ -34,7 +31,6 @@ const toWeek = (
   }),
 });
 
-/** Sunday-to-Saturday weeks of the dated classes, each day sorted by hour. */
 export const getPreviewWeeks = (classes: WorkoutClass[]): PreviewWeek[] => {
   const byDay = new Map<number, WorkoutClass[]>();
   const sundays = new Set<number>();
@@ -43,10 +39,9 @@ export const getPreviewWeeks = (classes: WorkoutClass[]): PreviewWeek[] => {
     if (!date) {
       continue;
     }
-    byDay.set(
-      date.getTime(),
-      group.items.map((item) => item.workoutClass),
-    );
+    const dayClasses = byDay.get(date.getTime()) ?? [];
+    dayClasses.push(...group.items.map((item) => item.workoutClass));
+    byDay.set(date.getTime(), dayClasses);
     sundays.add(getSunday(date).getTime());
   }
 

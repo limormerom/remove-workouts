@@ -19,8 +19,6 @@ export const getPartType = (part: Part): PartType | undefined => {
   return isPartType(type) ? type : undefined;
 };
 
-// The type to show for a part (EMOM, AMRAP, For Time…), as written in the
-// JSON; none for an empty type, Descending or Swap.
 export const getShownType = (part: Part): string | undefined => {
   const type = normalizeType(part.type);
   if (!type || type === PartType.DESCENDING || type === PartType.SWAP) {
@@ -30,11 +28,9 @@ export const getShownType = (part: Part): string | undefined => {
   return part.type?.trim();
 };
 
-// The part's badge: its shown type, otherwise its label (1, 2…).
 export const getPartBadge = (part: Part): string =>
   getShownType(part) ?? part.label;
 
-// A whole-minute interval and total show the total in minutes ("24 min").
 const formatTotal = (interval: number, total: number): string => {
   if (interval % MS_IN_MINUTE === 0 && total % MS_IN_MINUTE === 0) {
     return `${total / MS_IN_MINUTE} min`;
@@ -43,7 +39,7 @@ const formatTotal = (interval: number, total: number): string => {
   return formatTime(total);
 };
 
-export const getPartInfo = (part: Part): PartInfo => {
+const buildPartInfo = (part: Part): PartInfo => {
   const type = getPartType(part);
   const { options, shared, titles, isSeparate } = splitSharedExercises(
     part.options,
@@ -57,11 +53,10 @@ export const getPartInfo = (part: Part): PartInfo => {
   }
   const interval = parseTime(intervalText);
   const total = parseTime(totalText);
-  // Optional rest after each round (e.g. "6 Min AMRAP X4, 30 Sec Rest").
+  if (interval <= 0 || total <= 0) {
+    throw new Error(`בחלק ${part.label} הזמן חייב להיות גדול מ-0:00`);
+  }
   const rest = part.rest ? parseTime(part.rest) : 0;
-  // EMOM: the total is made of whole work + rest rounds, the last rest
-  // included. Otherwise the total is the work only, with no rest after the
-  // last round.
   const isEmom = type === PartType.EMOM;
   const cycle = isEmom ? interval + rest : interval;
   const rounds = Math.max(1, Math.floor(total / cycle));
@@ -93,6 +88,19 @@ export const getPartInfo = (part: Part): PartInfo => {
   };
 };
 
+const partInfoCache = new WeakMap<Part, PartInfo>();
+
+export const getPartInfo = (part: Part): PartInfo => {
+  const cached = partInfoCache.get(part);
+  if (cached) {
+    return cached;
+  }
+  const info = buildPartInfo(part);
+  partInfoCache.set(part, info);
+
+  return info;
+};
+
 export const formatHour = (workoutClass: WorkoutClass): string =>
   (workoutClass.hour ?? "").trim().replace(/\s*-\s*/, "–");
 
@@ -108,7 +116,6 @@ export const getUpcomingClasses = (
 ): WorkoutClass[] =>
   classes.filter((workoutClass) => isUpcoming(workoutClass, startOfToday));
 
-// "Re-Power", "RE POWER", "re power"… all end with a Tabata finisher
 const TABATA_CLASS_PATTERN = /^re\W*power$/i;
 
 export const hasTabata = (workoutClass: WorkoutClass): boolean =>

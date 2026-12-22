@@ -1,12 +1,10 @@
-/* The options, stacked from the top: a heading per option, a row per exercise */
 .boxes {
   display: flex;
   flex-direction: column;
   width: 100%;
   gap: 0.6em;
-  font-size: 45px; /* largest size; fitText() in src/utils/fitUtils.ts shrinks it when the text doesn't fit */
+  font-size: 45px;
 }
-/* "OR" between two options */
 .or {
   display: flex;
   align-items: center;

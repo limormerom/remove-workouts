@@ -5,7 +5,6 @@ import { joinClassNames } from "@/utils/classNameUtils";
 import styles from "./BrandHeader.module.css";
 
 interface Props {
-  /** Shrinks the header on landscape screens (class page). */
   isCompact?: boolean;
 }
 

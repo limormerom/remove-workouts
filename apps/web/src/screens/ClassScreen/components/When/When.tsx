@@ -28,7 +28,6 @@ const When: React.FC<Props> = ({ workoutClass }) => {
           ·
         </Text>
       )}
-      {/* Text detects the direction: hour ranges such as 08:00–09:00 read left to right */}
       {hour && (
         <Text color="gold" isBold>
           {hour}

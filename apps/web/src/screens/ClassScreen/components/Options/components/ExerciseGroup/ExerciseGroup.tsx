@@ -17,7 +17,6 @@ interface Props {
   isShared?: boolean;
 }
 
-// One row per exercise; rep-scheme lines stay in the row of their exercise.
 const ExerciseGroup: React.FC<Props> = ({
   lines,
   isSeparate,
@@ -40,7 +39,6 @@ const ExerciseGroup: React.FC<Props> = ({
     <ul className={styles.exercises}>
       {groupLinesIntoBoxes(lines, isSeparate).map((boxLines, boxIndex) =>
         boxLines.length === 1 && isDashedReps(boxLines[0]) ? (
-          // For Time reps ("10 – 20 – 10") for the exercises under them
           <li
             className={joinClassNames(styles.exercise, styles.repsRow)}
             key={boxIndex}
@@ -54,10 +52,8 @@ const ExerciseGroup: React.FC<Props> = ({
         ) : (
           <li className={styles.exercise} key={boxIndex}>
             {boxLines.map((line, lineIndex) =>
-              // "\n" in a line starts a new row
               splitRows(line).map((row, rowIndex) => (
                 <div key={`${lineIndex}-${rowIndex}`}>
-                  {/* Rep-scheme lines under the exercise are dimmer */}
                   <Text color={lineIndex === 0 ? "text" : "muted"}>
                     <ExerciseText text={row} />
                   </Text>

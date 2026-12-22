@@ -4,39 +4,33 @@ import { useNavigate } from "react-router";
 import { Text } from "@components/Text";
 import type { WorkoutClass } from "@/models";
 import { joinClassNames } from "@/utils/classNameUtils";
+import { formatTime } from "@/utils/timeUtils";
 import { useTabataTimer } from "./hooks/useTabataTimer";
-import {
-  EXERCISES,
-  ROUNDS,
-  TOTAL_MS,
-  WORK_SECONDS,
-  formatSeconds,
-} from "./utils/tabataUtils";
+import { EXERCISES, ROUNDS, SECOND_MS, TOTAL_MS } from "./utils/tabataUtils";
 import styles from "./TabataScreen.module.css";
 
 interface Props {
   workoutClass: WorkoutClass;
-  classId: string;
 }
 
 const WORK_LABEL = "עבודה";
 const REST_LABEL = "מנוחה";
 const DONE_LABEL = "סיום!";
 
-const TabataScreen: React.FC<Props> = ({ workoutClass, classId }) => {
+const TabataScreen: React.FC<Props> = ({ workoutClass }) => {
   const navigate = useNavigate();
   const { state, elapsedMs, isRunning, isStarted, handleToggle, handleReset } =
     useTabataTimer();
 
   useEffect(() => {
     document.title = `${workoutClass.name} – TABATA`;
-  }, [workoutClass]);
+  }, [workoutClass.name]);
 
   useHotkeys("space", handleToggle, { preventDefault: true });
   useHotkeys("r, shift+r", handleReset);
 
   const handleClose = () => {
-    navigate(`/class/${classId}`);
+    navigate(`/class/${workoutClass.id}`);
   };
 
   const isWorkShown = state.isWork && !state.isDone;
@@ -45,8 +39,6 @@ const TabataScreen: React.FC<Props> = ({ workoutClass, classId }) => {
     : state.isWork
       ? WORK_LABEL
       : REST_LABEL;
-  const clockSeconds = isStarted ? state.phaseSecondsLeft : WORK_SECONDS;
-  const totalLeftSeconds = Math.ceil((TOTAL_MS - elapsedMs) / 1000);
   const mainButtonLabel = state.isDone
     ? "Again"
     : isRunning
@@ -55,10 +47,11 @@ const TabataScreen: React.FC<Props> = ({ workoutClass, classId }) => {
         ? "Resume"
         : "Start";
 
+  const isActive = isStarted && !state.isDone;
   const screenClassName = joinClassNames(
     styles.tabata,
-    isStarted && !state.isDone && (state.isWork ? styles.work : styles.rest),
-    isStarted && !isRunning && !state.isDone && styles.paused,
+    isActive && state.isWork && styles.work,
+    isActive && !isRunning && styles.paused,
   );
 
   return (
@@ -83,7 +76,7 @@ const TabataScreen: React.FC<Props> = ({ workoutClass, classId }) => {
       </div>
       <div className={styles.clock} dir="ltr">
         <Text color={state.isDone ? "gold" : isWorkShown ? "text" : "faint"}>
-          {formatSeconds(clockSeconds)}
+          {formatTime(state.phaseSecondsLeft * SECOND_MS)}
         </Text>
       </div>
       <div className={styles.exercises}>
@@ -92,7 +85,6 @@ const TabataScreen: React.FC<Props> = ({ workoutClass, classId }) => {
             key={exercise}
             className={joinClassNames(
               styles.exercise,
-              // Only while working: nothing is marked during rest
               isWorkShown &&
                 index === state.exerciseIndex &&
                 styles.currentExercise,
@@ -104,8 +96,7 @@ const TabataScreen: React.FC<Props> = ({ workoutClass, classId }) => {
       </div>
       <div className={styles.totalLeft} dir="ltr">
         <Text color="faint">
-          Total left {formatSeconds(totalLeftSeconds)} /{" "}
-          {formatSeconds(TOTAL_MS / 1000)}
+          Total left {formatTime(TOTAL_MS - elapsedMs)} / {formatTime(TOTAL_MS)}
         </Text>
       </div>
       <div className={styles.controls} dir="ltr">

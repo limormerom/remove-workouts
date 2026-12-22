@@ -6,7 +6,6 @@ import styles from "./Card.module.css";
 interface Props {
   className?: string;
   dir?: string;
-  /** When given, the card is a link to this route. */
   to?: string;
   onClick?: () => void;
 }

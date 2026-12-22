@@ -16,13 +16,7 @@ const TabataRoute: React.FC = () => {
     return <Navigate to={`/class/${workoutClass.id}`} replace />;
   }
 
-  return (
-    <TabataScreen
-      key={workoutClass.id}
-      workoutClass={workoutClass}
-      classId={workoutClass.id}
-    />
-  );
+  return <TabataScreen key={workoutClass.id} workoutClass={workoutClass} />;
 };
 
 export default TabataRoute;

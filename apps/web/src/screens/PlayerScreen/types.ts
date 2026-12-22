@@ -1,8 +1,6 @@
 export interface TimerState {
   round: number;
-  /** In the rest after the round */
   isResting: boolean;
-  /** What is left of the current phase (the round's work, or its rest) */
   remaining: number;
   isRunning: boolean;
   isDone: boolean;

@@ -113,13 +113,17 @@ export const fitText = (
 
 const MIN_LINE_FONT_SIZE = 8;
 
-// Keep a line of text on one line: shrink it from its CSS size until it fits
-// the panel's width.
 export const fitLine = (line: HTMLElement, panel: HTMLElement) => {
   line.style.fontSize = "";
-  let size = parseFloat(getComputedStyle(line).fontSize);
-  while (line.scrollWidth > panel.clientWidth && size > MIN_LINE_FONT_SIZE) {
-    size -= 1;
-    line.style.fontSize = `${size}px`;
+  const cssSize = Math.floor(parseFloat(getComputedStyle(line).fontSize));
+  if (line.scrollWidth <= panel.clientWidth || cssSize <= MIN_LINE_FONT_SIZE) {
+    return;
   }
+  const isFitting = (size: number) => {
+    line.style.fontSize = `${size}px`;
+
+    return line.scrollWidth <= panel.clientWidth;
+  };
+  const size = findLargestSize(isFitting, MIN_LINE_FONT_SIZE, cssSize);
+  line.style.fontSize = `${size}px`;
 };

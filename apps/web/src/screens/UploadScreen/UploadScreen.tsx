@@ -15,7 +15,6 @@ import WeekPreview from "./components/WeekPreview";
 import { isJsonFile, readJsonFile } from "./utils/fileUtils";
 import styles from "./UploadScreen.module.css";
 
-/** What is about to be published: the workouts JSON and its classes. */
 interface Draft {
   json: unknown;
   classes: WorkoutClass[];
@@ -65,8 +64,7 @@ const UploadScreen: React.FC = () => {
     },
   });
 
-  const error =
-    pickError ?? (publish.error && getErrorMessage(publish.error));
+  const error = pickError ?? (publish.error && getErrorMessage(publish.error));
 
   const startOver = () => {
     setDraft(null);
@@ -87,7 +85,11 @@ const UploadScreen: React.FC = () => {
     }
   };
 
-  const handlePublish = () => draft && publish.mutate(draft.json);
+  const handlePublish = () => {
+    if (draft) {
+      publish.mutate(draft.json);
+    }
+  };
 
   const renderBody = () => {
     if (publish.isSuccess) {

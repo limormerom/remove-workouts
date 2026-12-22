@@ -12,7 +12,6 @@ const ExerciseText: React.FC<Props> = ({ text }) => (
     {splitNotes(text).map((piece, index) => (
       <Fragment key={index}>
         {piece.isNote && (
-          // The wrapper only makes the note smaller than the exercise text.
           <span className={styles.note}>
             <Text color="faint" isBold={false}>
               {piece.text}
