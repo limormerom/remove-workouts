@@ -1,7 +1,12 @@
 import React from "react";
 import { Text, type TextColor } from "@components/Text";
 import SchemeText from "@/screens/PlayerScreen/components/ExerciseBoxes/components/SchemeText";
-import { splitRows } from "@/utils/exerciseUtils";
+import { joinClassNames } from "@/utils/classNameUtils";
+import {
+  formatDashedReps,
+  isDashedReps,
+  splitRows,
+} from "@/utils/exerciseUtils";
 import styles from "./ExerciseBox.module.css";
 
 interface Props {
@@ -34,6 +39,18 @@ const ExerciseBox: React.FC<Props> = ({
   isDimmed,
 }) => {
   const [exercise, ...repLines] = lines;
+
+  if (repLines.length === 0 && isDashedReps(exercise)) {
+    return (
+      <div className={joinClassNames(styles.box, styles.repsBox)}>
+        <span className={styles.reps}>
+          <Text color="gold" isBold>
+            {formatDashedReps(exercise)}
+          </Text>
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.box}>

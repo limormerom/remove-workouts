@@ -4,7 +4,21 @@ const LETTER_PATTERN = /[a-z]/i;
 
 const NOTE_LINE_PATTERN = /^\*[^]*\*$/;
 
+const DASHED_REPS_PATTERN = /^\d+(\s*-\s*\d+)+$/;
+
 const isRepScheme = (line: string): boolean => !LETTER_PATTERN.test(line);
+
+// A For Time rep scheme such as "10-20-10-20-10": the reps of the
+// exercises under it, shown apart from the exercises.
+export const isDashedReps = (line: string): boolean =>
+  DASHED_REPS_PATTERN.test(line.trim());
+
+// "10-20-10" → "10 – 20 – 10"
+export const formatDashedReps = (line: string): string =>
+  line
+    .trim()
+    .split(/\s*-\s*/)
+    .join(" – ");
 
 // A line written as "*2 Min Rest*" is a note, not an exercise: it is never
 // highlighted as the round's exercise.
@@ -90,8 +104,11 @@ export const splitSharedExercises = (
   };
 };
 
-// The heading over an option: its own title, else "Option N" when there are
-// several options to tell apart.
+// Two options are a lower-body track and an upper-body track, in that order.
+const TWO_OPTION_TITLES = ["Lower Body", "Upper Body"];
+
+// The heading over an option: its own title, else "Lower Body" / "Upper Body"
+// for two options, or "Option N" for more.
 export const getOptionTitle = (
   titles: (string | undefined)[],
   optionIndex: number,
@@ -99,6 +116,9 @@ export const getOptionTitle = (
 ): string | undefined => {
   if (optionCount < 2) {
     return titles[optionIndex];
+  }
+  if (optionCount === 2) {
+    return titles[optionIndex] ?? TWO_OPTION_TITLES[optionIndex];
   }
 
   return titles[optionIndex] ?? `Option ${optionIndex + 1}`;

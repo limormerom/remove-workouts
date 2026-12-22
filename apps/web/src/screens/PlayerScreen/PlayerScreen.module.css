@@ -117,7 +117,23 @@
   background: transparent;
   box-shadow: inset 0 0 0 1.5px #ffffff2e;
 }
-.controls .skipButton { min-width: 0; }
+/* A quiet text link under the main buttons */
+.skipButton {
+  margin-top: 1.2vh;
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  min-height: 36px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: max(15px, min(2.8vh, 1.5vw));
+  letter-spacing: .02em;
+  color: var(--muted, #ffffff99);
+  opacity: .75;
+  transition: color .18s, opacity .18s;
+}
+.skipButton:hover:not(:disabled) { color: var(--gold); opacity: 1; }
+.skipButton:disabled { opacity: .3; cursor: default; }
 .ghostButton:disabled { opacity: .35; cursor: default; }
 .ghostButton:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--gold-deep); color: var(--gold); }
 

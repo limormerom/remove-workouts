@@ -46,6 +46,11 @@ const PlayerScreen: React.FC<Props> = ({
     handleClose,
   );
   const isPreviewShown = Boolean(nextPart) && view.isLastRound;
+  // EMOM and Swap go through numbered exercises (1, 2, 3…) one per round;
+  // only these name the set ("סט ראשון"…)
+  const isExerciseHighlighted =
+    info.type === PartType.EMOM || info.type === PartType.SWAP;
+  const isSetCounted = isExerciseHighlighted;
 
   usePlayerKeys(handleToggle, handleReset, handleSkip);
   useFitPlayer(
@@ -102,13 +107,17 @@ const PlayerScreen: React.FC<Props> = ({
             <ClockFace isDone={view.isDone} clockText={view.clockText} />
           </Text>
         </div>
-        <div className={styles.setLabel} dir="rtl">
-          <Text color="gold">{view.setLabel}</Text>
-        </div>
-        <div className={styles.setHint} dir="rtl">
-          {/* Always rendered so the clock keeps its size when the hint shows */}
-          <Text color="muted">{view.setHint || "\u00a0"}</Text>
-        </div>
+        {(isSetCounted || view.isDone) && (
+          <div className={styles.setLabel} dir="rtl">
+            <Text color="gold">{view.setLabel}</Text>
+          </div>
+        )}
+        {isSetCounted && (
+          <div className={styles.setHint} dir="rtl">
+            {/* Always rendered so the clock keeps its size when the hint shows */}
+            <Text color="muted">{view.setHint || "\u00a0"}</Text>
+          </div>
+        )}
         <div className={styles.round}>
           <Text color="faint">
             Round {view.round} of {info.rounds}
@@ -127,16 +136,16 @@ const PlayerScreen: React.FC<Props> = ({
           <button className={styles.ghostButton} onClick={handleReset}>
             <Text>Reset</Text>
           </button>
-          <button
-            className={joinClassNames(styles.ghostButton, styles.skipButton)}
-            onClick={handleSkip}
-            disabled={!view.canSkip}
-            title="Skip to the next set (N)"
-            aria-label="Skip to the next set"
-          >
-            <Text>Skip ⏭</Text>
-          </button>
         </div>
+        <button
+          className={styles.skipButton}
+          onClick={handleSkip}
+          disabled={!view.canSkip}
+          title="דילוג לסט הבא (N)"
+          dir="rtl"
+        >
+          <Text>דילוג לסט הבא ›</Text>
+        </button>
       </div>
       <div className={styles.exercisePanel} ref={exercisesRef}>
         <ExerciseBoxes
@@ -144,9 +153,7 @@ const PlayerScreen: React.FC<Props> = ({
           shared={info.shared}
           titles={info.titles}
           round={view.highlightedRound}
-          isExerciseHighlighted={
-            info.type === PartType.EMOM || info.type === PartType.SWAP
-          }
+          isExerciseHighlighted={isExerciseHighlighted}
           isSeparate={info.isSeparate}
         >
           {isPreviewShown && nextPart && <NextPartPreview part={nextPart} />}
