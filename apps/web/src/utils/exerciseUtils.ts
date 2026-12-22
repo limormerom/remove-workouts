@@ -1,4 +1,5 @@
-import type { PartOptions } from "@/models";
+import type { Part, PartOptions, WorkoutClass } from "@/models";
+import { parseDate } from "@/utils/dateUtils";
 
 const LETTER_PATTERN = /[a-z]/i;
 
@@ -93,18 +94,45 @@ export const splitSharedExercises = (
   };
 };
 
-const TWO_OPTION_TITLES = ["Lower Body", "Upper Body"];
+const LOWER_BODY = "Lower Body";
+const UPPER_BODY = "Upper Body";
+const TWO_OPTION_TITLES = [LOWER_BODY, UPPER_BODY];
+const FRIDAY = 5;
+const RE_POWER_PATTERN = /^re\W*power$/i;
+const FRIDAY_RE_POWER_TITLES = [
+  [LOWER_BODY, LOWER_BODY],
+  [UPPER_BODY, UPPER_BODY],
+  [LOWER_BODY, UPPER_BODY],
+];
+
+export const getDefaultOptionTitles = (
+  workoutClass: WorkoutClass,
+  part: Part,
+): string[] => {
+  const isFridayRePower =
+    RE_POWER_PATTERN.test(workoutClass.name.trim()) &&
+    parseDate(workoutClass.date)?.getDay() === FRIDAY;
+  if (!isFridayRePower) {
+    return TWO_OPTION_TITLES;
+  }
+
+  return (
+    FRIDAY_RE_POWER_TITLES[workoutClass.parts.indexOf(part)] ??
+    TWO_OPTION_TITLES
+  );
+};
 
 export const getOptionTitle = (
   titles: (string | undefined)[],
   optionIndex: number,
   optionCount: number,
+  defaultTitles: string[],
 ): string | undefined => {
   if (optionCount < 2) {
     return titles[optionIndex];
   }
   if (optionCount === 2) {
-    return titles[optionIndex] ?? TWO_OPTION_TITLES[optionIndex];
+    return titles[optionIndex] ?? defaultTitles[optionIndex];
   }
 
   return titles[optionIndex] ?? `Option ${optionIndex + 1}`;

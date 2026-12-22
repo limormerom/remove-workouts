@@ -56,7 +56,7 @@ const ClassScreen: React.FC<Props> = ({ workoutClass }) => {
               key={partIndex}
               part={part}
               partIndex={partIndex}
-              classId={classId}
+              workoutClass={workoutClass}
             />
           ))}
         </div>
