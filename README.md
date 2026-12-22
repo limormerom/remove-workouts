@@ -1,57 +1,91 @@
 # RE MOVE – Gym Workouts
 
 A small web app that shows the gym's class workouts and runs an interval timer
-for each part of a class. It is plain HTML, CSS and JavaScript: no build step,
-no libraries. All workouts come from one file, `workouts.json`.
+for each part of a class. Coaches upload the week's workouts from the app
+itself, as a JSON file or a photo of the workout sheet.
+
+It is a React + TypeScript app built with Vite, hosted on Netlify, with two
+Netlify Functions for the workouts data.
 
 ## Running it
 
-The page loads `workouts.json` with `fetch`, so it must be served over HTTP:
+Needs Node 20.19 or later (Netlify builds with Node 22).
 
+```bash
+npm install
+npm run dev          # Netlify dev: the app and the functions, on http://localhost:8888
+npm run build        # type-check, then the static site in apps/web/dist
+npm run typecheck    # the app, the shared package and the functions
+npm run format       # Prettier (format:check to only check)
 ```
-python serve.py          # then open http://localhost:8765
-python serve.py 9000     # another port
-```
 
-`serve.py` sends every file with `Cache-Control: no-store`, so a normal refresh
-always shows your latest edits. (`python -m http.server 8765` works too.)
-
-If `index.html` is opened straight from disk (`file://`), the browser blocks the
-fetch, and the page asks you to pick `workouts.json` by hand.
+`npm run dev` runs `netlify dev`, which serves the Vite app and the functions
+together, and gives the functions a local Netlify Blobs store. To scan photos
+locally, set `ANTHROPIC_API_KEY` in your shell or in a `.env` file first.
 
 To put it on a phone or tablet as an app, open the site and use
 **Add to Home Screen**: it then opens full screen, without browser bars
 (`manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`).
 
-## Files
+## Layout
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `index.html` | The page shell |
-| `app.js` | All the app logic: loading, pages, timer, sounds |
-| `styles.css` | All the styling, including the landscape (TV) layout |
-| `workouts.json` | The workouts – the only file to edit day to day |
-| `serve.py` | Local preview server |
-| `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`, `logo-light.webp` | App icon, home-screen install, logo |
+| `apps/web/` | The React app (Vite). `src/screens/` has a folder per page, each with its own `components/`, `hooks/` and `utils/` |
+| `apps/web/public/` | Icons, logo and `manifest.webmanifest` |
+| `packages/shared/` | Code used by both the app and the functions: the models and `workoutParser.ts`, which reads and validates the workouts JSON |
+| `netlify/functions/workouts/` | `GET /api/workouts` (the classes), `GET /api/workouts/source` (the stored JSON), `PUT /api/workouts` (replace it) |
+| `netlify/functions/workouts-scan/` | `POST /api/workouts/scan`: reads photos of a workout sheet with Claude and returns workouts JSON |
+| `netlify.toml` | Build, publish folder, functions and dev settings |
+| `workouts.json` | Kept for the `update-workouts-json` skill, which reads it from `main`. The app does not use it |
+
+## Where the workouts live
+
+The workouts are stored in a [Netlify Blobs](https://docs.netlify.com/blobs/overview/)
+store (`workouts`, key `current`), not in the repository. Until the first
+upload, the function serves `netlify/functions/workouts/seed.json`.
+
+`GET /api/workouts` is cached on Netlify's CDN for up to a minute; an upload
+clears that cache, so the new workouts show at once.
 
 ## The pages
 
-1. **Home** – classes grouped by day, oldest first. Only classes dated **today
-   or later** are shown.
-2. **Class** – the class's parts as cards. In landscape (TV, or a phone held
-   sideways) the parts sit side by side and the text grows to fill the screen.
-3. **Part (timer)** – the clock, round counter and "total left" on the left,
-   the exercises on the right.
+The app uses hash routing (`#/class/…`), so it needs no redirect rules.
+
+1. **Home** (`#/`) – today's classes. **Week** (`#/week`) shows every class
+   from today on, grouped by day, oldest first.
+2. **Class** (`#/class/:classId`) – the class's parts as cards. In landscape
+   (TV, or a phone held sideways) the parts sit side by side and the text grows
+   to fill the screen.
+3. **Part (timer)** (`#/class/:classId/part/:partIndex`) – the clock, round
+   counter and "total left" on the left, the exercises on the right.
    - **Start / Pause / Resume** and **Reset** buttons; on a keyboard,
      `Space` starts or pauses and `R` resets.
    - A beep at each new round, a low beep when a rest starts, and three beeps
-     at the end.
+     at the end. On Safari, music from other apps is turned down briefly on each beep.
    - The screen is kept awake while the timer runs.
    - One minute after the part ends, the app goes back to the class page
      (unless the timer was started again or reset).
+4. **Upload** (`#/upload`) – pick a JSON file, or photos of the week's workout
+   sheet. The app shows a preview of the week, and **Publish** stores it.
 
 Tapping a class or part card also switches the browser to full screen, where
 the browser supports it (not on iPhone – use Add to Home Screen there).
+
+## Deploying
+
+Netlify builds every push: `npm run build`, publishing `apps/web/dist`, with the
+functions from `netlify/functions`. Pull requests get a deploy preview.
+
+The production site needs:
+
+- The repository linked, with the build settings from `netlify.toml` (no
+  settings to change in the Netlify UI).
+- The `ANTHROPIC_API_KEY` environment variable, for photo scanning. Without it,
+  scanning returns an error; everything else works.
+
+Netlify Blobs needs no setup. Each site has its own store, so a new production
+site starts from `seed.json` until the first upload.
 
 ## `workouts.json`
 
@@ -65,13 +99,13 @@ classes; each class has a list of parts.
       "name": "Re - Strength",
       "parts": [
         {
-          "label": "A",
+          "label": 1,
           "interval": "2:30",
           "total": "12:30",
           "exercises": ["BB Back Squat 7/5/5/4/4", "8 DB Strict Press"]
         },
         {
-          "label": "B",
+          "label": 2,
           "type": "AMRAP",
           "interval": "6:00",
           "rest": "0:30",
@@ -89,19 +123,21 @@ classes; each class has a list of parts.
 | Field | Meaning |
 |---|---|
 | `name` | Class name |
+| `coach`, `hour` | Optional |
 | `parts` | List of parts (below) |
 
 ### Part fields
 
 | Field | Meaning |
 |---|---|
-| `label` | Short label shown on the class page (`A`, `B`, …) |
+| `label` | Part number (`1`, `2`, …) or short label, shown on the class page |
+| `title` | Optional – a name for the part |
 | `type` | Optional – how the part is timed and shown (see below) |
 | `interval` | Length of one round, `m:ss` (e.g. `"2:30"`) |
 | `total` | Length of the whole part, `m:ss`. Rounds = total ÷ interval |
 | `rest` | Optional rest after each round, `m:ss` (e.g. `"0:30"`) |
 | `exercises` | List of exercise lines |
-| `options` | Instead of `exercises`: several lists, shown with **OR** between them |
+| `options` | Instead of `exercises`: several lists, shown with **OR** between them. An option can be `{ "title": "Upper body", "exercises": [...] }` to give it a heading |
 
 - A part with only `total` (no `interval`) runs as one countdown of the total.
 - A part with neither `interval` nor `total` is shown on the class page, but has
