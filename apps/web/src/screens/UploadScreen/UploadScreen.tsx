@@ -7,23 +7,12 @@ import { BrandHeader } from "@components/BrandHeader";
 import { Page } from "@components/Page";
 import { Text } from "@components/Text";
 import { WORKOUTS_KEY, WORKOUTS_SOURCE_KEY } from "@/api/queryKeys";
-import {
-  fetchWorkoutsSource,
-  scanWorkouts,
-  uploadWorkouts,
-} from "@/api/workoutsApi";
+import { fetchWorkoutsSource, uploadWorkouts } from "@/api/workoutsApi";
 import type { WorkoutClass } from "@/models";
 import { getErrorMessage } from "@/utils/errorUtils";
 import SourcePicker from "./components/SourcePicker";
 import WeekPreview from "./components/WeekPreview";
-import {
-  isImageFile,
-  isJsonFile,
-  MAX_IMAGES,
-  readJsonFile,
-} from "./utils/fileUtils";
-import { toScanImage } from "./utils/imageUtils";
-import { getSheetWeekStart } from "./utils/weekUtils";
+import { isJsonFile, readJsonFile } from "./utils/fileUtils";
 import styles from "./UploadScreen.module.css";
 
 /** What is about to be published: the workouts JSON and its classes. */
@@ -54,7 +43,6 @@ const toDraft = (json: unknown): Draft => ({
 const UploadScreen: React.FC = () => {
   const queryClient = useQueryClient();
   const [draft, setDraft] = useState<Draft | null>(null);
-  const [isPreparing, setIsPreparing] = useState(false);
   const [pickError, setPickError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -68,11 +56,6 @@ const UploadScreen: React.FC = () => {
     refetchOnWindowFocus: false,
   });
 
-  const scan = useMutation({
-    mutationFn: scanWorkouts,
-    onSuccess: (result) => setDraft(result),
-  });
-
   const publish = useMutation({
     mutationFn: uploadWorkouts,
     onSuccess: (response) => {
@@ -82,44 +65,23 @@ const UploadScreen: React.FC = () => {
     },
   });
 
-  const isReading = isPreparing || scan.isPending;
   const error =
-    pickError ??
-    (scan.error && getErrorMessage(scan.error)) ??
-    (publish.error && getErrorMessage(publish.error));
+    pickError ?? (publish.error && getErrorMessage(publish.error));
 
   const startOver = () => {
     setDraft(null);
     setPickError(null);
-    scan.reset();
     publish.reset();
-  };
-
-  const readImages = async (files: File[]) => {
-    if (files.length > MAX_IMAGES) {
-      throw new Error(`אפשר עד ${MAX_IMAGES} תמונות בכל פעם.`);
-    }
-    setIsPreparing(true);
-    try {
-      const images = await Promise.all(files.map(toScanImage));
-      scan.mutate({ images, weekStart: getSheetWeekStart() });
-    } finally {
-      setIsPreparing(false);
-    }
   };
 
   const handleFiles = async (files: File[]) => {
     startOver();
     const jsonFile = files.find(isJsonFile);
-    const imageFiles = files.filter(isImageFile);
     try {
-      if (jsonFile) {
-        setDraft(toDraft(await readJsonFile(jsonFile)));
-      } else if (imageFiles.length > 0) {
-        await readImages(imageFiles);
-      } else {
-        throw new Error("אפשר להעלות תמונה או קובץ JSON.");
+      if (!jsonFile) {
+        throw new Error("אפשר להעלות רק קובץ JSON.");
       }
+      setDraft(toDraft(await readJsonFile(jsonFile)));
     } catch (fileError) {
       setPickError(getErrorMessage(fileError));
     }
@@ -128,19 +90,6 @@ const UploadScreen: React.FC = () => {
   const handlePublish = () => draft && publish.mutate(draft.json);
 
   const renderBody = () => {
-    if (isReading) {
-      return (
-        <div className={styles.status} role="status">
-          <span className={styles.spinner} aria-hidden="true" />
-          <Text size="lg" isBold>
-            קוראים את הדף…
-          </Text>
-          <Text size="sm" color="faint">
-            זה יכול לקחת עד דקה.
-          </Text>
-        </div>
-      );
-    }
     if (publish.isSuccess) {
       return (
         <div className={styles.status} role="status">
@@ -215,8 +164,7 @@ const UploadScreen: React.FC = () => {
         <header className={styles.header}>
           <h1 className={styles.title}>העלאת אימונים</h1>
           <Text color="muted">
-            מצלמים את דף האימונים או בוחרים קובץ, בודקים את התצוגה המקדימה
-            ומפרסמים.
+            בוחרים קובץ JSON, בודקים את התצוגה המקדימה ומפרסמים.
           </Text>
           <Text size="sm" color="faint">
             {source.isPending

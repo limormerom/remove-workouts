@@ -3,7 +3,6 @@ import { getClassesByDate } from "@/screens/HomeScreen/utils/classesByDate";
 import { parseDate } from "@/utils/dateUtils";
 
 const DAYS_IN_WEEK = 7;
-const FRIDAY = 5;
 
 export interface PreviewDay {
   date: Date;
@@ -22,18 +21,6 @@ const getSunday = (date: Date): Date => addDays(date, -date.getDay());
 
 export const formatDayMonthYear = (date: Date): string =>
   `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
-
-/**
- * Sunday of the week a sheet photographed today is for: this week,
- * or next week from Friday on (the sheet for the coming week).
- */
-export const getSheetWeekStart = (today = new Date()): string => {
-  const sunday = getSunday(today);
-  const start =
-    today.getDay() >= FRIDAY ? addDays(sunday, DAYS_IN_WEEK) : sunday;
-
-  return formatDayMonthYear(start);
-};
 
 const toWeek = (
   start: Date,

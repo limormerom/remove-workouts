@@ -2,10 +2,10 @@
 
 A small web app that shows the gym's class workouts and runs an interval timer
 for each part of a class. Coaches upload the week's workouts from the app
-itself, as a JSON file or a photo of the workout sheet.
+itself, as a JSON file.
 
-It is a React + TypeScript app built with Vite, hosted on Netlify, with two
-Netlify Functions for the workouts data.
+It is a React + TypeScript app built with Vite, hosted on Netlify, with a
+Netlify Function for the workouts data.
 
 ## Running it
 
@@ -20,8 +20,7 @@ npm run format       # Prettier (format:check to only check)
 ```
 
 `npm run dev` runs `netlify dev`, which serves the Vite app and the functions
-together, and gives the functions a local Netlify Blobs store. To scan photos
-locally, set `ANTHROPIC_API_KEY` in your shell or in a `.env` file first.
+together, and gives the functions a local Netlify Blobs store.
 
 To put it on a phone or tablet as an app, open the site and use
 **Add to Home Screen**: it then opens full screen, without browser bars
@@ -35,7 +34,6 @@ To put it on a phone or tablet as an app, open the site and use
 | `apps/web/public/` | Icons, logo and `manifest.webmanifest` |
 | `packages/shared/` | Code used by both the app and the functions: the models and `workoutParser.ts`, which reads and validates the workouts JSON |
 | `netlify/functions/workouts/` | `GET /api/workouts` (the classes), `GET /api/workouts/source` (the stored JSON), `PUT /api/workouts` (replace it) |
-| `netlify/functions/workouts-scan/` | `POST /api/workouts/scan`: reads photos of a workout sheet with Claude and returns workouts JSON |
 | `netlify.toml` | Build, publish folder, functions and dev settings |
 | `workouts.json` | Kept for the `update-workouts-json` skill, which reads it from `main`. The app does not use it |
 
@@ -66,8 +64,8 @@ The app uses hash routing (`#/class/…`), so it needs no redirect rules.
    - The screen is kept awake while the timer runs.
    - One minute after the part ends, the app goes back to the class page
      (unless the timer was started again or reset).
-4. **Upload** (`#/upload`) – pick a JSON file, or photos of the week's workout
-   sheet. The app shows a preview of the week, and **Publish** stores it.
+4. **Upload** (`#/upload`) – pick a JSON file. The app shows a preview of the
+   week, and **Publish** stores it.
 
 Tapping a class or part card also switches the browser to full screen, where
 the browser supports it (not on iPhone – use Add to Home Screen there).
@@ -81,8 +79,6 @@ The production site needs:
 
 - The repository linked, with the build settings from `netlify.toml` (no
   settings to change in the Netlify UI).
-- The `ANTHROPIC_API_KEY` environment variable, for photo scanning. Without it,
-  scanning returns an error; everything else works.
 
 Netlify Blobs needs no setup. Each site has its own store, so a new production
 site starts from `seed.json` until the first upload.
