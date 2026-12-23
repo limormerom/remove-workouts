@@ -37,12 +37,14 @@ const Options: React.FC<Props> = ({
       </Fragment>
     ))}
     {shared.length > 0 && (
-      <ExerciseGroup
-        lines={shared}
-        isSeparate={isSeparate}
-        title={SHARED_OPTIONS_TITLE}
-        isShared
-      />
+      <>
+        <div className={styles.or}>
+          <Text color="gold" isBold>
+            {SHARED_OPTIONS_TITLE.toUpperCase()}
+          </Text>
+        </div>
+        <ExerciseGroup lines={shared} isSeparate={isSeparate} isShared />
+      </>
     )}
   </div>
 );

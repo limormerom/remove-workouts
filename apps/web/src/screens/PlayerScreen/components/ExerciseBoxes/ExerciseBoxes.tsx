@@ -42,14 +42,18 @@ const ExerciseBoxes: React.FC<React.PropsWithChildren<Props>> = ({
       </Fragment>
     ))}
     {shared.length > 0 && (
-      <ExerciseGroup
-        lines={shared}
-        round={round}
-        isExerciseHighlighted={isExerciseHighlighted}
-        isSeparate={isSeparate}
-        title={SHARED_OPTIONS_TITLE}
-        isShared
-      />
+      <>
+        <div className={styles.or}>
+          <Text color="gold">{SHARED_OPTIONS_TITLE.toUpperCase()}</Text>
+        </div>
+        <ExerciseGroup
+          lines={shared}
+          round={round}
+          isExerciseHighlighted={isExerciseHighlighted}
+          isSeparate={isSeparate}
+          isShared
+        />
+      </>
     )}
     {children}
   </div>

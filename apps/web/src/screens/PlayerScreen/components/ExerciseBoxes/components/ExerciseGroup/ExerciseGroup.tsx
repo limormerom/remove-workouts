@@ -52,13 +52,13 @@ const ExerciseGroup: React.FC<Props> = ({
     <section
       className={joinClassNames(
         styles.group,
-        title && styles.titledGroup,
-        title && isShared && styles.shared,
+        (title || isShared) && styles.titledGroup,
+        isShared && styles.shared,
       )}
     >
       {title && (
         <div className={styles.groupTitle}>
-          <Text color={isShared ? "faint" : "gold"} isBold>
+          <Text color="gold" isBold>
             {title}
           </Text>
         </div>
