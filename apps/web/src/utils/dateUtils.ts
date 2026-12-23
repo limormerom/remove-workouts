@@ -38,5 +38,15 @@ export const getStartOfToday = (): number => {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 };
 
+export const getStartOfWeek = (startOfDay: number): number => {
+  const date = new Date(startOfDay);
+
+  return new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate() - date.getDay(),
+  ).getTime();
+};
+
 export const isToday = (text?: string): boolean =>
   parseDate(text)?.getTime() === getStartOfToday();

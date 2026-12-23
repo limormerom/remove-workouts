@@ -104,17 +104,17 @@ export const getPartInfo = (part: Part): PartInfo => {
 export const formatHour = (workoutClass: WorkoutClass): string =>
   (workoutClass.hour ?? "").trim().replace(/\s*-\s*/, "–");
 
-const isUpcoming = (workoutClass: WorkoutClass, startOfToday: number) => {
+const isOnOrAfter = (workoutClass: WorkoutClass, start: number) => {
   const day = parseDate(workoutClass.date)?.getTime();
 
-  return day === undefined || day >= startOfToday;
+  return day === undefined || day >= start;
 };
 
-export const getUpcomingClasses = (
+export const getClassesFrom = (
   classes: WorkoutClass[],
-  startOfToday: number,
+  start: number,
 ): WorkoutClass[] =>
-  classes.filter((workoutClass) => isUpcoming(workoutClass, startOfToday));
+  classes.filter((workoutClass) => isOnOrAfter(workoutClass, start));
 
 const TABATA_CLASS_PATTERN = /^re\W*(power|building)$/i;
 

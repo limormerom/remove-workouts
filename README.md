@@ -51,7 +51,7 @@ clears that cache, so the new workouts show at once.
 The app uses hash routing (`#/class/…`), so it needs no redirect rules.
 
 1. **Home** (`#/`) – today's classes. **Week** (`#/week`) shows every class
-   from today on, grouped by day, oldest first.
+   from the start of this week (Sunday) on, grouped by day, oldest first.
 2. **Class** (`#/class/:classId`) – the class's parts as cards. In landscape
    (TV, or a phone held sideways) the parts sit side by side and the text grows
    to fill the screen.
