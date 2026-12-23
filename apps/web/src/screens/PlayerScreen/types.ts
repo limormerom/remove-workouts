@@ -16,10 +16,8 @@ export interface TimerView {
   isPaused: boolean;
   isLastRound: boolean;
   canSkip: boolean;
-  setLabel: string;
-  setHint: string;
   clockText: string;
-  phaseLabel: string;
+  restText: string;
   totalLeftText: string;
   mainButtonLabel: string;
 }

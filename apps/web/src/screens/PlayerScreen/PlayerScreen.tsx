@@ -5,7 +5,7 @@ import { PartType } from "@/enum";
 import type { Part, TimedPartInfo, WorkoutClass } from "@/models";
 import { joinClassNames } from "@/utils/classNameUtils";
 import { getFixedOptionTitles } from "@/utils/exerciseUtils";
-import { getPartBadge, getShownType } from "@/utils/workoutUtils";
+import { getShownType } from "@/utils/workoutUtils";
 import ClockFace from "./components/ClockFace";
 import ExerciseBoxes from "./components/ExerciseBoxes";
 import NextPartPreview from "./components/NextPartPreview";
@@ -32,6 +32,7 @@ const PlayerScreen: React.FC<Props> = ({
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
+  const roundRef = useRef<HTMLDivElement>(null);
   const clockRef = useRef<HTMLDivElement>(null);
   const exercisesRef = useRef<HTMLDivElement>(null);
 
@@ -48,7 +49,7 @@ const PlayerScreen: React.FC<Props> = ({
   const isPreviewShown = Boolean(nextPart) && view.isLastRound;
   const isExerciseHighlighted =
     info.type === PartType.EMOM || info.type === PartType.SWAP;
-  const isSetCounted = !getShownType(part);
+  const shownType = getShownType(part);
 
   const isNextPartShown = view.isDone && Boolean(nextPartPath);
   const handleNextPart = () => {
@@ -63,16 +64,16 @@ const PlayerScreen: React.FC<Props> = ({
     handleSkip,
   );
   useFitPlayer(
-    { panelRef, headingRef, clockRef, exercisesRef },
+    { panelRef, headingRef, roundRef, clockRef, exercisesRef },
     info,
     isPreviewShown,
+    view.round,
   );
 
   useEffect(() => {
     document.title = `${workoutClass.name} – ${part.label}`;
   }, [workoutClass.name, part.label]);
 
-  const hasPhase = info.rest > 0;
   const clockColor: TextColor = view.isDone
     ? "gold"
     : view.isResting
@@ -98,37 +99,24 @@ const PlayerScreen: React.FC<Props> = ({
         </button>
       </div>
       <div className={styles.clockPanel} ref={panelRef}>
+        {shownType && (
+          <span className={styles.typePill}>
+            <Text color="onAccent">{shownType}</Text>
+          </span>
+        )}
         <div className={styles.heading} ref={headingRef}>
           <Text color="muted" isBold>
-            <Text color="gold">{getPartBadge(part)}</Text> ·{" "}
             {getPlayerHeading(part, info)}
           </Text>
         </div>
-        {hasPhase && (
-          <div className={styles.phase}>
-            <Text color={view.isResting ? "faint" : "gold"}>
-              {view.phaseLabel}
-            </Text>
-          </div>
-        )}
         <div className={styles.clock} ref={clockRef}>
           <Text color={clockColor}>
             <ClockFace isDone={view.isDone} clockText={view.clockText} />
           </Text>
         </div>
-        {(isSetCounted || view.isDone) && (
-          <div className={styles.setLabel} dir="rtl">
-            <Text color="gold">{view.setLabel}</Text>
-          </div>
-        )}
-        {isSetCounted && (
-          <div className={styles.setHint} dir="rtl">
-            <Text color="muted">{view.setHint || "\u00a0"}</Text>
-          </div>
-        )}
-        <div className={styles.round}>
-          <Text color="faint">
-            Round {view.round} of {info.rounds}
+        <div className={styles.round} ref={roundRef}>
+          <Text>
+            Round <Text color="gold">{view.round}</Text> of {info.rounds}
           </Text>
         </div>
         <div className={styles.totalLeft}>
@@ -180,6 +168,16 @@ const PlayerScreen: React.FC<Props> = ({
           {isPreviewShown && nextPart && <NextPartPreview part={nextPart} />}
         </ExerciseBoxes>
       </div>
+      {view.isResting && (
+        <div className={styles.restPopup} role="status">
+          <div className={styles.restLabel}>
+            <Text color="gold">Rest</Text>
+          </div>
+          <div className={styles.restClock}>
+            <Text color="text">{view.restText}</Text>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

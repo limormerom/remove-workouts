@@ -1,7 +1,6 @@
 import type { Part, TimedPartInfo } from "@/models";
 import type { TimerState, TimerView } from "@/screens/PlayerScreen/types";
 import { formatShortTime, formatTime } from "@/utils/timeUtils";
-import { getSetHint, getSetLabel } from "./setLabel";
 
 const getCycle = (info: TimedPartInfo): number => info.interval + info.rest;
 
@@ -41,17 +40,6 @@ const getMainButtonLabel = (timer: TimerState): string => {
   return "Start";
 };
 
-const getPhaseLabel = (timer: TimerState, isResting: boolean): string => {
-  if (timer.isDone) {
-    return "";
-  }
-  if (isResting) {
-    return "Rest";
-  }
-
-  return "Work";
-};
-
 const getTotalLeft = (timer: TimerState, totalRemaining: number): number => {
   if (timer.isDone) {
     return 0;
@@ -89,10 +77,8 @@ export const getTimerView = (
     isPaused: timer.isStarted && !timer.isRunning && !timer.isDone,
     isLastRound: timer.round === info.rounds,
     canSkip: !timer.isDone && timer.round < info.rounds,
-    setLabel: timer.isDone ? "סיום" : getSetLabel(timer.round, info.rounds),
-    setHint: timer.isDone ? "" : getSetHint(timer.round, info.rounds),
-    clockText: formatTime(timer.remaining),
-    phaseLabel: getPhaseLabel(timer, isResting),
+    clockText: formatTime(isResting ? 0 : timer.remaining),
+    restText: formatTime(isResting ? timer.remaining : info.rest),
     totalLeftText: formatTime(getTotalLeft(timer, totalRemaining)),
     mainButtonLabel: getMainButtonLabel(timer),
   };

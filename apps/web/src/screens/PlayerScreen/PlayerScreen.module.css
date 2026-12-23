@@ -42,11 +42,24 @@
   min-height: 0;
 }
 
+.typePill {
+  padding: .25em .9em;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: min(5vh, 3vw);
+  line-height: 1.1;
+  letter-spacing: .04em;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
 .heading {
   font-size: min(5.5vh, 3.4vw);
   letter-spacing: .12em;
-  text-transform: uppercase;
   white-space: nowrap;
+  max-width: 100%;
 }
 
 .clock {
@@ -59,35 +72,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-.phase {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: min(7vh, 4.5vw);
-  line-height: 1;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
 .resting .clock { text-shadow: none; }
 .paused .clock { opacity: .45; }
 .running .clock { text-shadow: 0 0 60px var(--gold-glow); }
 
-.setLabel {
+.round {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: min(10vh, 6.2vw);
   line-height: 1.1;
-}
-.setHint {
-  font-weight: 700;
-  font-size: min(4.5vh, 2.8vw);
-  line-height: 1.2;
-}
-.round {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: min(3.6vh, 2.2vw);
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .totalLeft {
@@ -157,9 +151,8 @@
   .exercisePanel { border-left: 0; border-top: 3px solid var(--gold); overflow-y: auto; }
   .clock { font-size: min(24vh, 30vw); }
   .heading { font-size: min(3vh, 4.5vw); }
-  .setLabel { font-size: min(5vh, 8vw); }
-  .setHint { font-size: min(2.6vh, 4.2vw); }
-  .round { font-size: min(2vh, 3.4vw); }
+  .typePill { font-size: min(2.6vh, 4.2vw); }
+  .round { font-size: min(5vh, 8vw); }
   .totalLeft { font-size: min(2.4vh, 4vw); }
   .controls button { font-size: min(3vh, 20px); }
 }
@@ -169,11 +162,45 @@
                                 max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
   .clockPanel { padding-top: 40px; gap: 0.5vh; }
   .heading { font-size: max(13px, min(5vh, 3vw)); letter-spacing: .08em; }
-  .setLabel { font-size: max(18px, min(9vh, 5.5vw)); }
-  .setHint { font-size: max(12px, min(4vh, 2.4vw)); }
-  .round { font-size: max(11px, min(3.4vh, 2vw)); }
+  .round { font-size: max(18px, min(9vh, 5.5vw)); }
   .totalLeft { font-size: max(12px, min(4vh, 2.4vw)); }
   .controls { margin-top: 1vh; gap: 8px; }
   .controls button { font-size: max(15px, min(4.6vh, 2.6vw)); padding: 6px 18px; }
   .exercisePanel { padding: 8px 0 8px 12px; overflow-y: auto; }
+}
+
+.restPopup {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .1em;
+  padding: .35em .9em .45em;
+  background: #141210f2;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 100vmax #0000008c, var(--shadow);
+  font-family: var(--font-display);
+  font-size: min(11.7vh, 7.8vw);
+  pointer-events: none;
+  z-index: 10;
+  animation: rest-popup-in .2s ease-out;
+}
+.paused .restPopup { opacity: .6; }
+.restLabel {
+  font-weight: 800;
+  font-size: .5em;
+  letter-spacing: .14em;
+}
+.restClock {
+  font-weight: 800;
+  font-size: 1.6em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes rest-popup-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.85); }
 }
