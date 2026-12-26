@@ -13,6 +13,8 @@ import When from "./components/When";
 import { useFitPartsText } from "./hooks/useFitPartsText";
 import styles from "./ClassScreen.module.css";
 
+const IS_TABATA_BUTTON_SHOWN = false;
+
 interface Props {
   workoutClass: WorkoutClass;
 }
@@ -40,7 +42,7 @@ const ClassScreen: React.FC<Props> = ({ workoutClass }) => {
           <div className={styles.title}>
             <ClassName workoutClass={workoutClass} />
           </div>
-          {hasTabata(workoutClass) && (
+          {IS_TABATA_BUTTON_SHOWN && hasTabata(workoutClass) && (
             <Link
               className={styles.tabataButton}
               to={`/class/${classId}/tabata`}

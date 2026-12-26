@@ -1,18 +1,16 @@
 .group {
   display: flex;
   flex-direction: column;
+  gap: 0.3em;
 }
 .titledGroup {
-  border-inline-start: max(3px, 0.1em) solid var(--gold);
-  padding-inline-start: 0.5em;
-}
-.shared {
-  border-inline-start-color: var(--hairline-hot);
+  /*border-inline-start: max(3px, 0.1em) solid var(--gold);*/
+  /*padding-inline-start: 0.5em;*/
 }
 .groupTitle {
   margin: 0 0 0.1em;
   font-size: 0.5em;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   line-height: 1.4;
 }

@@ -51,7 +51,7 @@ const ExerciseBox: React.FC<Props> = ({
   }
 
   return (
-    <div className={styles.box}>
+    <div className={joinClassNames(styles.box, isDimmed && styles.dimmed)}>
       {splitRows(exercise).map((row, rowIndex) => (
         <div key={rowIndex}>
           <Text color={getExerciseColor(isCurrent, isDimmed)} isBold>

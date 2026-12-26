@@ -25,7 +25,7 @@ const Options: React.FC<Props> = ({
         {optionIndex > 0 && (
           <div className={styles.or}>
             <Text color="gold" isBold>
-              OR
+              or
             </Text>
           </div>
         )}
@@ -40,7 +40,7 @@ const Options: React.FC<Props> = ({
       <>
         <div className={styles.or}>
           <Text color="gold" isBold>
-            {SHARED_OPTIONS_TITLE.toUpperCase()}
+            {SHARED_OPTIONS_TITLE}
           </Text>
         </div>
         <ExerciseGroup lines={shared} isSeparate={isSeparate} isShared />

@@ -29,7 +29,7 @@ const ExerciseBoxes: React.FC<React.PropsWithChildren<Props>> = ({
       <Fragment key={optionIndex}>
         {optionIndex > 0 && (
           <div className={styles.or}>
-            <Text color="gold">OR</Text>
+            <Text color="gold">or</Text>
           </div>
         )}
         <ExerciseGroup
@@ -44,7 +44,7 @@ const ExerciseBoxes: React.FC<React.PropsWithChildren<Props>> = ({
     {shared.length > 0 && (
       <>
         <div className={styles.or}>
-          <Text color="gold">{SHARED_OPTIONS_TITLE.toUpperCase()}</Text>
+          <Text color="gold">{SHARED_OPTIONS_TITLE}</Text>
         </div>
         <ExerciseGroup
           lines={shared}

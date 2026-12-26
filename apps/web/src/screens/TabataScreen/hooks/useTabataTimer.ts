@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BeepKind } from "@/enum";
-import { useKeepAwake } from "@/hooks/useKeepAwake";
 import { beep, unlockAudio } from "@/utils/soundUtils";
 import {
   COUNTDOWN_SECONDS,
@@ -18,8 +17,6 @@ export const useTabataTimer = () => {
 
   const state = useMemo(() => getTabataState(elapsedMs), [elapsedMs]);
   const isStarted = elapsedMs > 0;
-
-  useKeepAwake(isRunning);
 
   useEffect(() => {
     if (!isRunning) {

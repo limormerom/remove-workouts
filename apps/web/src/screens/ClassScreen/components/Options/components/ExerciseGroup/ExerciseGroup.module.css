@@ -1,16 +1,16 @@
 .titledGroup {
-  border-inline-start: 3px solid var(--gold);
-  padding-inline-start: 14px;
+  /*border-inline-start: 3px solid var(--gold);*/
+  /*padding-inline-start: 14px;*/
 }
 .shared {
-  border-inline-start-color: var(--hairline-hot);
+  /*border-inline-start-color: var(--hairline-hot);*/
 }
 
 .groupTitle {
   margin: 0 0 4px;
   font-size: 12px;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   line-height: 1.4;
 }
 .exercises {
@@ -40,8 +40,8 @@
 }
 @media (orientation: landscape) {
   .titledGroup {
-    border-inline-start-width: max(2px, 0.12em);
-    padding-inline-start: 0.55em;
+    /*border-inline-start-width: max(2px, 0.12em);*/
+    /*padding-inline-start: 0.55em;*/
   }
   .groupTitle {
     font-size: 0.5em;

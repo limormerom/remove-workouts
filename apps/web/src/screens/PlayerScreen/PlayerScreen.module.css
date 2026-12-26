@@ -140,7 +140,6 @@
   border-left: 3px solid var(--gold);
   padding: 3vh 2.5vw;
 }
-.exercisePanel > * { margin-block: auto; }
 
 @media (orientation: portrait) {
   .player {

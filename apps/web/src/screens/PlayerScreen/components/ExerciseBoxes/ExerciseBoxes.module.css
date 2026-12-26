@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 0.6em;
+  gap: 0.3em;
   font-size: 45px;
 }
 .or {
@@ -14,11 +14,12 @@
   font-weight: 800;
   font-size: 0.5em;
   letter-spacing: 0.14em;
+  text-transform: capitalize;
 }
 .or::before,
 .or::after {
   content: "";
   height: 1px;
   flex: 1;
-  background: var(--hairline);
+  background: var(--gold);
 }

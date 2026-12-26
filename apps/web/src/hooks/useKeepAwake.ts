@@ -6,7 +6,7 @@ const handleError = (error: Error) => {
 };
 
 export const useKeepAwake = (isOn: boolean) => {
-  const { isSupported, request, release } = useWakeLock({
+  const { isSupported, released, request, release } = useWakeLock({
     reacquireOnPageVisible: isOn,
     onError: handleError,
   });
@@ -21,4 +21,18 @@ export const useKeepAwake = (isOn: boolean) => {
       requested.then(release);
     };
   }, [isOn, isSupported, request, release]);
+
+  useEffect(() => {
+    if (!isOn || !isSupported || released === false) {
+      return;
+    }
+    const handleInteraction = () => {
+      request();
+    };
+    document.addEventListener("pointerdown", handleInteraction, { once: true });
+
+    return () => {
+      document.removeEventListener("pointerdown", handleInteraction);
+    };
+  }, [isOn, isSupported, released, request]);
 };

@@ -15,7 +15,7 @@
   padding: 0 18px;
   font-size: 18px;
   letter-spacing: .06em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   white-space: nowrap;
 }
 

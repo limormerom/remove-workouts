@@ -1,7 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useTimer as useCountdown } from "react-timer-hook";
 import { BeepKind } from "@/enum";
-import { useKeepAwake } from "@/hooks/useKeepAwake";
 import type { TimedPartInfo } from "@/models";
 import {
   getNextRoundTotal,
@@ -31,8 +30,6 @@ export const useTimer = (info: TimedPartInfo, onClose: () => void) => {
     info,
   );
   const view = getTimerView(timer, countdown.totalMilliseconds, info);
-
-  useKeepAwake(view.isRunning);
 
   const previousRef = useRef(view);
   useEffect(() => {

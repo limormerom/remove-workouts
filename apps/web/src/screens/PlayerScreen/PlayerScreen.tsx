@@ -1,18 +1,18 @@
-import React, { useEffect, useRef } from "react";
-import { useNavigate } from "react-router";
-import { Text, type TextColor } from "@components/Text";
-import { PartType } from "@/enum";
-import type { Part, TimedPartInfo, WorkoutClass } from "@/models";
-import { joinClassNames } from "@/utils/classNameUtils";
-import { getFixedOptionTitles } from "@/utils/exerciseUtils";
-import { getShownType } from "@/utils/workoutUtils";
+import React, {useEffect, useRef} from "react";
+import {useNavigate} from "react-router";
+import {Text, type TextColor} from "@components/Text";
+import {PartType} from "@/enum";
+import type {Part, TimedPartInfo, WorkoutClass} from "@/models";
+import {joinClassNames} from "@/utils/classNameUtils";
+import {getFixedOptionTitles} from "@/utils/exerciseUtils";
+import {getShownType} from "@/utils/workoutUtils";
 import ClockFace from "./components/ClockFace";
 import ExerciseBoxes from "./components/ExerciseBoxes";
 import NextPartPreview from "./components/NextPartPreview";
-import { useFitPlayer } from "./hooks/useFitPlayer";
-import { usePlayerKeys } from "./hooks/usePlayerKeys";
-import { useTimer } from "./hooks/useTimer";
-import { getPlayerHeading } from "./utils/timerView";
+import {useFitPlayer} from "./hooks/useFitPlayer";
+import {usePlayerKeys} from "./hooks/usePlayerKeys";
+import {useTimer} from "./hooks/useTimer";
+import {getPlayerHeading} from "./utils/timerView";
 import styles from "./PlayerScreen.module.css";
 
 interface Props {
@@ -48,7 +48,7 @@ const PlayerScreen: React.FC<Props> = ({
   );
   const isPreviewShown = Boolean(nextPart) && view.isLastRound;
   const isExerciseHighlighted =
-    info.type === PartType.EMOM || info.type === PartType.SWAP;
+    info.type === PartType.EMOM || info.type === PartType.SWAP || info.type === PartType.TABATA;
   const shownType = getShownType(part);
 
   const isNextPartShown = view.isDone && Boolean(nextPartPath);

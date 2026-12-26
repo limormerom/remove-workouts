@@ -3,7 +3,7 @@ import type { TimedPartInfo } from "@/models";
 import { fitClock, fitLine, fitText } from "@/utils/fitUtils";
 import { formatTime } from "@/utils/timeUtils";
 
-const MAX_EXERCISE_FONT_SIZE = 59;
+const MAX_EXERCISE_FONT_SIZE = 60;
 
 interface PlayerRefs {
   panelRef: RefObject<HTMLDivElement | null>;

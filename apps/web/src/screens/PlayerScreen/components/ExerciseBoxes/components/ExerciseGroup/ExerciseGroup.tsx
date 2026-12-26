@@ -53,7 +53,6 @@ const ExerciseGroup: React.FC<Props> = ({
       className={joinClassNames(
         styles.group,
         (title || isShared) && styles.titledGroup,
-        isShared && styles.shared,
       )}
     >
       {title && (
