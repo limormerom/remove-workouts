@@ -18,7 +18,7 @@ Communicate with the user in Hebrew throughout, whatever language they start the
 1. **Get the current file.** Download it with curl:
    `curl -sSL -o workouts.json https://raw.githubusercontent.com/limormerom/remove-workouts/main/workouts.json`
    (web page: https://github.com/limormerom/remove-workouts/blob/main/workouts.json).
-   Structure reference: `C:\Users\LimorMerom\Projects\remove\workouts.json` on the user's computer. Read it through the device bridge if one is connected. If it can't be reached, use the rules and examples in this file.
+   Structure reference: this same downloaded file (https://github.com/limormerom/remove-workouts/blob/main/workouts.json). Look at its existing entries for the structure before converting the cards. Don't look for a copy on the user's computer. Where the file and the rules below differ, follow the rules. If the download fails, tell the user and stop, because the existing entries can't be merged without it.
 
 2. **Read the workouts from Arbox.** Open https://manage.arboxapp.com/publish-workout in the user's Chrome (use the tab the user has open). The calendar is inside a cross-origin iframe: get_page_text, read_page and JavaScript can't see the cards, and the API response isn't readable. Read the cards from screenshots instead:
    - Note the week shown in the header (e.g. "Dec 20 — 26, 2026"). Days run right to left (ראשון = Sunday on the right, שבת = Saturday on the left).
