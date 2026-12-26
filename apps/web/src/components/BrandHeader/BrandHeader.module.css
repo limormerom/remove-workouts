@@ -1,0 +1,28 @@
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: max(40px, calc(env(safe-area-inset-top) + 16px)) 16px 8px;
+  text-align: center;
+}
+.brand a { display: block; }
+.logo {
+  display: block;
+  width: min(360px, 70vw);
+  height: auto;
+}
+.tagline {
+  letter-spacing: .16em;
+  font-weight: 600;
+  font-size: clamp(14px, 2vw, 18px);
+}
+
+@media (orientation: landscape) {
+  .compact {
+    gap: .6vh;
+    padding: max(2.5vh, env(safe-area-inset-top)) 2.5vw 0;
+  }
+  .compact .logo { width: 16vw; }
+  .compact .tagline { font-size: max(10px, 1.1vw); }
+}

@@ -1,0 +1,16 @@
+.when {
+  direction: ltr;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: -16px 0 28px;
+  font-size: 17px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (orientation: landscape) {
+  .when { margin: .6vh 0 0; font-size: max(12px, 1.3vw); }
+}

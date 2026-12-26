@@ -1,0 +1,8 @@
+.steps {
+  white-space: nowrap;
+}
+.current {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}

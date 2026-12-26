@@ -1,0 +1,56 @@
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 200px;
+  padding: 24px 16px;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: inset 0 0 0 1px var(--hairline), var(--shadow);
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow .18s, background-color .18s, transform .12s;
+}
+.tile:hover, .tile:focus-within {
+  background-color: var(--gold-glow);
+  box-shadow: inset 0 0 0 1.5px var(--hairline-hot), var(--shadow);
+}
+.tile:active { transform: scale(.98); }
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  color: var(--on-accent);
+}
+.icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

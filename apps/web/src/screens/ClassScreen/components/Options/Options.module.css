@@ -1,0 +1,36 @@
+.options {
+  display: grid;
+  gap: 18px;
+  font-size: 19px;
+}
+
+@media (orientation: landscape) {
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7em;
+  }
+}
+
+.or {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: -6px 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: capitalize;
+}
+.or::before,
+.or::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--gold);
+}
+@media (orientation: landscape) {
+  .or {
+    font-size: 0.5em;
+    margin: -0.5em 0;
+  }
+}
