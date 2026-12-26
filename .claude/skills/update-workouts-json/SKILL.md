@@ -54,7 +54,7 @@ Communicate with the user in Hebrew throughout, whatever language they start the
    - attach workouts.json using a `sha256:<hash>:<path>` file reference, mimeType application/json
 
    App upload steps (טען אימונים לאפליקציה):
-   1. Open http://localhost:8888/#/upload in the user's Chrome. The app runs on the user's computer, so curl and WebFetch can't reach it. If the page doesn't load, tell the user the app isn't running, ask them to start it, and offer the download meanwhile.
+   1. Open https://re-move-test.netlify.app/#/upload in the user's Chrome. The app runs on the user's computer, so curl and WebFetch can't reach it. If the page doesn't load, tell the user the app isn't running, ask them to start it, and offer the download meanwhile.
    2. Load the file into the page's file input ("בחירת קובץ"). Don't click it: that opens a file picker you can't see. chrome_file_upload can't upload files Claude created from the side panel, so set the file with chrome_javascript_tool, pasting the full, unchanged contents of the approved workouts.json as `data`:
       ```
       const data = <contents of workouts.json>;

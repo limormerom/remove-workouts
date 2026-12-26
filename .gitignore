@@ -1,5 +1,4 @@
 *:Zone.Identifier
-Part*.jpg
 
 node_modules
 dist
@@ -9,3 +8,6 @@ dist
 
 # Built shared package
 packages/shared/dist
+
+# Local .idea
+.idea

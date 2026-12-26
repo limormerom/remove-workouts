@@ -54,14 +54,19 @@ The app uses hash routing (`#/class/…`), so it needs no redirect rules.
    from the start of this week (Sunday) on, grouped by day, oldest first.
 2. **Class** (`#/class/:classId`) – the class's parts as cards. In landscape
    (TV, or a phone held sideways) the parts sit side by side and the text grows
-   to fill the screen.
+   to fill the screen. Re-Power and Re-Building classes also have a TABATA timer
+   (`#/class/:classId/tabata`); its button is hidden for now
+   (`IS_TABATA_BUTTON_SHOWN` in `ClassScreen.tsx`).
 3. **Part (timer)** (`#/class/:classId/part/:partIndex`) – the clock, round
    counter and "total left" on the left, the exercises on the right.
    - **Start / Pause / Resume** and **Reset** buttons; on a keyboard,
      `Space` starts or pauses and `R` resets.
+   - **דילוג לסט הבא** (or `N`) skips to the next round. When the part ends,
+     **מעבר לסט הבא** opens the next part.
+   - During the last round, the next part's exercises are previewed under the
+     exercises.
    - A beep at each new round, a low beep when a rest starts, and three beeps
      at the end. On Safari, music from other apps is turned down briefly on each beep.
-   - The screen is kept awake while the timer runs.
    - One minute after the part ends, the app goes back to the class page
      (unless the timer was started again or reset).
 4. **Upload** (`#/upload`) – pick a JSON file. The app shows a preview of the
@@ -69,6 +74,9 @@ The app uses hash routing (`#/class/…`), so it needs no redirect rules.
 
 Tapping a class or part card also switches the browser to full screen, where
 the browser supports it (not on iPhone – use Add to Home Screen there).
+
+The screen is kept on on every page except Home (Screen Wake Lock, where the
+browser supports it).
 
 ## Deploying
 
@@ -119,7 +127,6 @@ classes; each class has a list of parts.
 | Field | Meaning |
 |---|---|
 | `name` | Class name |
-| `coach`, `hour` | Optional |
 | `parts` | List of parts (below) |
 
 ### Part fields
@@ -141,6 +148,16 @@ classes; each class has a list of parts.
 - When the interval is a whole number of minutes, the total is shown in minutes
   (`Total 24 min`); otherwise as `m:ss`.
 
+#### Option headings
+
+With exactly two options and no `title`, each option is headed **Lower Body**
+or **Upper Body**, guessed from its exercise names (squat, deadlift, lunge… or
+press, row, curl…; core moves such as plank count for neither). On Friday
+Re-Power classes the headings are fixed per part (Lower/Lower, Upper/Upper,
+Lower/Upper). With three or more options they are headed Option 1, Option 2, …
+An exercise that appears in every option is shown once, under **Both Options**.
+The rules are in `apps/web/src/utils/exerciseUtils.ts`.
+
 ### Rest
 
 With `rest`, a small **Rest** window counts down after each round; when it ends,
@@ -153,10 +170,11 @@ counts them in).
 | `type` | Behaviour |
 |---|---|
 | *(empty)* | The usual timer |
-| `EMOM` | Every round is interval + rest, and `total` **includes** the rests (also the one after the last round). Rounds = total ÷ (interval + rest). One exercise is highlighted each round, looping back to the first. |
-| `AMRAP` | `total` is the work only; rests come on top. |
+| `EMOM` | **Every Minute on the Minute**<br/>Every round is interval + rest, and `total` **includes** the rests (also the one after the last round). Rounds = total ÷ (interval + rest). One exercise is highlighted each round, looping back to the first. |
+| `AMRAP` | **As Many Rounds/Reps As Possible**<br/>`total` is the work only; rests come on top. |
 | `Descending` | In schemes like `7/5/5/4/4`, the current round's number is highlighted. |
 | `Swap` | One exercise is highlighted each round (the next one each time). |
+| `TABATA` | One exercise is highlighted each round, looping back to the first. |
 | `For Time` | Every exercise line gets its own box on the timer page. |
 
 The type is matched regardless of case and spacing. Except for `Descending` and
