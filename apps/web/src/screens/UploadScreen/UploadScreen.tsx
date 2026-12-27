@@ -176,7 +176,7 @@ const UploadScreen: React.FC = () => {
     <>
       <BrandHeader isCompact />
       <Page className={styles.page}>
-        <BackButton to="/" />
+        <BackButton to="/" isPinned />
         <div className={styles.top}>
           <header className={styles.header}>
             <h1 className={styles.title}>ניהול אימוני השבוע</h1>

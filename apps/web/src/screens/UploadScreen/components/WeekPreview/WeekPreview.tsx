@@ -65,7 +65,7 @@ const DayColumn: React.FC<{ day: PreviewDay; editPath: string }> = ({
     <section className={styles.day} data-empty={isEmpty || undefined}>
       <header className={styles.dayHeader}>
         <div className={styles.dayName}>
-          <Text size="lg" isBold>
+          <Text size="lg" color="gold" isBold>
             {weekday}
           </Text>
           <Text size="sm" color="faint">

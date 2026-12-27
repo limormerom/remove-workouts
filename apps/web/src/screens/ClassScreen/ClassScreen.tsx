@@ -13,8 +13,6 @@ import When from "./components/When";
 import { useFitPartsText } from "./hooks/useFitPartsText";
 import styles from "./ClassScreen.module.css";
 
-const IS_TABATA_BUTTON_SHOWN = false;
-
 interface Props {
   workoutClass: WorkoutClass;
 }
@@ -37,12 +35,12 @@ const ClassScreen: React.FC<Props> = ({ workoutClass }) => {
     <div className={styles.classScreen}>
       <BrandHeader isCompact />
       <Page className={styles.classPage}>
-        <BackButton className={styles.back} to={backTo} />
+        <BackButton className={styles.back} to={backTo} isPinned />
         <div className={styles.titleRow}>
           <div className={styles.title}>
             <ClassName workoutClass={workoutClass} />
           </div>
-          {IS_TABATA_BUTTON_SHOWN && hasTabata(workoutClass) && (
+          {hasTabata(workoutClass) && (
             <Link
               className={styles.tabataButton}
               to={`/class/${classId}/tabata`}

@@ -1,3 +1,13 @@
 .note {
   font-size: .75em;
 }
+/* The second line of "Pull Ups / Ring Row"; a long name wraps beside the "or" */
+.alternative {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+.or {
+  font-size: .7em;
+  letter-spacing: 0.06em;
+}

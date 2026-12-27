@@ -17,7 +17,7 @@
   align-items: center;
   gap: 0.6em;
   margin: -6px 0;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.14em;
   text-transform: capitalize;
 }
@@ -26,9 +26,17 @@
   content: "";
   height: 1px;
   flex: 1;
-  background: var(--gold);
+  background: var(--hairline-hot);
 }
 @media (orientation: landscape) {
+  .or {
+    font-size: 0.65em;
+    margin: -0.4em 0;
+  }
+}
+
+/* Phones in landscape have no height to spare for larger titles */
+@media (orientation: landscape) and (max-height: 500px) {
   .or {
     font-size: 0.5em;
     margin: -0.5em 0;

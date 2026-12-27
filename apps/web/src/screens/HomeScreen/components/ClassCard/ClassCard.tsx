@@ -34,7 +34,7 @@ const ClassCard: React.FC<Props> = ({ workoutClass }) => {
         </div>
       </div>
       <div className={styles.arrow} aria-hidden="true">
-        <Text color="onAccent">←</Text>
+        <Text color="gold">←</Text>
       </div>
     </Card>
   );

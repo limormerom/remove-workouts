@@ -32,9 +32,9 @@ const HomeScreen: React.FC<Props> = ({ showWeek = false }) => {
 
   return (
     <>
-      <BrandHeader />
+      <BrandHeader isCompact={showWeek} />
       <Page>
-        {showWeek && <BackButton className={styles.back} to="/" />}
+        {showWeek && <BackButton className={styles.back} to="/" isPinned />}
         {groups.length === 0 && (
           <Notice as="p">
             <Text>{emptyText}</Text>

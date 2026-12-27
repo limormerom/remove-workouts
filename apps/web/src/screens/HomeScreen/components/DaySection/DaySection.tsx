@@ -13,9 +13,8 @@ const DaySection: React.FC<Props> = ({ group }) => (
   <section className={styles.day}>
     <div className={styles.heading}>
       <Text color="gold" isBold>
-        {isToday(group.key)
-          ? `היום · ${getDayHeading(group.key)}`
-          : getDayHeading(group.key)}
+        {isToday(group.key) && "היום · "}
+        {getDayHeading(group.key)}
       </Text>
     </div>
     <div className={styles.list}>

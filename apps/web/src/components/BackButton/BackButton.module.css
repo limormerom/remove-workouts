@@ -10,3 +10,14 @@
   transition: box-shadow .18s, color .18s;
 }
 .back:hover { box-shadow: inset 0 0 0 1.5px var(--gold-deep); color: var(--gold); }
+
+/* Sits in the same row as the compact BrandHeader */
+@media (orientation: portrait) {
+  .pinned {
+    position: absolute;
+    top: max(16px, calc(env(safe-area-inset-top) + 8px));
+    inset-inline-start: 16px;
+    min-height: 44px;
+    padding: 8px 16px;
+  }
+}

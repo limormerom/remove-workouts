@@ -55,8 +55,7 @@ The app uses hash routing (`#/class/…`), so it needs no redirect rules.
 2. **Class** (`#/class/:classId`) – the class's parts as cards. In landscape
    (TV, or a phone held sideways) the parts sit side by side and the text grows
    to fill the screen. Re-Power and Re-Building classes also have a TABATA timer
-   (`#/class/:classId/tabata`); its button is hidden for now
-   (`IS_TABATA_BUTTON_SHOWN` in `ClassScreen.tsx`).
+   (`#/class/:classId/tabata`), opened with the TABATA button by the title.
 3. **Part (timer)** (`#/class/:classId/part/:partIndex`) – the clock, round
    counter and "total left" on the left, the exercises on the right.
    - **Start / Pause / Resume** and **Reset** buttons; on a keyboard,

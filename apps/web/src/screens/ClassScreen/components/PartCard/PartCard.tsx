@@ -28,7 +28,7 @@ const PartCard: React.FC<Props> = ({ part, partIndex, workoutClass }) => {
             shownType && styles.typeLabel,
           )}
         >
-          <Text color="onAccent">{shownType ?? part.label}</Text>
+          <Text color="gold">{shownType ?? part.label}</Text>
         </div>
         <PartMeta part={part} info={info} />
       </div>

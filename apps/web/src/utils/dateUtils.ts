@@ -11,6 +11,9 @@ export const parseDate = (text?: string): Date | null => {
   return new Date(Number(year), Number(month) - 1, Number(day));
 };
 
+const formatShortDate = (date: Date): string =>
+  `${date.getDate()}.${date.getMonth() + 1}`;
+
 export const formatDate = (text?: string): string => {
   const date = parseDate(text);
   if (!date || !text) {
@@ -18,7 +21,7 @@ export const formatDate = (text?: string): string => {
   }
   const weekday = date.toLocaleDateString(LOCALE, { weekday: "short" });
 
-  return `${weekday} · ${text.trim()}`;
+  return `${weekday} · ${formatShortDate(date)}`;
 };
 
 export const getDayHeading = (text: string): string => {
@@ -29,7 +32,7 @@ export const getDayHeading = (text: string): string => {
   }
   const weekday = date.toLocaleDateString(LOCALE, { weekday: "long" });
 
-  return `${weekday} · ${dateText}`;
+  return `${weekday} · ${formatShortDate(date)}`;
 };
 
 export const getStartOfToday = (): number => {

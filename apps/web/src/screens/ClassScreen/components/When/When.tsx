@@ -19,7 +19,7 @@ const When: React.FC<Props> = ({ workoutClass }) => {
   return (
     <div className={styles.when}>
       {date && (
-        <Text color="gold" isBold>
+        <Text color="muted" isBold>
           {date}
         </Text>
       )}
