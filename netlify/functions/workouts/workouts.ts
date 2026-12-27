@@ -1,7 +1,14 @@
 import { getStore } from "@netlify/blobs";
 import { purgeCache } from "@netlify/cache";
-import type { Config } from "@netlify/functions";
-import { validateWorkouts, type WorkoutsResponse } from "@remove/shared";
+import type { Config, Context } from "@netlify/functions";
+import {
+  getDayDate,
+  isRecord,
+  replaceDayClasses,
+  validateWorkouts,
+  type RawWorkoutClass,
+  type WorkoutsResponse,
+} from "@remove/shared";
 import seed from "./seed.json";
 
 interface StoredWorkouts {
@@ -13,6 +20,7 @@ const STORE_NAME = "workouts";
 const BLOB_KEY = "current";
 const CACHE_TAG = "workouts";
 const SOURCE_PATH = "/api/workouts/source";
+const MAX_SAVE_ATTEMPTS = 3;
 
 const READ_HEADERS = {
   "Cache-Control": "public, max-age=0, must-revalidate",
@@ -88,7 +96,70 @@ const handlePut = async (request: Request): Promise<Response> => {
   return sendJson(body, 200, NO_STORE_HEADERS);
 };
 
-export default async (request: Request): Promise<Response> => {
+const readDayClasses = async (request: Request): Promise<RawWorkoutClass[]> => {
+  const body = await readBody(request);
+  const classes = isRecord(body) ? body.classes : undefined;
+  if (!Array.isArray(classes) || !classes.every(isRecord)) {
+    throw new Error("חסרה רשימת שיעורים ליום הזה.");
+  }
+
+  return classes;
+};
+
+const handlePutDay = async (
+  request: Request,
+  dayId: string,
+): Promise<Response> => {
+  if (!getDayDate(dayId)) {
+    return sendError(`תאריך לא תקין "${dayId}".`, 400);
+  }
+  let classes: RawWorkoutClass[];
+  try {
+    classes = await readDayClasses(request);
+  } catch (error) {
+    return sendError(getErrorMessage(error), 400);
+  }
+  const store = getWorkoutsStore();
+  for (let attempt = 0; attempt < MAX_SAVE_ATTEMPTS; attempt += 1) {
+    const current = await store.getWithMetadata(BLOB_KEY, { type: "json" });
+    let stored: StoredWorkouts;
+    let body: WorkoutsResponse;
+    try {
+      const json = replaceDayClasses(
+        current?.data.json ?? seed,
+        dayId,
+        classes,
+      );
+      stored = { json, updatedAt: new Date().toISOString() };
+      body = toResponseBody(stored);
+    } catch (error) {
+      return sendError(getErrorMessage(error), 400);
+    }
+    const { modified } = await store.setJSON(
+      BLOB_KEY,
+      stored,
+      current?.etag ? { onlyIfMatch: current.etag } : { onlyIfNew: true },
+    );
+    if (modified) {
+      await purgeWorkoutsCache();
+
+      return sendJson(body, 200, NO_STORE_HEADERS);
+    }
+  }
+
+  return sendError("האימונים התעדכנו בינתיים. כדאי לנסות שוב.", 409);
+};
+
+export default async (
+  request: Request,
+  context: Context,
+): Promise<Response> => {
+  const { date } = context.params;
+  if (date) {
+    return request.method === "PUT"
+      ? handlePutDay(request, date)
+      : sendError("Method not allowed", 405);
+  }
   if (request.method === "GET") {
     return handleGet(request);
   }
@@ -100,5 +171,5 @@ export default async (request: Request): Promise<Response> => {
 };
 
 export const config: Config = {
-  path: ["/api/workouts", "/api/workouts/source"],
+  path: ["/api/workouts", "/api/workouts/source", "/api/workouts/day/:date"],
 };

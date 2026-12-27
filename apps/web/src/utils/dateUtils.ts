@@ -50,3 +50,10 @@ export const getStartOfWeek = (startOfDay: number): number => {
 
 export const isToday = (text?: string): boolean =>
   parseDate(text)?.getTime() === getStartOfToday();
+
+export const getDayId = (date: Date): string =>
+  [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
