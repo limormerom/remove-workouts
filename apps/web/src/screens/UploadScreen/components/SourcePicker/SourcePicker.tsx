@@ -28,12 +28,14 @@ const SourcePicker: React.FC<Props> = ({ onFiles }) => {
         <span className={styles.icon}>
           <FileIcon />
         </span>
-        <Text size="xl" isBold>
-          בחירת קובץ
-        </Text>
-        <Text size="sm" color="faint">
-          קובץ JSON
-        </Text>
+        <span className={styles.text}>
+          <Text size="xl" isBold>
+            בחירת קובץ
+          </Text>
+          <Text size="sm" color="faint">
+            קובץ JSON
+          </Text>
+        </span>
         <input
           className={styles.input}
           type="file"

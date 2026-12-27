@@ -1,8 +1,22 @@
+.page.page { max-width: 1240px; }
+
+.top {
+  display: grid;
+  gap: 24px;
+  margin: 24px 0;
+}
+@media (min-width: 700px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
+    align-items: stretch;
+    gap: 32px;
+  }
+}
+
 .header {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin: 24px 0 24px;
 }
 
 .title {
@@ -27,7 +41,7 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 48px 16px;
+  padding: 24px 16px;
   border-radius: var(--radius);
   background: var(--card-bg);
   box-shadow: inset 0 0 0 1px var(--hairline), var(--shadow);
@@ -37,13 +51,13 @@
 .check {
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
-  margin-bottom: 8px;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 4px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--gold-2), var(--gold));
   color: var(--on-accent);
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 700;
 }
 
@@ -53,6 +67,8 @@
   gap: 2px;
   margin-bottom: 16px;
 }
+
+.published { margin-top: 32px; }
 
 .actions {
   display: flex;

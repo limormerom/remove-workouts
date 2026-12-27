@@ -1,11 +1,18 @@
 .back + section { margin-top: 24px; }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
 .weekButton {
   display: flex;
-  width: fit-content;
+  min-height: 48px;
   align-items: center;
   gap: 8px;
-  margin: 28px auto 0;
   padding: 10px 22px;
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px var(--hairline-hot);
@@ -17,15 +24,31 @@
   outline: none;
 }
 
-.uploadButton {
-  display: block;
-  width: fit-content;
-  margin: 40px auto 0;
-  color: var(--faint);
-  font-size: 14px;
-  transition: color .18s;
+.manageButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #ffffff0d;
+  box-shadow: inset 0 0 0 1px #ffffff24;
+  color: var(--muted);
+  transition: color .18s, background-color .18s, box-shadow .18s;
 }
-.uploadButton:hover, .uploadButton:focus-visible {
-  color: var(--gold);
+.manageButton:hover, .manageButton:focus-visible {
+  background: #ffffff17;
+  box-shadow: inset 0 0 0 1px #ffffff47;
+  color: var(--text);
   outline: none;
+}
+.manageButton svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

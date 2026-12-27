@@ -33,7 +33,7 @@ To put it on a phone or tablet as an app, open the site and use
 | `apps/web/` | The React app (Vite). `src/screens/` has a folder per page, each with its own `components/`, `hooks/` and `utils/` |
 | `apps/web/public/` | Icons, logo and `manifest.webmanifest` |
 | `packages/shared/` | Code used by both the app and the functions: the models and `workoutParser.ts`, which reads and validates the workouts JSON |
-| `netlify/functions/workouts/` | `GET /api/workouts` (the classes), `GET /api/workouts/source` (the stored JSON), `PUT /api/workouts` (replace it) |
+| `netlify/functions/workouts/` | `GET /api/workouts` (the classes), `GET /api/workouts/source` (the stored JSON), `PUT /api/workouts` (replace it), `PUT /api/workouts/day/:date` (replace one day, `yyyy-mm-dd`) |
 | `netlify.toml` | Build, publish folder, functions and dev settings |
 | `workouts.json` | Kept for the `update-workouts-json` skill, which reads it from `main`. The app does not use it |
 
@@ -69,8 +69,14 @@ The app uses hash routing (`#/class/…`), so it needs no redirect rules.
      at the end. On Safari, music from other apps is turned down briefly on each beep.
    - One minute after the part ends, the app goes back to the class page
      (unless the timer was started again or reset).
-4. **Upload** (`#/upload`) – pick a JSON file. The app shows a preview of the
-   week, and **Publish** stores it.
+4. **Manage the week** (`#/upload`) – pick a JSON file. The app shows a preview of the
+   week, and **Publish** stores it. Until a file is
+   picked, the page shows the published plan. Either way, each day has an edit
+   button.
+5. **Edit a day** (`#/upload/day/:date`) – add, change or remove the day's
+   classes, parts and exercises. **Save** publishes that day at once and leaves
+   the other days as they are. For a picked file that is not published yet
+   (`#/upload/draft/day/:date`), it only changes the preview.
 
 Tapping a class or part card also switches the browser to full screen, where
 the browser supports it (not on iPhone – use Add to Home Screen there).

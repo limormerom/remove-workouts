@@ -1,3 +1,4 @@
+import type { RawWorkoutClass } from "@remove/shared";
 import type { WorkoutsResponse } from "@/models";
 
 export interface WorkoutsSource {
@@ -7,6 +8,7 @@ export interface WorkoutsSource {
 
 const WORKOUTS_URL = "/api/workouts";
 const SOURCE_URL = "/api/workouts/source";
+const DAY_URL = "/api/workouts/day";
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
 const readError = async (response: Response): Promise<string> => {
@@ -40,4 +42,14 @@ export const uploadWorkouts = (json: unknown): Promise<WorkoutsResponse> =>
     method: "PUT",
     headers: JSON_HEADERS,
     body: JSON.stringify(json),
+  });
+
+export const updateWorkoutsDay = (
+  dayId: string,
+  classes: RawWorkoutClass[],
+): Promise<WorkoutsResponse> =>
+  request(`${DAY_URL}/${encodeURIComponent(dayId)}`, {
+    method: "PUT",
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ classes }),
   });

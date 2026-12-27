@@ -28,7 +28,7 @@ const LoadErrorScreen: React.FC<Props> = ({ message, isRetrying, onRetry }) => (
             {isRetrying ? "טוען…" : "לנסות שוב"}
           </button>
           <Link className={styles.uploadLink} to="/upload">
-            העלאת אימונים
+            ניהול אימוני השבוע
           </Link>
         </div>
       </Notice>

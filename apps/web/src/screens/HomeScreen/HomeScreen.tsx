@@ -43,21 +43,28 @@ const HomeScreen: React.FC<Props> = ({ showWeek = false }) => {
         {groups.map((group, groupIndex) => (
           <DaySection key={`${groupIndex}:${group.key}`} group={group} />
         ))}
-        {!showWeek && hasOtherDays && (
-          <Link className={styles.weekButton} to="/week">
-            <Text size="md" color="gold" isBold>
-              לכל אימוני השבוע
-            </Text>
-            <div aria-hidden="true">
+        <nav className={styles.actions}>
+          {!showWeek && hasOtherDays && (
+            <Link className={styles.weekButton} to="/week">
               <Text size="md" color="gold" isBold>
-                ←
+                לכל אימוני השבוע
               </Text>
-            </div>
+              <div aria-hidden="true">
+                <Text size="md" color="gold" isBold>
+                  ←
+                </Text>
+              </div>
+            </Link>
+          )}
+          <Link className={styles.manageButton} to="/upload">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20.5H6A1.5 1.5 0 0 1 4.5 19V7A1.5 1.5 0 0 1 6 5.5h12A1.5 1.5 0 0 1 19.5 7v3M4.5 10h15M8.5 3.5v4M15.5 3.5v4M15 20.5l.5-2.5 4.5-4.5 2 2-4.5 4.5z" />
+            </svg>
+            <Text size="md" isBold>
+              ניהול אימוני השבוע
+            </Text>
           </Link>
-        )}
-        <Link className={styles.uploadButton} to="/upload">
-          העלאת אימונים
-        </Link>
+        </nav>
       </Page>
     </>
   );

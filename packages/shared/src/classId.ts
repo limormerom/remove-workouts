@@ -11,7 +11,7 @@ const toSlug = (text?: string): string =>
     .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "");
 
-const toDateSlug = (date?: string): string => {
+export const toDateSlug = (date?: string): string => {
   const match = DATE_PATTERN.exec((date ?? "").trim());
   if (!match) {
     return toSlug(date);

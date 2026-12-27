@@ -1,6 +1,8 @@
 import React from "react";
+import { Link } from "react-router";
 import { Text } from "@components/Text";
 import type { WorkoutClass } from "@/models";
+import { getDayId } from "@/utils/dateUtils";
 import { formatHour } from "@/utils/workoutUtils";
 import {
   getFirstExercise,
@@ -12,10 +14,17 @@ import styles from "./WeekPreview.module.css";
 
 interface Props {
   classes: WorkoutClass[];
+  editPath: string;
 }
 
 const LOCALE = "he-IL";
 const DAY_WORD = /^יום\s+/;
+
+const EditIcon: React.FC = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" />
+  </svg>
+);
 
 const ClassPreview: React.FC<{ workoutClass: WorkoutClass }> = ({
   workoutClass,
@@ -26,15 +35,15 @@ const ClassPreview: React.FC<{ workoutClass: WorkoutClass }> = ({
   return (
     <li className={styles.class}>
       {hour && (
-        <Text size="xs" color="faint">
+        <Text size="sm" color="faint">
           {hour}
         </Text>
       )}
-      <Text size="sm" color="gold" isBold>
+      <Text size="lg" color="gold" isBold>
         {workoutClass.name}
       </Text>
       {firstExercise && (
-        <Text size="xs" color="muted">
+        <Text size="sm" color="muted">
           {firstExercise}
         </Text>
       )}
@@ -42,7 +51,10 @@ const ClassPreview: React.FC<{ workoutClass: WorkoutClass }> = ({
   );
 };
 
-const DayColumn: React.FC<{ day: PreviewDay }> = ({ day }) => {
+const DayColumn: React.FC<{ day: PreviewDay; editPath: string }> = ({
+  day,
+  editPath,
+}) => {
   const weekday = day.date
     .toLocaleDateString(LOCALE, { weekday: "long" })
     .replace(DAY_WORD, "");
@@ -52,16 +64,26 @@ const DayColumn: React.FC<{ day: PreviewDay }> = ({ day }) => {
   return (
     <section className={styles.day} data-empty={isEmpty || undefined}>
       <header className={styles.dayHeader}>
-        <Text size="sm" isBold>
-          {weekday}
-        </Text>
-        <Text size="xs" color="faint">
-          {dayMonth}
-        </Text>
+        <div className={styles.dayName}>
+          <Text size="lg" isBold>
+            {weekday}
+          </Text>
+          <Text size="sm" color="faint">
+            {dayMonth}
+          </Text>
+        </div>
+        <Link
+          className={styles.editButton}
+          to={`${editPath}/${getDayId(day.date)}`}
+          aria-label={`עריכת יום ${weekday} ${dayMonth}`}
+          title="עריכה"
+        >
+          <EditIcon />
+        </Link>
       </header>
       {isEmpty ? (
         <span className={styles.rest}>
-          <Text size="xs" color="faint">
+          <Text size="sm" color="faint">
             אין שיעורים
           </Text>
         </span>
@@ -76,7 +98,7 @@ const DayColumn: React.FC<{ day: PreviewDay }> = ({ day }) => {
   );
 };
 
-const WeekPreview: React.FC<Props> = ({ classes }) => {
+const WeekPreview: React.FC<Props> = ({ classes, editPath }) => {
   const weeks = getPreviewWeeks(classes);
   const undated = getUndatedClasses(classes);
 
@@ -85,14 +107,14 @@ const WeekPreview: React.FC<Props> = ({ classes }) => {
       {weeks.map((week) => (
         <div key={week.start.getTime()} className={styles.week}>
           {week.days.map((day) => (
-            <DayColumn key={day.date.getTime()} day={day} />
+            <DayColumn key={day.date.getTime()} day={day} editPath={editPath} />
           ))}
         </div>
       ))}
       {undated.length > 0 && (
         <section className={styles.day}>
           <header className={styles.dayHeader}>
-            <Text size="sm" color="error" isBold>
+            <Text size="lg" color="error" isBold>
               ללא תאריך
             </Text>
           </header>

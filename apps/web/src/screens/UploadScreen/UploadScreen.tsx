@@ -1,26 +1,24 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { validateWorkouts } from "@remove/shared";
+import { parseWorkouts } from "@remove/shared";
 import { BackButton } from "@components/BackButton";
 import { BrandHeader } from "@components/BrandHeader";
 import { Page } from "@components/Page";
 import { Text } from "@components/Text";
 import { WORKOUTS_KEY, WORKOUTS_SOURCE_KEY } from "@/api/queryKeys";
 import { fetchWorkoutsSource, uploadWorkouts } from "@/api/workoutsApi";
-import type { WorkoutClass } from "@/models";
+import { useDraft } from "@/hooks/useDraft";
+import { toDraft } from "@/utils/draftUtils";
 import { getErrorMessage } from "@/utils/errorUtils";
 import SourcePicker from "./components/SourcePicker";
 import WeekPreview from "./components/WeekPreview";
 import { isJsonFile, readJsonFile } from "./utils/fileUtils";
 import styles from "./UploadScreen.module.css";
 
-interface Draft {
-  json: unknown;
-  classes: WorkoutClass[];
-}
-
 const LOCALE = "he-IL";
+const EDIT_PUBLISHED_PATH = "/upload/day";
+const EDIT_DRAFT_PATH = "/upload/draft/day";
 
 const formatUpdatedAt = (updatedAt?: string | null): string => {
   if (!updatedAt) {
@@ -34,18 +32,13 @@ const formatUpdatedAt = (updatedAt?: string | null): string => {
   return `עודכן לאחרונה: ${date}`;
 };
 
-const toDraft = (json: unknown): Draft => ({
-  json,
-  classes: validateWorkouts(json),
-});
-
 const UploadScreen: React.FC = () => {
   const queryClient = useQueryClient();
-  const [draft, setDraft] = useState<Draft | null>(null);
+  const { draft, setDraft } = useDraft();
   const [pickError, setPickError] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = "RE MOVE – העלאת אימונים";
+    document.title = "RE MOVE – ניהול אימוני השבוע";
     window.scrollTo(0, 0);
   }, []);
 
@@ -55,16 +48,26 @@ const UploadScreen: React.FC = () => {
     refetchOnWindowFocus: false,
   });
 
+  const publishedClasses = useMemo(
+    () => parseWorkouts(source.data?.json) ?? [],
+    [source.data?.json],
+  );
+
   const publish = useMutation({
     mutationFn: uploadWorkouts,
-    onSuccess: (response) => {
+    onSuccess: (response, json) => {
       queryClient.setQueryData(WORKOUTS_KEY, response);
+      queryClient.setQueryData(WORKOUTS_SOURCE_KEY, {
+        json,
+        updatedAt: response.updatedAt,
+      });
       queryClient.invalidateQueries({ queryKey: WORKOUTS_SOURCE_KEY });
       setDraft(null);
     },
   });
 
-  const error = pickError ?? (publish.error && getErrorMessage(publish.error));
+  const requestError = publish.error ?? source.error;
+  const error = pickError ?? (requestError && getErrorMessage(requestError));
 
   const startOver = () => {
     setDraft(null);
@@ -128,11 +131,11 @@ const UploadScreen: React.FC = () => {
               תצוגה מקדימה
             </Text>
             <Text color="muted">
-              {draft.classes.length} שיעורים. בודקים שהכול נכון, ואז מפרסמים.
-              הפרסום מחליף את כל האימונים.
+              {draft.classes.length} שיעורים. לתיקון יום לוחצים על העיפרון
+              שלידו, ואז מפרסמים. הפרסום מחליף את כל האימונים.
             </Text>
           </div>
-          <WeekPreview classes={draft.classes} />
+          <WeekPreview classes={draft.classes} editPath={EDIT_DRAFT_PATH} />
           <div className={styles.actions}>
             <button
               className={styles.primaryButton}
@@ -155,31 +158,59 @@ const UploadScreen: React.FC = () => {
       );
     }
 
-    return <SourcePicker onFiles={handleFiles} />;
+    return null;
+  };
+
+  const getSourceStatus = (): string => {
+    if (source.isPending) {
+      return "טוען…";
+    }
+    if (!source.data) {
+      return "לא הצלחנו לטעון את האימונים.";
+    }
+
+    return formatUpdatedAt(source.data.updatedAt);
   };
 
   return (
     <>
       <BrandHeader isCompact />
-      <Page>
+      <Page className={styles.page}>
         <BackButton to="/" />
-        <header className={styles.header}>
-          <h1 className={styles.title}>העלאת אימונים</h1>
-          <Text color="muted">
-            בוחרים קובץ JSON, בודקים את התצוגה המקדימה ומפרסמים.
-          </Text>
-          <Text size="sm" color="faint">
-            {source.isPending
-              ? "טוען…"
-              : formatUpdatedAt(source.data?.updatedAt)}
-          </Text>
-        </header>
+        <div className={styles.top}>
+          <header className={styles.header}>
+            <h1 className={styles.title}>ניהול אימוני השבוע</h1>
+            <Text color="muted">
+              מעלים קובץ JSON חדש, או עורכים יום מהתוכנית הקיימת.
+            </Text>
+            <Text size="sm" color="faint">
+              {getSourceStatus()}
+            </Text>
+          </header>
+          {!draft && !publish.isSuccess && (
+            <SourcePicker onFiles={handleFiles} />
+          )}
+        </div>
         {error && (
           <p className={styles.error} role="alert">
             {error}
           </p>
         )}
         {renderBody()}
+        {!draft && publishedClasses.length > 0 && (
+          <section className={styles.published}>
+            <div className={styles.previewHeader}>
+              <Text size="xxl" isBold>
+                התוכנית הנוכחית
+              </Text>
+              <Text color="muted">לעריכת יום לוחצים על העיפרון שלידו.</Text>
+            </div>
+            <WeekPreview
+              classes={publishedClasses}
+              editPath={EDIT_PUBLISHED_PATH}
+            />
+          </section>
+        )}
       </Page>
     </>
   );
