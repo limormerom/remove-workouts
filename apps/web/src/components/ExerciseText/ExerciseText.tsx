@@ -1,5 +1,6 @@
 import React, { Fragment } from "react";
 import { Text } from "@components/Text";
+import { splitAlternatives } from "@/utils/alternativeUtils";
 import { splitNotes } from "@/utils/noteUtils";
 import styles from "./ExerciseText.module.css";
 
@@ -18,7 +19,20 @@ const ExerciseText: React.FC<Props> = ({ text }) => (
             </Text>
           </span>
         )}
-        {!piece.isNote && <Text>{piece.text}</Text>}
+        {!piece.isNote &&
+          splitAlternatives(piece.text).map((name, nameIndex) => (
+            <Fragment key={nameIndex}>
+              {nameIndex === 0 && <Text>{name}</Text>}
+              {nameIndex > 0 && (
+                <span className={styles.alternative}>
+                  <span className={styles.or}>
+                    <Text color="gold">or</Text>
+                  </span>
+                  <Text>{name}</Text>
+                </span>
+              )}
+            </Fragment>
+          ))}
       </Fragment>
     ))}
   </>
