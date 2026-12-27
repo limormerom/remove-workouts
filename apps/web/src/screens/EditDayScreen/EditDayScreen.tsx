@@ -95,7 +95,7 @@ const EditDayScreen: React.FC<Props> = ({ isDraft = false }) => {
       <BrandHeader isCompact />
       <Page className={styles.page}>
         <header className={styles.header}>
-          <BackButton to="/upload" />
+          <BackButton to="/upload" isPinned />
           <div className={styles.heading}>
             <h1 className={styles.title}>{getDayHeading(date)}</h1>
             <Text color="muted">

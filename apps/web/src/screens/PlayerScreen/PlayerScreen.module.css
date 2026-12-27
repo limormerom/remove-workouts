@@ -140,6 +140,8 @@
   border-left: 3px solid var(--gold);
   padding: 3vh 2.5vw;
 }
+/* Not align-items: center, so the top stays reachable when the list scrolls */
+.exercisePanel > * { margin-block: auto; }
 
 @media (orientation: portrait) {
   .player {

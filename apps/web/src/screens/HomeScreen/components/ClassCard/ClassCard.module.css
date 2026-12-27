@@ -1,4 +1,4 @@
-.classCard { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.classCard { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; }
 .hour {
   display: flex;
   flex-wrap: wrap;
@@ -12,16 +12,16 @@
 .name {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(28px, 5vw, 40px);
+  font-size: clamp(24px, 4vw, 32px);
   line-height: 1.1;
 }
 .arrow {
   display: grid;
   place-items: center;
-  width: 48px; height: 48px;
+  width: 40px; height: 40px;
   flex: none;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--gold-2), var(--gold));
-  font-size: 22px;
+  background: var(--gold-glow);
+  font-size: 19px;
   font-weight: 800;
 }

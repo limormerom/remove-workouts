@@ -26,3 +26,13 @@
   .compact .logo { width: 16vw; }
   .compact .tagline { font-size: max(10px, 1.1vw); }
 }
+
+@media (orientation: portrait) {
+  .compact {
+    justify-content: center;
+    min-height: calc(max(16px, calc(env(safe-area-inset-top) + 8px)) + 44px);
+    padding: max(16px, calc(env(safe-area-inset-top) + 8px)) 16px 0;
+  }
+  .compact .logo { width: 130px; }
+  .compact .tagline { display: none; }
+}

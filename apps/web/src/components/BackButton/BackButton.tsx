@@ -7,12 +7,20 @@ import styles from "./BackButton.module.css";
 interface Props {
   to: string;
   className?: string;
+  isPinned?: boolean;
 }
 
 const BACK_TEXT = "חזור";
 
-const BackButton: React.FC<Props> = ({ to, className }) => (
-  <Link className={joinClassNames(styles.back, className)} to={to}>
+const BackButton: React.FC<Props> = ({ to, className, isPinned = false }) => (
+  <Link
+    className={joinClassNames(
+      styles.back,
+      isPinned && styles.pinned,
+      className,
+    )}
+    to={to}
+  >
     <div aria-hidden="true">
       <Text isBold>→</Text>
     </div>

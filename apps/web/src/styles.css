@@ -2,18 +2,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700;800&display=swap');
 
 :root {
-  --base: #0b0b0c;
-  --text: #f4f2ed;
+  --base: #111112;
+  --text: #ebe8e1;
   --muted: #f4f2edbd;
   --faint: #f4f2ed85;
-  --gold: #f5b514;
-  --gold-2: #ffd34d;
-  --gold-deep: #d49b0e;
-  --gold-glow: #f5b51426;
+  --gold: #d4b13c;
+  --gold-2: #dcbd55;
+  --gold-deep: #a98c2c;
+  --gold-glow: #d4b13c1f;
   --on-accent: #241d00;
   --error: #ff7a66;
   --hairline: #ffffff17;
-  --hairline-hot: #f5b51473;
+  --hairline-hot: #d4b13c4d;
   --card-bg: linear-gradient(180deg, #ffffff0d, #ffffff04);
   --shadow: 0 24px 50px -32px #000000d9;
   --radius: 16px;
@@ -37,8 +37,8 @@ body {
   -webkit-tap-highlight-color: transparent;
   background-color: var(--base);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
-    radial-gradient(circle at 50% 0%, #1a1608 0%, var(--base) 60%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90% 60% at 50% 0%, #1c1b18 0%, var(--base) 100%);
   background-repeat: repeat, no-repeat;
   background-size: 128px 128px, cover;
   background-attachment: fixed, fixed;

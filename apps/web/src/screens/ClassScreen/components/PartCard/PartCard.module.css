@@ -1,19 +1,20 @@
-.head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .label {
   display: grid;
   place-items: center;
-  width: 52px; height: 52px;
+  width: 40px; height: 40px;
   flex: none;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  background: var(--gold-glow);
+  box-shadow: inset 0 0 0 1px var(--hairline-hot);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 24px;
+  font-size: 19px;
 }
 .typeLabel {
   width: auto;
-  padding: 0 18px;
-  font-size: 18px;
+  padding: 0 16px;
+  font-size: 16px;
   letter-spacing: .06em;
   text-transform: capitalize;
   white-space: nowrap;
@@ -35,4 +36,8 @@
   .label { width: 3.6vw; height: 3.6vw; font-size: 1.9vw; }
   .typeLabel { width: auto; padding: 0 1.2vw; font-size: 1.3vw; }
   .body { flex: 1; min-height: 0; overflow: hidden; }
+}
+
+@media (orientation: portrait) {
+  .partCard { padding: 20px; }
 }

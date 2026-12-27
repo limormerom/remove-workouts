@@ -1,4 +1,7 @@
 .back + section { margin-top: 24px; }
+@media (orientation: portrait) {
+  .back + section { margin-top: 0; }
+}
 
 .actions {
   display: flex;
