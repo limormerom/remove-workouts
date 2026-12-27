@@ -1,18 +1,18 @@
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { useWakeLock } from "react-screen-wake-lock";
 
 const handleError = (error: Error) => {
   console.warn("Wake lock is not available:", error);
 };
 
-export const useKeepAwake = (isOn: boolean) => {
+const KeepAwakeProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
   const { isSupported, released, request, release } = useWakeLock({
-    reacquireOnPageVisible: isOn,
+    reacquireOnPageVisible: true,
     onError: handleError,
   });
 
   useEffect(() => {
-    if (!isOn || !isSupported) {
+    if (!isSupported) {
       return;
     }
     const requested = request();
@@ -20,10 +20,10 @@ export const useKeepAwake = (isOn: boolean) => {
     return () => {
       requested.then(release);
     };
-  }, [isOn, isSupported, request, release]);
+  }, [isSupported, request, release]);
 
   useEffect(() => {
-    if (!isOn || !isSupported || released === false) {
+    if (!isSupported || released === false) {
       return;
     }
     const handleInteraction = () => {
@@ -34,5 +34,9 @@ export const useKeepAwake = (isOn: boolean) => {
     return () => {
       document.removeEventListener("pointerdown", handleInteraction);
     };
-  }, [isOn, isSupported, released, request]);
+  }, [isSupported, released, request]);
+
+  return children;
 };
+
+export default KeepAwakeProvider;
